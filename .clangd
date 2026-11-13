@@ -1,0 +1,13 @@
+CompileFlags:
+  CompilationDatabase: out/build/x64-debug
+  Add:
+    - -std=c++20
+    - -Iengine/include
+    - -Iengine/src
+    - -Igame/src
+    - -Ivcpkg_installed/x64-windows/include
+  Remove:
+    - -external:W0
+    - -external:anglebrackets
+    - /external:W0
+    - /external:anglebrackets

@@ -1,4 +1,4 @@
-add_library(engine STATIC
+set(ENGINE_SOURCES
 	src/Engine.cpp
 	src/core/Clock.cpp
 	src/core/Keyboard.cpp
@@ -15,6 +15,19 @@ add_library(engine STATIC
 	src/facades/AudioFacade.cpp
 	src/facades/InputFacade.cpp
 	src/facades/RenderFacade.cpp
+)
+
+file(GLOB_RECURSE ENGINE_PUBLIC_HEADERS CONFIGURE_DEPENDS
+	"${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
+)
+file(GLOB_RECURSE ENGINE_PRIVATE_HEADERS CONFIGURE_DEPENDS
+	"${CMAKE_CURRENT_SOURCE_DIR}/src/*.h"
+)
+
+add_library(engine STATIC
+	${ENGINE_SOURCES}
+	${ENGINE_PUBLIC_HEADERS}
+	${ENGINE_PRIVATE_HEADERS}
 )
 
 target_include_directories(engine
@@ -34,6 +47,9 @@ target_link_libraries(engine
 if(MSVC)
 	target_compile_options(engine PRIVATE /W4 /external:anglebrackets /external:W0)
 endif()
+
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/include" PREFIX "Header Files" FILES ${ENGINE_PUBLIC_HEADERS})
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src" PREFIX "Source Files" FILES ${ENGINE_SOURCES} ${ENGINE_PRIVATE_HEADERS})
 
 set_target_properties(engine PROPERTIES
 	ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/engine"
