@@ -1,0 +1,155 @@
+#include "engine/Engine.h"
+
+#include <algorithm>
+#include <exception>
+#include <string>
+
+#include "debug/FpsCounter.h"
+#include "editor/LevelEditor.h"
+#include "engine/core/Logger.h"
+#include "engine/world/Camera.h"
+#include "facades/AudioFacade.h"
+#include "facades/InputFacade.h"
+#include "facades/PhysicsFacade.h"
+#include "facades/RenderFacade.h"
+#include "services/EventQueue.h"
+#include "services/ServiceLocator.h"
+
+namespace engine
+{
+
+	Engine::Engine() = default;
+
+	Engine::~Engine()
+	{
+		Shutdown();
+	}
+
+	bool Engine::Init(const EngineSettings& settings)
+	{
+		if (m_isInitialized)
+			return true;
+
+		try
+		{
+			// 1. Services aanmaken. Engine is eigenaar (unique_ptr).
+			m_eventQueue = std::make_unique<EventQueue>();
+			m_renderer =
+				std::make_unique<RenderFacade>(settings.windowWidth, settings.windowHeight, settings.windowTitle);
+			m_input = std::make_unique<InputFacade>(m_renderer->GetWindow());
+			m_audio = std::make_unique<AudioFacade>();
+			m_physics = std::make_unique<PhysicsFacade>(*m_eventQueue);
+			m_fpsCounter = std::make_unique<FpsCounter>();
+			m_levelEditor = std::make_unique<LevelEditor>();
+		}
+		catch (const std::exception& exception)
+		{
+			Logger::LogError(std::string("Engine::Init mislukt: ") + exception.what());
+			Shutdown();
+			return false;
+		}
+
+		// 2. Registreren bij de ServiceLocator, via hun interface.
+		ServiceLocator::Provide<IRenderFacade>(m_renderer.get());
+		ServiceLocator::Provide<IInputFacade>(m_input.get());
+		ServiceLocator::Provide<IAudioFacade>(m_audio.get());
+		ServiceLocator::Provide<IPhysicsFacade>(m_physics.get());
+		ServiceLocator::Provide<EventQueue>(m_eventQueue.get());
+		ServiceLocator::Provide<Clock>(&m_clock);
+
+		m_isInitialized = true;
+		Logger::Log("Engine gestart");
+		return true;
+	}
+
+	void Engine::Run()
+	{
+		if (!m_isInitialized)
+		{
+			Logger::LogError("Engine::Run: roep eerst Init() aan");
+			return;
+		}
+
+		// De game loop. De volgorde is bewust gekozen, zie docs/ARCHITECTUUR.md.
+		while (m_renderer->IsOpen() && !m_input->IsCloseRequested())
+		{
+			m_clock.Tick();                                // 1. tijd meten
+			m_input->Poll();                               // 2. input lezen
+			HandleEngineHotkeys();                         //    sneltoetsen van de engine zelf
+			m_sceneManager.Update(m_clock.GetDeltaTime()); // 3. gamecode (OnStart/OnUpdate)
+			StepPhysics();                                 // 4. physics met vaste stap
+			m_eventQueue->Dispatch();                      // 5. events verdelen
+
+			m_renderer->BeginFrame(GetClearColor()); // 6. tekenen
+			m_sceneManager.Render();
+			m_fpsCounter->Update(m_clock.GetUnscaledDeltaTime());
+			m_fpsCounter->Render();
+			// TODO(US13/US14): DebugDraw tekenen, als allerlaatste.
+			m_renderer->EndFrame();
+
+			m_sceneManager.EndFrame(); // 7. opruimen en scene wisselen
+		}
+	}
+
+	void Engine::Shutdown()
+	{
+		// Eerst de scene, want componenten gebruiken de facades nog in OnDestroy.
+		m_sceneManager.UnloadActiveScene();
+
+		// Dan de services afmelden, in omgekeerde volgorde.
+		ServiceLocator::Provide<Clock>(nullptr);
+		ServiceLocator::Provide<EventQueue>(nullptr);
+		ServiceLocator::Provide<IPhysicsFacade>(nullptr);
+		ServiceLocator::Provide<IAudioFacade>(nullptr);
+		ServiceLocator::Provide<IInputFacade>(nullptr);
+		ServiceLocator::Provide<IRenderFacade>(nullptr);
+
+		m_levelEditor.reset();
+		m_fpsCounter.reset();
+		m_physics.reset();
+		m_audio.reset();
+		m_input.reset();
+		m_renderer.reset();
+		m_eventQueue.reset();
+		m_isInitialized = false;
+	}
+
+	SceneManager& Engine::GetSceneManager()
+	{
+		return m_sceneManager;
+	}
+
+	void Engine::HandleEngineHotkeys()
+	{
+		// Sneltoetsen van de engine, afgehandeld voordat de game de input ziet.
+		// TODO(US04): F1 zet de FPS-teller aan en uit.
+		// TODO(US06): PageUp / PageDown / Home veranderen m_clock.SetTimeScale(...).
+		// TODO(US105): een toets opent de designmode van de LevelEditor.
+	}
+
+	Color Engine::GetClearColor() const
+	{
+		if (const Scene* scene = m_sceneManager.GetActiveScene())
+		{
+			if (const Camera* camera = scene->GetMainCamera())
+				return camera->backgroundColor;
+		}
+		return Color{ 0.0f, 0.0f, 0.0f, 1.0f };
+	}
+
+	void Engine::StepPhysics()
+	{
+		// Box2D werkt het stabielst met een vaste tijdstap. We tellen de deltaTime op
+		// en doen een physicsstap zolang daar een hele vaste stap in past.
+		const float fixedDeltaTime = m_clock.GetFixedDeltaTime();
+		m_physicsAccumulator += m_clock.GetDeltaTime();
+		m_physicsAccumulator = std::min(m_physicsAccumulator, 0.25f); // nooit meer dan 0,25 s inhalen
+
+		while (m_physicsAccumulator >= fixedDeltaTime)
+		{
+			m_physics->Step(fixedDeltaTime);
+			m_physicsAccumulator -= fixedDeltaTime;
+		}
+	}
+
+} // namespace engine

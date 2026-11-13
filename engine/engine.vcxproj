@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}</ProjectGuid>
+    <RootNamespace>engine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <!-- De compiler van de Visual Studio waarin je opent: v143 in VS 2022, v145 in VS 2026. -->
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <!-- De compiler van de Visual Studio waarin je opent: v143 in VS 2022, v145 in VS 2026. -->
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\build\Common.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="include\engine\ai\AIStateMachine.h" />
+    <ClInclude Include="include\engine\ai\NavigationAgent.h" />
+    <ClInclude Include="include\engine\components\Animator.h" />
+    <ClInclude Include="include\engine\components\AudioSource.h" />
+    <ClInclude Include="include\engine\components\BehaviourScript.h" />
+    <ClInclude Include="include\engine\components\BoxCollider.h" />
+    <ClInclude Include="include\engine\components\CircleCollider.h" />
+    <ClInclude Include="include\engine\components\Collider.h" />
+    <ClInclude Include="include\engine\components\Component.h" />
+    <ClInclude Include="include\engine\components\ParticleEmitter.h" />
+    <ClInclude Include="include\engine\components\Rigidbody.h" />
+    <ClInclude Include="include\engine\components\Sprite.h" />
+    <ClInclude Include="include\engine\components\Tween.h" />
+    <ClInclude Include="include\engine\core\Clock.h" />
+    <ClInclude Include="include\engine\core\Color.h" />
+    <ClInclude Include="include\engine\core\DebugDraw.h" />
+    <ClInclude Include="include\engine\core\Logger.h" />
+    <ClInclude Include="include\engine\core\Point.h" />
+    <ClInclude Include="include\engine\core\Timer.h" />
+    <ClInclude Include="include\engine\Engine.h" />
+    <ClInclude Include="include\engine\events\CollisionEvent.h" />
+    <ClInclude Include="include\engine\events\Event.h" />
+    <ClInclude Include="include\engine\events\IEventListener.h" />
+    <ClInclude Include="include\engine\input\IKeyListener.h" />
+    <ClInclude Include="include\engine\input\IMouseListener.h" />
+    <ClInclude Include="include\engine\input\Input.h" />
+    <ClInclude Include="include\engine\input\KeyCode.h" />
+    <ClInclude Include="include\engine\input\MouseButton.h" />
+    <ClInclude Include="include\engine\level\LevelLoader.h" />
+    <ClInclude Include="include\engine\save\SaveSystem.h" />
+    <ClInclude Include="include\engine\ui\Button.h" />
+    <ClInclude Include="include\engine\ui\Text.h" />
+    <ClInclude Include="include\engine\ui\UIObject.h" />
+    <ClInclude Include="include\engine\world\Camera.h" />
+    <ClInclude Include="include\engine\world\GameObject.h" />
+    <ClInclude Include="include\engine\world\Scene.h" />
+    <ClInclude Include="include\engine\world\SceneManager.h" />
+    <ClInclude Include="include\engine\world\Transform.h" />
+    <ClInclude Include="src\debug\FpsCounter.h" />
+    <ClInclude Include="src\editor\LevelEditor.h" />
+    <ClInclude Include="src\facades\AudioFacade.h" />
+    <ClInclude Include="src\facades\IAudioFacade.h" />
+    <ClInclude Include="src\facades\IInputFacade.h" />
+    <ClInclude Include="src\facades\InputFacade.h" />
+    <ClInclude Include="src\facades\IPhysicsFacade.h" />
+    <ClInclude Include="src\facades\IRenderFacade.h" />
+    <ClInclude Include="src\facades\PhysicsFacade.h" />
+    <ClInclude Include="src\facades\RenderFacade.h" />
+    <ClInclude Include="src\navigation\NavigationSystem.h" />
+    <ClInclude Include="src\services\EventQueue.h" />
+    <ClInclude Include="src\services\ServiceLocator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ai\AIStateMachine.cpp" />
+    <ClCompile Include="src\ai\NavigationAgent.cpp" />
+    <ClCompile Include="src\components\Animator.cpp" />
+    <ClCompile Include="src\components\AudioSource.cpp" />
+    <ClCompile Include="src\components\BehaviourScript.cpp" />
+    <ClCompile Include="src\components\Component.cpp" />
+    <ClCompile Include="src\components\ParticleEmitter.cpp" />
+    <ClCompile Include="src\components\Rigidbody.cpp" />
+    <ClCompile Include="src\components\Sprite.cpp" />
+    <ClCompile Include="src\components\Tween.cpp" />
+    <ClCompile Include="src\core\Clock.cpp" />
+    <ClCompile Include="src\core\DebugDraw.cpp" />
+    <ClCompile Include="src\core\Logger.cpp" />
+    <ClCompile Include="src\core\Timer.cpp" />
+    <ClCompile Include="src\debug\FpsCounter.cpp" />
+    <ClCompile Include="src\editor\LevelEditor.cpp" />
+    <ClCompile Include="src\Engine.cpp" />
+    <ClCompile Include="src\facades\AudioFacade.cpp" />
+    <ClCompile Include="src\facades\InputFacade.cpp" />
+    <ClCompile Include="src\facades\PhysicsFacade.cpp" />
+    <ClCompile Include="src\facades\RenderFacade.cpp" />
+    <ClCompile Include="src\input\Input.cpp" />
+    <ClCompile Include="src\level\LevelLoader.cpp" />
+    <ClCompile Include="src\navigation\NavigationSystem.cpp" />
+    <ClCompile Include="src\save\SaveSystem.cpp" />
+    <ClCompile Include="src\services\EventQueue.cpp" />
+    <ClCompile Include="src\ui\Text.cpp" />
+    <ClCompile Include="src\world\GameObject.cpp" />
+    <ClCompile Include="src\world\Scene.cpp" />
+    <ClCompile Include="src\world\SceneManager.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

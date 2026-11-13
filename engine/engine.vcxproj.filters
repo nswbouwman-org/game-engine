@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{46BD2489-5490-506B-9326-972FCE5D70EF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine">
+      <UniqueIdentifier>{A4C9CEA4-65EF-54D4-9269-373B91171F01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\ai">
+      <UniqueIdentifier>{08BDE0F8-7E2B-5B1F-BFBB-29A2CC87A36A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\components">
+      <UniqueIdentifier>{B6B4F2F4-F213-5C3B-B163-89A9FAC2951A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\core">
+      <UniqueIdentifier>{3BE8BED2-A5A0-5EFE-9FDF-27F73F6B2710}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\events">
+      <UniqueIdentifier>{6D826FB2-D028-50AA-99E9-45752BC7ED43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\input">
+      <UniqueIdentifier>{8E54B1DF-E4AC-55CA-B48A-C39E50A1DD60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\level">
+      <UniqueIdentifier>{6BD4FB2A-9E25-5621-AAFA-CD45B841DA94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\save">
+      <UniqueIdentifier>{6DC2B04E-CB60-5187-9C12-A0E7CDC10007}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\ui">
+      <UniqueIdentifier>{5775AF5F-0013-57A8-BFF7-3CD47E9FF5A2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\engine\world">
+      <UniqueIdentifier>{EA762F9F-9E61-58F7-82FC-55240907B153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4B46C849-C3F6-5562-ADAA-F26C685C9E2B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ai">
+      <UniqueIdentifier>{870F058C-8AEC-5380-BDD8-309A48365972}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\components">
+      <UniqueIdentifier>{91C133C8-F4DF-539F-BB46-8A90723554B2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\core">
+      <UniqueIdentifier>{9F064AF8-B525-5F72-944B-97111B720516}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\debug">
+      <UniqueIdentifier>{E28EB789-D56E-5DCF-8393-8C37F34DF372}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\editor">
+      <UniqueIdentifier>{C465DB99-9248-54ED-9D73-77FC0A1A312B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\facades">
+      <UniqueIdentifier>{ACBAD8E2-6BF8-562B-B963-E151848FC1A6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\input">
+      <UniqueIdentifier>{546FB3E4-03F4-5392-9629-0BCB4B759527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\level">
+      <UniqueIdentifier>{D55BD4A4-D6B3-5BEB-9B65-B108F842CDAD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\navigation">
+      <UniqueIdentifier>{469D4434-7F8A-54E0-AFF7-1AB3998AF4A1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\save">
+      <UniqueIdentifier>{FC039D7F-C176-56F7-9D67-9FEFD042DD2D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\services">
+      <UniqueIdentifier>{EFD396D7-77BC-53B6-B7D9-D59CEEB34742}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui">
+      <UniqueIdentifier>{711061B2-4614-5BBB-B57A-C892967E9D2C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\world">
+      <UniqueIdentifier>{8FCBE4CE-832A-5E83-9AAA-9E0DDCFE39B2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\engine\ai\AIStateMachine.h">
+      <Filter>include\engine\ai</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\ai\NavigationAgent.h">
+      <Filter>include\engine\ai</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Animator.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\AudioSource.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\BehaviourScript.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\BoxCollider.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\CircleCollider.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Collider.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Component.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\ParticleEmitter.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Rigidbody.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Sprite.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\Tween.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\Clock.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\Color.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\DebugDraw.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\Logger.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\Point.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\core\Timer.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\Engine.h">
+      <Filter>include\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\events\CollisionEvent.h">
+      <Filter>include\engine\events</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\events\Event.h">
+      <Filter>include\engine\events</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\events\IEventListener.h">
+      <Filter>include\engine\events</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\input\IKeyListener.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\input\IMouseListener.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\input\Input.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\input\KeyCode.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\input\MouseButton.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\level\LevelLoader.h">
+      <Filter>include\engine\level</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\save\SaveSystem.h">
+      <Filter>include\engine\save</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\ui\Button.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\ui\Text.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\ui\UIObject.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\world\Camera.h">
+      <Filter>include\engine\world</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\world\GameObject.h">
+      <Filter>include\engine\world</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\world\Scene.h">
+      <Filter>include\engine\world</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\world\SceneManager.h">
+      <Filter>include\engine\world</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\world\Transform.h">
+      <Filter>include\engine\world</Filter>
+    </ClInclude>
+    <ClInclude Include="src\debug\FpsCounter.h">
+      <Filter>src\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\LevelEditor.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\AudioFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\IAudioFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\IInputFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\InputFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\IPhysicsFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\IRenderFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\PhysicsFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\RenderFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\navigation\NavigationSystem.h">
+      <Filter>src\navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\EventQueue.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+    <ClInclude Include="src\services\ServiceLocator.h">
+      <Filter>src\services</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ai\AIStateMachine.cpp">
+      <Filter>src\ai</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ai\NavigationAgent.cpp">
+      <Filter>src\ai</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\Animator.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\AudioSource.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\BehaviourScript.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\Component.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\ParticleEmitter.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\Rigidbody.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\Sprite.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\Tween.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Clock.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\DebugDraw.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Logger.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\core\Timer.cpp">
+      <Filter>src\core</Filter>
+    </ClCompile>
+    <ClCompile Include="src\debug\FpsCounter.cpp">
+      <Filter>src\debug</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\LevelEditor.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Engine.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\facades\AudioFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
+    <ClCompile Include="src\facades\InputFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
+    <ClCompile Include="src\facades\PhysicsFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
+    <ClCompile Include="src\facades\RenderFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\Input.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\level\LevelLoader.cpp">
+      <Filter>src\level</Filter>
+    </ClCompile>
+    <ClCompile Include="src\navigation\NavigationSystem.cpp">
+      <Filter>src\navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="src\save\SaveSystem.cpp">
+      <Filter>src\save</Filter>
+    </ClCompile>
+    <ClCompile Include="src\services\EventQueue.cpp">
+      <Filter>src\services</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\Text.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\GameObject.cpp">
+      <Filter>src\world</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\Scene.cpp">
+      <Filter>src\world</Filter>
+    </ClCompile>
+    <ClCompile Include="src\world\SceneManager.cpp">
+      <Filter>src\world</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

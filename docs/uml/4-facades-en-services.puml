@@ -1,0 +1,105 @@
+' Diagram 4: hoe de engine bij de libraries komt.
+' Componenten kennen alleen een interface. Alleen de implementaties kennen SFML of Box2D.
+@startuml 4-facades-en-services
+!include stijl.iuml
+skinparam linetype polyline
+skinparam nodesep 30
+title Facades, ServiceLocator en EventQueue
+
+package "Publieke API (engine/include)" <<api>> {
+  class Sprite
+  class Input {
+    +{static} GetKey(key) : bool
+    +{static} GetKeyDown(key) : bool
+  }
+  class AudioSource
+  class Rigidbody
+  class BehaviourScript {
+    #SubscribeTo(type : EventType)
+  }
+  class Engine {
+    +Init() : bool
+    -StepPhysics()
+  }
+}
+
+package "Intern (engine/src)" <<intern>> {
+  interface IRenderFacade <<intern>> {
+    +BeginFrame(clear : Color)
+    +SetWorldView(center : Point, zoom : float)
+    +SetScreenView()
+    +DrawSprite(path, pos, rot, scale, tint)
+    +EndFrame()
+  }
+  interface IInputFacade <<intern>> {
+    +Poll()
+    +IsKeyHeld(key) : bool
+    +IsKeyPressed(key) : bool
+    +IsKeyReleased(key) : bool
+    +GetMousePosition() : Point
+  }
+  interface IAudioFacade <<intern>> {
+    +PlayEffect(path : string)
+    +PlayMusic(path : string)
+    +PauseMusic()
+    +ResumeMusic()
+    +StopMusic()
+  }
+  interface IPhysicsFacade <<intern>> {
+    +Step(fixedDeltaTime : float)
+  }
+
+  class RenderFacade <<intern>>
+  class InputFacade <<intern>>
+  class AudioFacade <<intern>>
+  class PhysicsFacade <<intern>>
+
+  class ServiceLocator <<intern>> {
+    +{static} Provide<T>(service : T*)
+    +{static} Get<T>() : T*
+  }
+  class EventQueue <<intern>> {
+    +Push(event : unique_ptr<Event>)
+    +Subscribe(type, listener)
+    +Unsubscribe(type, listener)
+    +Dispatch()
+  }
+}
+
+package "Libraries" <<library>> {
+  class SFML <<library>>
+  class Box2D <<library>>
+}
+
+' componenten gebruiken alleen interfaces
+Sprite ..> IRenderFacade
+Input ..> IInputFacade
+AudioSource ..> IAudioFacade
+Rigidbody ..> IPhysicsFacade
+BehaviourScript ..> EventQueue : SubscribeTo
+
+' implementaties
+IRenderFacade <|.. RenderFacade
+IInputFacade <|.. InputFacade
+IAudioFacade <|.. AudioFacade
+IPhysicsFacade <|.. PhysicsFacade
+InputFacade -left-> RenderFacade : venster
+PhysicsFacade .right.> EventQueue : CollisionEvent
+ServiceLocator -[hidden]down- EventQueue
+
+RenderFacade .down.> SFML
+InputFacade .down.> SFML
+AudioFacade .down.> SFML
+PhysicsFacade .down.> Box2D
+
+' Engine maakt alles aan en registreert het
+Engine ..> ServiceLocator : Provide()
+
+note right of ServiceLocator
+  Engine::Init maakt de facades aan (Engine is eigenaar)
+  en registreert ze via hun interface:
+    Provide<IAudioFacade>(audio)
+  Componenten vragen ze op:
+    Get<IAudioFacade>()->PlayEffect(...)
+end note
+@enduml
