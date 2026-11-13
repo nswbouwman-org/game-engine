@@ -1,0 +1,422 @@
+'==============================================================================
+' Class diagram — C++ game engine
+' Color shows who uses a class. Stereotype names the pattern.
+' US01 adds the Level package: JSON levels, spawn points and script names.
+'==============================================================================
+
+@startuml game-engine-architecture
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype polyline
+skinparam dpi 120
+skinparam padding 4
+skinparam wrapWidth 360
+skinparam nodesep 16
+skinparam ranksep 18
+
+skinparam ArrowThickness 1.1
+skinparam ArrowColor #455A64
+skinparam ArrowFontColor #455A64
+skinparam ArrowFontSize 11
+
+skinparam ClassBorderThickness 1.4
+skinparam ClassFontSize 13
+skinparam ClassAttributeFontSize 11
+skinparam ClassFontStyle bold
+skinparam PackageStyle rectangle
+skinparam PackageTitleFontStyle bold
+skinparam PackageTitleFontSize 13
+skinparam StereotypeFontSize 11
+
+skinparam class {
+  BackgroundColor #F3FBF4
+  HeaderBackgroundColor #E8F5E9
+  BorderColor #2E7D32
+  FontColor #1B5E20
+  AttributeFontColor #263238
+}
+
+skinparam class<<internal>> {
+  BackgroundColor #F5F5F5
+  HeaderBackgroundColor #EEEEEE
+  BorderColor #757575
+  FontColor #424242
+}
+
+skinparam class<<pattern>> {
+  BackgroundColor #EEEEEE
+  HeaderBackgroundColor #E0E0E0
+  BorderColor #616161
+  FontColor #424242
+}
+
+skinparam package<<api>> {
+  BackgroundColor #E8F5E9
+  BorderColor #1B5E20
+  FontColor #1B5E20
+}
+
+skinparam package<<internal>> {
+  BackgroundColor #F5F5F5
+  BorderColor #616161
+  FontColor #424242
+}
+
+hide <<pattern>> stereotype
+hide <<facade>> stereotype
+hide <<internal>> stereotype
+
+'------------------------------------------------------------------------------
+' Game API
+'------------------------------------------------------------------------------
+package "Startup" as pkg_boot <<api>> {
+  class Engine <<facade>> {
+    +Init() : bool
+    +Run()
+    +Shutdown()
+    +GetSceneManager() : SceneManager
+  }
+}
+
+package "World" as pkg_world <<api>> {
+  class SceneManager {
+    +LoadScene(name : string) : bool
+    +Unload()
+    +GetActiveScene() : Scene*
+    +Update(dt : float)
+    +Render()
+  }
+
+  class Scene {
+    +name : string
+    +version : int
+    +background : Color
+    +music : string
+    +AddGameObject(go : GameObject*)
+    +FindByName(name : string) : GameObject*
+    +FindByTag(tag : string) : GameObject*
+    +FindSpawn(name : string) : SpawnPoint*
+    +GetMainCamera() : Camera*
+    +Update(dt : float)
+    +Render()
+    +OnLoad()
+    +OnUnload()
+  }
+
+  class GameObject {
+    +name : string
+    +tag : string
+    +active : bool
+    +AddComponent<T>() : T*
+    +GetComponent<T>() : T*
+    +AdoptComponent(component : Component*) : Component*
+    +GetTransform() : Transform
+    +GetWorldPosition() : Point
+    +GetWorldRotation() : float
+    +GetWorldScale() : Point
+    +AddChild(child : GameObject*)
+    +GetParent() : GameObject*
+    +GetScene() : Scene*
+    +IsActiveInWorld() : bool
+  }
+
+  class Transform {
+    +position : Point
+    +rotation : float
+    +scale : Point
+  }
+
+  class Camera {
+    +backgroundColor : Color
+    +aspectWidth : float
+    +aspectHeight : float
+    +zoom : float
+  }
+}
+
+package "Level" as pkg_level <<api>> {
+  class LevelLoader {
+    +{static} LoadFromFile(path : string) : LevelLoadResult
+    +{static} kSupportedVersion : int
+  }
+
+  class LevelLoadResult {
+    +ok : bool
+    +error : string
+    +scene : Scene
+  }
+
+  class SpawnPoint {
+    +name : string
+    +position : Point
+  }
+
+  class ScriptRegistry {
+    +{static} Register(name : string, factory)
+    +{static} Create(name : string) : BehaviourScript*
+  }
+}
+
+package "UI" as pkg_ui <<api>> {
+  class UIObject {
+    +width
+    +height
+  }
+
+  class Button {
+    +interactable
+    +onClick
+  }
+
+  class Text {
+    +text
+    +font
+    +size
+  }
+}
+
+package "Components and scripts" as pkg_components <<api>> {
+  abstract class Component {
+    #active : bool
+    +OnStart()
+    +OnUpdate(dt : float)
+    +OnDestroy()
+    +GetGameObject() : GameObject*
+    +GetTransform() : Transform
+    +IsActive() : bool
+  }
+
+  class BehaviourScript {
+    +SetProperty(key : string, value : string)
+  }
+  class Sprite {
+    +texturePath : string
+    +tint : Color
+    +Render()
+  }
+  class Animator {
+    +Play()
+    +Stop()
+  }
+  class AudioSource {
+    +Play()
+    +Stop()
+  }
+  class Rigidbody {
+    +mass
+    +bodyType
+  }
+  abstract class Collider
+  class CircleCollider {
+    +radius
+  }
+  class BoxCollider {
+    +width : float
+    +height : float
+    +offset : Point
+    +GetWorldBounds() : Rect
+  }
+  class PolygonCollider
+  class ParticleSystem {
+    +Play()
+    +Stop()
+    +Emit(count : int)
+  }
+}
+
+package "Time, debug and types" as pkg_time <<api>> {
+  together {
+    class Point {
+      +x : float
+      +y : float
+    }
+    class Color {
+      +r : float
+      +g : float
+      +b : float
+      +a : float
+    }
+    class Timer {
+      +duration : float
+      +elapsed : float
+      +IsFinished() : bool
+      +Reset()
+    }
+  }
+  together {
+    class Clock {
+      +GetTime() : float
+      +GetDeltaTime() : float
+      +GetFixedDeltaTime() : float
+      +Tick()
+    }
+    class Keyboard {
+      +{static} GetKey(key : KeyCode) : bool
+    }
+    class KeyCode <<enumeration>>
+    class Rect {
+      +x : float
+      +y : float
+      +width : float
+      +height : float
+      +Intersects(other : Rect) : bool
+    }
+    class Logger {
+      +{static} Log(msg : string)
+      +{static} LogWarning(msg : string)
+      +{static} LogError(msg : string)
+    }
+    class DebugDraw {
+      +{static} DrawLine(a : Point, b : Point, color : Color)
+      +{static} DrawRect(pos : Point, w : float, h : float, color : Color)
+    }
+  }
+}
+
+package "Input and events" as pkg_events <<api>> {
+  interface IKeyListener {
+    +OnKeyPressed()
+    +OnKeyReleased()
+  }
+  interface IMouseListener {
+    +OnMouseMoved()
+    +OnMouseClicked()
+    +OnMousePressed()
+    +OnMouseReleased()
+  }
+  interface IEventListener {
+    +OnEvent(event : Event*) : bool
+  }
+  abstract class Event {
+    +GetType() : EventType
+  }
+  class CollisionEvent
+}
+
+package "Level editor" as pkg_editor <<api>> {
+  class LevelEditor {
+    +CreateObject() : GameObject*
+    +SaveScene(path : string)
+  }
+}
+
+'------------------------------------------------------------------------------
+' Engine internals
+'------------------------------------------------------------------------------
+package "Facades" as pkg_facades <<internal>> {
+  together {
+    interface IInputFacade <<internal>> {
+      +Poll()
+      +GetKey(key : KeyCode) : bool
+      +IsCloseRequested() : bool
+    }
+    class InputFacade <<internal>>
+  }
+  together {
+    interface IAudioFacade <<internal>> {
+      +PlayMusic(path : string)
+      +StopMusic()
+    }
+    class AudioFacade <<internal>>
+  }
+  together {
+    interface IRenderFacade <<internal>> {
+      +BeginFrame(background : Color)
+      +SetCamera(center : Point, rotation : float, zoom : float)
+      +DrawSprite(texture : string, position : Point, rotation : float, scale : Point, tint : Color)
+      +EndFrame()
+      +IsOpen() : bool
+    }
+    class RenderFacade <<internal>>
+  }
+  together {
+    interface IPhysicsFacade <<internal>> {
+      +Step(dt : float)
+      +RegisterBody()
+    }
+    class PhysicsFacade <<internal>>
+  }
+}
+
+together {
+  class ServiceLocator <<pattern>> {
+    +{static} Provide<T>(service : T*)
+    +{static} Get<T>() : T*
+  }
+
+  class EventQueue <<pattern>> {
+    +Push(event : Event*)
+    +Subscribe(type : EventType, listener : IEventListener*)
+    +Dispatch()
+  }
+}
+
+'------------------------------------------------------------------------------
+' Relationships
+'------------------------------------------------------------------------------
+SceneManager o-- "0..1" Scene : active
+Scene o-- "0..*" GameObject
+Scene o-- "0..*" SpawnPoint
+Scene --> "0..1" Camera : mainCamera
+LevelLoader ..> Scene : creates
+LevelLoader ..> ScriptRegistry : creates scripts
+SceneManager ..> LevelLoader
+GameObject ..> ScriptRegistry
+Keyboard ..> IInputFacade
+GameObject *-- Transform
+GameObject o-- "0..*" Component
+GameObject "0..1" o-- "0..*" GameObject : parent
+
+Camera -up-|> GameObject
+UIObject -up-|> GameObject
+Button -up-|> UIObject
+Text -up-|> UIObject
+
+BehaviourScript -up-|> Component
+Sprite -up-|> Component
+Animator -up-|> Component
+AudioSource -up-|> Component
+Rigidbody -up-|> Component
+Collider -up-|> Component
+ParticleSystem -up-|> Component
+CircleCollider -up-|> Collider
+BoxCollider -up-|> Collider
+PolygonCollider -up-|> Collider
+Animator --> "1..*" Sprite : drives
+
+AudioSource ..> IAudioFacade
+Sprite ..> IRenderFacade
+Rigidbody ..> IPhysicsFacade : RegisterBody
+
+CollisionEvent -up-|> Event
+IPhysicsFacade --> EventQueue : CollisionEvent
+
+LevelEditor --> Scene : edits
+LevelEditor --> "0..*" GameObject : selection
+
+Engine --> SceneManager
+Engine --> "0..1" LevelEditor
+Engine --> EventQueue
+Engine --> Clock : Tick
+Engine ..> ServiceLocator : gets facades
+
+IInputFacade <|-- InputFacade
+IAudioFacade <|-- AudioFacade
+IRenderFacade <|-- RenderFacade
+IPhysicsFacade <|-- PhysicsFacade
+
+InputFacade --> "0..*" IKeyListener
+InputFacade --> "0..*" IMouseListener
+
+ServiceLocator ..> IInputFacade
+ServiceLocator ..> IAudioFacade
+ServiceLocator ..> IRenderFacade
+ServiceLocator ..> IPhysicsFacade
+ServiceLocator ..> EventQueue
+
+EventQueue --> "0..*" Event
+EventQueue --> "0..*" IEventListener
+
+@enduml

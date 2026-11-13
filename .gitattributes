@@ -1,0 +1,15 @@
+* text=auto
+
+*.h text
+*.cpp text
+*.md text
+*.json text
+*.yml text
+*.yaml text
+*.puml text
+*.cmake text
+*.ps1 text
+
+*.bmp binary
+*.wav binary
+*.png binary

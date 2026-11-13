@@ -1,0 +1,36 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Bootstrap vcpkg
+        shell: pwsh
+        run: |
+          # Avoids the interactive metrics prompt on a runner with no console.
+          $env:VCPKG_DISABLE_METRICS = "1"
+          git init C:\vcpkg
+          git -C C:\vcpkg remote add origin https://github.com/microsoft/vcpkg.git
+          git -C C:\vcpkg fetch --depth 1 origin fe8e78fac7df2793f9848ed0d27aa59d9c035998
+          git -C C:\vcpkg checkout FETCH_HEAD
+          & C:\vcpkg\bootstrap-vcpkg.bat
+          "VCPKG_ROOT=C:\vcpkg" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Configure
+        run: cmake --preset x64-debug
+
+      - name: Build
+        run: cmake --build --preset x64-debug
+
+      - name: Test
+        run: ctest --preset x64-debug --output-on-failure
