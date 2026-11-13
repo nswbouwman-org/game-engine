@@ -1,5 +1,7 @@
 set(GAME_SOURCES
 	src/main.cpp
+	src/PlayerController.cpp
+	src/CameraFollow.cpp
 )
 
 file(GLOB_RECURSE GAME_HEADERS CONFIGURE_DEPENDS
@@ -30,10 +32,8 @@ set_target_properties(game PROPERTIES
 	VS_DEBUGGER_WORKING_DIRECTORY "$<TARGET_FILE_DIR:game>"
 )
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets")
-	add_custom_command(TARGET game POST_BUILD
-		COMMAND ${CMAKE_COMMAND} -E copy_directory
-			${CMAKE_CURRENT_SOURCE_DIR}/assets
-			$<TARGET_FILE_DIR:game>/assets
-	)
-endif()
+add_custom_command(TARGET game POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory
+		${CMAKE_CURRENT_SOURCE_DIR}/assets
+		$<TARGET_FILE_DIR:game>/assets
+)
