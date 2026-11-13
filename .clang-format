@@ -1,5 +1,5 @@
 # Opmaakregels voor alle C++-bestanden. Visual Studio gebruikt dit bestand automatisch
-# bij Ctrl+K, Ctrl+D. Alle bestanden tegelijk: in terminal -> powershell -ExecutionPolicy Bypass -File tools/format.ps1
+# bij Ctrl+K, Ctrl+D. Alle bestanden tegelijk: tools/format.ps1
 BasedOnStyle: Microsoft
 Language: Cpp
 Standard: c++20
