@@ -1,8 +1,5 @@
-# Wijzigingen ten opzichte van de vorige opzet
 
-Gebruik deze lijst om het technisch document (v0.1, 2-11-2026) en de presentatie bij te werken.
-
-## Build en ontwikkelomgeving
+# Build en ontwikkelomgeving
 
 | Onderwerp | Eerder | Nu | Waarom |
 | --- | --- | --- | --- |
