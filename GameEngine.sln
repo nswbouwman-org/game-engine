@@ -1,24 +1,23 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12402.416 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91E3942}") = "game", "game\game.vcxproj", "{683ACD5C-8913-549E-992C-6D0AE8B56336}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "game", "game\game.vcxproj", "{683ACD5C-8913-549E-992C-6D0AE8B56336}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91E3942}") = "engine", "engine\engine.vcxproj", "{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "engine", "engine\engine.vcxproj", "{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{9581659B-5474-536A-9A9F-E5BB323F27D0}"
 	ProjectSection(SolutionItems) = preProject
-		README.md = README.md
-		vcpkg.json = vcpkg.json
 		.clang-format = .clang-format
-		tools\format.ps1 = tools\format.ps1
-		build\Common.props = build\Common.props
-		docs\ARCHITECTUUR.md = docs\ARCHITECTUUR.md
-		docs\CONVENTIES.md = docs\CONVENTIES.md
-		docs\WIJZIGINGEN.md = docs\WIJZIGINGEN.md
-		docs\uml\README.md = docs\uml\README.md
 		docs\uml\0-klassendiagram.puml = docs\uml\0-klassendiagram.puml
+		docs\ARCHITECTUUR.md = docs\ARCHITECTUUR.md
+		build\Common.props = build\Common.props
+		docs\CONVENTIES.md = docs\CONVENTIES.md
+		tools\format.ps1 = tools\format.ps1
+		README.md = README.md
+		docs\uml\README.md = docs\uml\README.md
+		vcpkg.json = vcpkg.json
 	EndProjectSection
 EndProject
 Global
