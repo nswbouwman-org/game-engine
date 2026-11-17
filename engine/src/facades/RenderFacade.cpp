@@ -58,6 +58,19 @@ namespace engine
 		m_window.draw(sprite);
 	}
 
+	void RenderFacade::DrawText(
+		const std::string& text, const std::string& fontPath, unsigned size, Point position, Color color)
+	{
+		const sf::Font* font = GetFont(fontPath);
+		if (font == nullptr)
+			return;
+
+		sf::Text drawable(*font, text, size);
+		drawable.setPosition({ position.x, position.y });
+		drawable.setFillColor(ToSfml(color));
+		m_window.draw(drawable);
+	}
+
 	sf::RenderWindow& RenderFacade::GetWindow()
 	{
 		return m_window;
@@ -81,6 +94,26 @@ namespace engine
 		}
 
 		auto inserted = m_textures.emplace(path, std::move(texture));
+		return &inserted.first->second;
+	}
+
+	const sf::Font* RenderFacade::GetFont(const std::string& path)
+	{
+		if (auto found = m_fonts.find(path); found != m_fonts.end())
+			return &found->second;
+
+		if (m_missingFonts.contains(path))
+			return nullptr;
+
+		sf::Font font;
+		if (!font.openFromFile(path))
+		{
+			Logger::LogError("Font niet gevonden: " + path);
+			m_missingFonts.insert(path);
+			return nullptr;
+		}
+
+		auto inserted = m_fonts.emplace(path, std::move(font));
 		return &inserted.first->second;
 	}
 

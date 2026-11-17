@@ -24,6 +24,9 @@
     <ClInclude Include="src\scripts\SceneSwitcher.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\SpeedTestMover.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -39,6 +42,9 @@
       <Filter>src\scripts</Filter>
     </ClCompile>
     <ClCompile Include="src\scripts\SceneSwitcher.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
   </ItemGroup>

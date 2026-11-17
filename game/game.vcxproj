@@ -59,6 +59,7 @@
     <ClInclude Include="src\scenes\MenuScene.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
+    <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp" />
@@ -66,6 +67,7 @@
     <ClCompile Include="src\scenes\MenuScene.cpp" />
     <ClCompile Include="src\scripts\PlayerController.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
+    <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>
   <ItemGroup>
     <!-- Bouwt eerst de engine en linkt engine.lib automatisch. -->

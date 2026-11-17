@@ -30,7 +30,7 @@ namespace engine
 
 	float Clock::GetDeltaTime() const
 	{
-		return m_unscaledDeltaTime * m_timeScale;
+		return m_isPaused ? 0.0f : m_unscaledDeltaTime * m_timeScale;
 	}
 
 	float Clock::GetUnscaledDeltaTime() const
@@ -50,8 +50,25 @@ namespace engine
 
 	void Clock::SetTimeScale(float scale)
 	{
-		// TODO(US06 Medium): grenzen (0,25x tot 4x) instelbaar maken.
-		m_timeScale = std::max(scale, 0.0f);
+		m_timeScale = std::clamp(scale, m_minTimeScale, m_maxTimeScale);
+	}
+
+	void Clock::SetTimeScaleLimits(float minScale, float maxScale)
+	{
+		// Een time scale van 0 zou een pauze zijn; daarvoor is SetPaused.
+		m_minTimeScale = std::max(minScale, 0.01f);
+		m_maxTimeScale = std::max(maxScale, m_minTimeScale);
+		SetTimeScale(m_timeScale);
+	}
+
+	bool Clock::IsPaused() const
+	{
+		return m_isPaused;
+	}
+
+	void Clock::SetPaused(bool isPaused)
+	{
+		m_isPaused = isPaused;
 	}
 
 } // namespace engine

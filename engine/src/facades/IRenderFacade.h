@@ -26,7 +26,11 @@ namespace engine
 			virtual void DrawSprite(
 				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) = 0;
 
-			// TODO(US08): DrawText. TODO(US13/US14): DrawLine en DrawRect voor DebugDraw.
+			// Positie is de linkerbovenhoek van de tekst.
+			virtual void DrawText(
+				const std::string& text, const std::string& fontPath, unsigned size, Point position, Color color) = 0;
+
+			// TODO(US13/US14): DrawLine en DrawRect voor DebugDraw.
 	};
 
 } // namespace engine

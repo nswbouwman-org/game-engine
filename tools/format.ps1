@@ -1,4 +1,4 @@
-# Formatteert alle .h- en .cpp-bestanden van engine/ en game/ volgens .clang-format.
+# Formatteert alle .h- en .cpp-bestanden van engine/, game/ en tests/ volgens .clang-format.
 #
 #   powershell -ExecutionPolicy Bypass -File tools/format.ps1          alles formatteren
 #   powershell -ExecutionPolicy Bypass -File tools/format.ps1 -Check   alleen laten zien welke bestanden afwijken
@@ -31,7 +31,7 @@ if (-not $clangFormat) {
     exit 1
 }
 
-$files = Get-ChildItem -Path "$root/engine", "$root/game" -Recurse -Include *.h, *.cpp |
+$files = Get-ChildItem -Path "$root/engine", "$root/game", "$root/tests" -Recurse -Include *.h, *.cpp |
     Where-Object { $_.FullName -notmatch '\\(out|vcpkg_installed)\\' }
 
 if ($Check) {
