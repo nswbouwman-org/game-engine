@@ -1,11 +1,11 @@
 #pragma once
+#include "engine/world/Transform.h"
 
 namespace engine
 {
 
 	class GameObject;
 	class Scene;
-	struct Transform;
 
 	// Basisklasse voor alles wat je aan een GameObject hangt, net als in Unity.
 	//

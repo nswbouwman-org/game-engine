@@ -5,6 +5,7 @@
 
 #include "scripts/PlayerController.h"
 #include "scripts/SceneSwitcher.h"
+#include "scripts/Rotator.h"
 
 void GameplayScene::OnLoad()
 {
@@ -27,6 +28,7 @@ void GameplayScene::OnLoad()
 		auto* rock = CreateGameObject("Rock");
 		rock->GetTransform().position = { 160.0f + 200.0f * static_cast<float>(i), (i % 2 == 0) ? 180.0f : 540.0f };
 		rock->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
+		rock->AddComponent<Rotator>()->speed = 90.0f;
 	}
 
 	// Escape: terug naar het menu.
