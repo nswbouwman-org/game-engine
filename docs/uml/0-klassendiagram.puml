@@ -1,0 +1,220 @@
+' Klassendiagram van de engine in één plaat (de diagrammen 2, 3 en 4 samen).
+' Hulpklassen zoals Point, Color, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
+' Groen = publieke API (engine/include), grijs = intern (engine/src), oranje = library.
+@startuml 0-klassendiagram
+left to right direction
+!include stijl.iuml
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 45
+hide empty members
+title Klassendiagram game engine (Team F)
+
+package "World" <<api>> {
+  class Engine {
+    +Init(settings : EngineSettings) : bool
+    +Run()
+    +Shutdown()
+    +GetSceneManager() : SceneManager&
+  }
+  class SceneManager {
+    +RegisterScene<T>(name : string)
+    +LoadScene(name : string) : bool
+    +GetActiveScene() : Scene*
+  }
+  class Scene {
+    +OnLoad()
+    +OnUnload()
+    +CreateGameObject<T>(name : string) : T*
+    +Destroy(object : GameObject*)
+    +FindByName(name : string) : GameObject*
+    +FindByTag(tag : string) : GameObject*
+    +SetMainCamera(camera : Camera*)
+  }
+  class GameObject {
+    +name : string
+    +tag : string
+    +active : bool
+    +AddComponent<T>(args...) : T*
+    +GetComponent<T>() : T*
+    +RemoveComponent<T>()
+    +GetTransform() : Transform&
+    +GetWorldPosition() : Point
+    +SetParent(parent : GameObject*)
+    +IsActiveInWorld() : bool
+  }
+  class Transform {
+    +position : Point
+    +rotation : float
+    +scale : Point
+  }
+  class Camera {
+    +backgroundColor : Color
+    +zoom : float
+  }
+}
+
+package "UI (US08)" <<api>> {
+  class UIObject {
+    +width : float
+    +height : float
+  }
+  class Text {
+    +text : string
+    +size : unsigned
+  }
+  class Button {
+    +onClick : function
+  }
+}
+
+package "Components" <<api>> {
+  abstract class Component {
+    +OnStart()
+    +OnUpdate(deltaTime : float)
+    +OnRender()
+    +OnDestroy()
+    +GetGameObject() : GameObject*
+    +GetTransform() : Transform&
+  }
+  class BehaviourScript {
+    +OnEvent(event : const Event&)
+    #SubscribeTo(type : EventType)
+  }
+  class Sprite {
+    +texturePath : string
+    +tint : Color
+  }
+  class AudioSource {
+    +clip : string
+    +Play()
+  }
+  class "Rigidbody (US14)" as Rigidbody {
+    +bodyType : BodyType
+    +mass : float
+  }
+  abstract class "Collider (US14)" as Collider {
+    +offset : Point
+    +isTrigger : bool
+  }
+  class BoxCollider {
+    +width : float
+    +height : float
+  }
+  class CircleCollider {
+    +radius : float
+  }
+  class "Animator (US09)" as Animator
+  class "Tween (US10)" as Tween
+  class "ParticleEmitter (US101)" as ParticleEmitter
+  class "NavigationAgent (US13)" as NavigationAgent
+  class "AIStateMachine (US13)" as AIStateMachine
+}
+
+package "Input en events" <<api>> {
+  class Input {
+    +{static} GetKey(key : KeyCode) : bool
+    +{static} GetKeyDown(key : KeyCode) : bool
+    +{static} GetMousePosition() : Point
+  }
+  interface IEventListener {
+    +OnEvent(event : const Event&)
+  }
+  abstract class Event {
+    +GetType() : EventType
+  }
+  class CollisionEvent {
+    +a : GameObject*
+    +b : GameObject*
+    +phase : Phase
+  }
+}
+
+package "Intern (engine/src)" <<intern>> {
+  class ServiceLocator <<intern>> {
+    +{static} Provide<T>(service : T*)
+    +{static} Get<T>() : T*
+  }
+  class EventQueue <<intern>> {
+    +Push(event : unique_ptr<Event>)
+    +Subscribe(type, listener)
+    +Unsubscribe(type, listener)
+    +Dispatch()
+  }
+  interface IRenderFacade <<intern>> {
+    +SetWorldView(center, zoom)
+    +SetScreenView()
+    +DrawSprite(path, pos, rot, scale, tint)
+  }
+  interface IInputFacade <<intern>> {
+    +Poll()
+    +IsKeyHeld / IsKeyPressed(key) : bool
+  }
+  interface IAudioFacade <<intern>> {
+    +PlayEffect(path)
+    +PlayMusic(path)
+    +StopMusic()
+  }
+  interface IPhysicsFacade <<intern>> {
+    +Step(fixedDeltaTime : float)
+  }
+  class RenderFacade <<intern>>
+  class InputFacade <<intern>>
+  class AudioFacade <<intern>>
+  class PhysicsFacade <<intern>>
+}
+
+package "Libraries" <<library>> {
+  class SFML <<library>>
+  class Box2D <<library>>
+}
+
+' --- wereld: ruit = eigenaar ---
+Engine *-- "1" SceneManager
+SceneManager *-- "0..1" Scene : actief
+Scene *-- "0..*" GameObject : eigenaar
+Scene --> "0..1" Camera : mainCamera
+GameObject *-- "1" Transform
+GameObject *-- "0..*" Component
+GameObject --> "0..1" GameObject : parent
+GameObject <|-- Camera
+GameObject <|-- UIObject
+UIObject <|-- Text
+Text <|-- Button
+
+' --- componenten ---
+Component <|-- BehaviourScript
+Component <|-- Sprite
+Component <|-- AudioSource
+Component <|-- Rigidbody
+Component <|-- Collider
+Component <|-- Animator
+Component <|-- Tween
+Component <|-- ParticleEmitter
+Component <|-- NavigationAgent
+Component <|-- AIStateMachine
+Collider <|-- BoxCollider
+Collider <|-- CircleCollider
+IEventListener <|.. BehaviourScript
+Event <|-- CollisionEvent
+
+' --- naar de interne laag: alleen via interfaces ---
+Sprite ..> IRenderFacade
+Input ..> IInputFacade
+AudioSource ..> IAudioFacade
+Rigidbody ..> IPhysicsFacade
+BehaviourScript ..> EventQueue : SubscribeTo
+Engine ..> ServiceLocator : registreert\nfacades
+
+IRenderFacade <|.. RenderFacade
+IInputFacade <|.. InputFacade
+IAudioFacade <|.. AudioFacade
+IPhysicsFacade <|.. PhysicsFacade
+PhysicsFacade ..> EventQueue : CollisionEvent
+EventQueue --> "0..*" IEventListener
+
+RenderFacade ..> SFML
+InputFacade ..> SFML
+AudioFacade ..> SFML
+PhysicsFacade ..> Box2D
+@enduml

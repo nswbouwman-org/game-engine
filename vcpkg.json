@@ -1,0 +1,19 @@
+{
+  "name": "game-engine",
+  "version-string": "0.1.0",
+  "description": "2D game engine voor CodedFun Games (Team F)",
+  "dependencies": [
+    {
+      "name": "sfml",
+      "default-features": false,
+      "features": [ "graphics", "window", "audio" ]
+    },
+    "box2d",
+    {
+      "name": "libtcod",
+      "default-features": false
+    },
+    "nlohmann-json"
+  ],
+  "builtin-baseline": "fe8e78fac7df2793f9848ed0d27aa59d9c035998"
+}

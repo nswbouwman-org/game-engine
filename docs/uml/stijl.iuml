@@ -1,0 +1,64 @@
+' Gedeelde stijl voor alle diagrammen. Groen = publieke API, grijs = intern.
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 120
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 50
+skinparam ArrowColor #455A64
+skinparam ArrowFontColor #455A64
+skinparam ArrowFontSize 11
+skinparam ClassBorderThickness 1.3
+skinparam ClassFontSize 13
+skinparam ClassAttributeFontSize 11
+skinparam ClassFontStyle bold
+skinparam PackageStyle rectangle
+skinparam PackageTitleFontStyle bold
+skinparam PackageTitleFontSize 13
+skinparam class {
+  BackgroundColor #F3FBF4
+  HeaderBackgroundColor #E8F5E9
+  BorderColor #2E7D32
+  FontColor #1B5E20
+  AttributeFontColor #263238
+}
+skinparam class<<intern>> {
+  BackgroundColor #F5F5F5
+  HeaderBackgroundColor #EEEEEE
+  BorderColor #757575
+  FontColor #424242
+}
+skinparam class<<game>> {
+  BackgroundColor #E3F2FD
+  HeaderBackgroundColor #BBDEFB
+  BorderColor #1565C0
+  FontColor #0D47A1
+}
+skinparam class<<library>> {
+  BackgroundColor #FFF3E0
+  HeaderBackgroundColor #FFE0B2
+  BorderColor #E65100
+  FontColor #BF360C
+}
+skinparam package<<api>> {
+  BackgroundColor #F1F8F2
+  BorderColor #2E7D32
+  FontColor #1B5E20
+}
+skinparam package<<intern>> {
+  BackgroundColor #FAFAFA
+  BorderColor #757575
+  FontColor #424242
+}
+skinparam package<<game>> {
+  BackgroundColor #F3F8FD
+  BorderColor #1565C0
+  FontColor #0D47A1
+}
+skinparam package<<library>> {
+  BackgroundColor #FFF8F0
+  BorderColor #E65100
+  FontColor #BF360C
+}
+hide stereotype

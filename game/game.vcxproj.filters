@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{640D9E94-D57E-5BA5-BBC7-F85CB7146BEE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scenes">
+      <UniqueIdentifier>{30C26936-A962-5E82-9DAF-CCEDC78036C9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\scripts">
+      <UniqueIdentifier>{82220B55-5A5E-5381-A4C2-2BA6BD6C6DE6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\scenes\GameplayScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\MenuScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scripts\PlayerController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scripts\SceneSwitcher.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\GameplayScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\MenuScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\PlayerController.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\SceneSwitcher.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

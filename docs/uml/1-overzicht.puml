@@ -1,0 +1,57 @@
+' Diagram 1: overzicht in lagen. Alleen namen; details staan in diagram 2 t/m 4.
+' Elke laag gebruikt alleen de laag eronder.
+@startuml 1-overzicht
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam dpi 120
+skinparam defaultFontSize 12
+skinparam ArrowColor #455A64
+skinparam ArrowFontColor #455A64
+skinparam ranksep 30
+skinparam rectangle {
+  RoundCorner 10
+  BorderThickness 1.6
+}
+
+title Overzicht: de engine in vier lagen
+
+rectangle GAME #E3F2FD;line:1565C0 [
+<b><size:14>Game</size></b>   <color:#555>game/src — de validatie-app</color>
+
+MenuScene · GameplayScene · PlayerController · SceneSwitcher
+]
+
+rectangle API #F1F8F2;line:2E7D32 [
+<b><size:14>Publieke API</size></b>   <color:#555>engine/include — dit ziet de gamedeveloper, géén library-types</color>
+
+<#FFFFFF,#A5D6A7>|= Startup |= World |= Components |= UI |= Input & events |= Level, save & AI |= Tijd & types |
+| Engine | SceneManager | Component | UIObject | Input | LevelLoader | Clock |
+| EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveSystem | Timer |
+| | GameObject | Sprite | Button | IKeyListener | NavigationAgent | Logger |
+| | Transform | Animator, Tween | | IMouseListener | AIStateMachine | DebugDraw |
+| | Camera | AudioSource | | Event, CollisionEvent | | Point, Color |
+| | | Rigidbody, Colliders | | IEventListener | | |
+| | | ParticleEmitter | | | | |
+]
+
+rectangle INT #FAFAFA;line:757575 [
+<b><size:14>Intern</size></b>   <color:#555>engine/src — alleen de engine zelf</color>
+
+<#FFFFFF,#BDBDBD>|= Facades: interface |= Facades: implementatie |= Services |= Systemen |
+| IRenderFacade | RenderFacade | ServiceLocator | NavigationSystem |
+| IInputFacade | InputFacade | EventQueue | FpsCounter |
+| IAudioFacade | AudioFacade | | LevelEditor |
+| IPhysicsFacade | PhysicsFacade | | |
+]
+
+rectangle LIB #FFF8F0;line:E65100 [
+<b><size:14>Libraries</size></b>   <color:#555>via vcpkg</color>
+
+<#FFFFFF,#FFCC80>|= SFML 3 |= Box2D 3 |= libtcod |= nlohmann-json |
+| beeld, input, audio | physics | AI-routes | levels en saves |
+]
+
+GAME -down-> API : gebruikt alleen deze laag
+API -down-> INT : via interfaces en ServiceLocator
+INT -down-> LIB : libraries alleen hier
+@enduml

@@ -1,0 +1,97 @@
+' Diagram 2: de wereld. Engine → SceneManager → Scene → GameObject → Component.
+' De pijlen met een ruit betekenen "is eigenaar van".
+@startuml 2-wereld
+!include stijl.iuml
+skinparam linetype polyline
+title Wereld: scenes, GameObjects en UI
+
+class Engine {
+  +Init(settings : EngineSettings) : bool
+  +Run()
+  +Shutdown()
+  +GetSceneManager() : SceneManager&
+}
+class EngineSettings {
+  +windowTitle : string
+  +windowWidth : unsigned
+  +windowHeight : unsigned
+}
+class SceneManager {
+  +RegisterScene<T>(name : string)
+  +LoadScene(name : string) : bool
+  +GetActiveScene() : Scene*
+}
+class Scene {
+  +OnLoad()
+  +OnUnload()
+  +CreateGameObject<T>(name : string) : T*
+  +Destroy(object : GameObject*)
+  +FindByName(name : string) : GameObject*
+  +FindByTag(tag : string) : GameObject*
+  +SetMainCamera(camera : Camera*)
+  +GetMainCamera() : Camera*
+}
+class GameObject {
+  +name : string
+  +tag : string
+  +active : bool
+  +AddComponent<T>(args...) : T*
+  +GetComponent<T>() : T*
+  +RemoveComponent<T>()
+  +GetTransform() : Transform&
+  +GetWorldPosition() : Point
+  +SetParent(parent : GameObject*)
+  +GetChildren() : vector<GameObject*>
+  +IsActiveInWorld() : bool
+}
+class Transform {
+  +position : Point
+  +rotation : float
+  +scale : Point
+}
+abstract class Component {
+  <i>zie diagram 3</i>
+}
+class Camera {
+  +backgroundColor : Color
+  +zoom : float
+}
+class UIObject {
+  +width : float
+  +height : float
+}
+class Text {
+  +text : string
+  +fontPath : string
+  +size : unsigned
+}
+class Button {
+  +interactable : bool
+  +onClick : function
+}
+
+Engine ..> EngineSettings
+Engine *-- "1" SceneManager
+SceneManager *-- "0..1" Scene : actieve scene
+Scene *-- "0..*" GameObject : eigenaar van\nalle objecten
+Scene -right-> "0..1" Camera : mainCamera
+GameObject *-- "1" Transform
+GameObject *-- "0..*" Component
+GameObject --> "0..1" GameObject : parent
+
+GameObject <|-- Camera
+GameObject <|-- UIObject
+UIObject <|-- Text
+Text <|-- Button
+
+note right of Scene
+  Eigen scenes erven van Scene
+  en vullen zich in OnLoad().
+  Destroy() ruimt op aan het
+  einde van de frame.
+end note
+note bottom of UIObject
+  UI wordt na de wereld getekend,
+  in schermpixels (US08).
+end note
+@enduml
