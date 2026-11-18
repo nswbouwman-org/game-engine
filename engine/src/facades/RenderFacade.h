@@ -27,16 +27,22 @@ namespace engine
 			void DrawSprite(
 				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) override;
 
+			void DrawText(const std::string& text, const std::string& fontPath, unsigned size, Point position,
+				Color color) override;
+
 			// Alleen voor InputFacade: die leest de events van dit venster.
 			sf::RenderWindow& GetWindow();
 
 		private:
 			const sf::Texture* GetTexture(const std::string& path);
+			const sf::Font* GetFont(const std::string& path);
 			static sf::Color ToSfml(Color color);
 
 			sf::RenderWindow m_window;
 			std::unordered_map<std::string, sf::Texture> m_textures;
 			std::unordered_set<std::string> m_missingTextures; // om de fout maar één keer te melden
+			std::unordered_map<std::string, sf::Font> m_fonts;
+			std::unordered_set<std::string> m_missingFonts;
 	};
 
 } // namespace engine

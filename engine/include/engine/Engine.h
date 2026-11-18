@@ -25,6 +25,10 @@ namespace engine
 			std::string windowTitle = "Game";
 			unsigned windowWidth = 1280;
 			unsigned windowHeight = 720;
+
+			// Grenzen voor de gameplay-snelheid (US06).
+			float minTimeScale = 0.25f;
+			float maxTimeScale = 4.0f;
 	};
 
 	// Ingang voor de gamedeveloper.
@@ -53,6 +57,7 @@ namespace engine
 		private:
 			void HandleEngineHotkeys();
 			void StepPhysics();
+			void RenderTimeScale();
 			Color GetClearColor() const;
 
 			std::unique_ptr<RenderFacade> m_renderer;

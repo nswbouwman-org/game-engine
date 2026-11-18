@@ -1,12 +1,13 @@
 # Game engine – Team F
 
 2D game engine in C++ voor CodedFun Games, met een structuur die lijkt op Unity.
-De repository bevat twee projecten in één Visual Studio-solution:
+De repository bevat drie projecten in één Visual Studio-solution:
 
 - **engine**: de engine zelf, als statische library (`engine.lib`).
 - **game**: de validatie-app. Gebruikt de engine precies zoals een gamedeveloper dat zou doen.
+- **tests**: consoleprogramma met tests. Nu: de gameplay-snelheid (`tests/src/Clock_tests.cpp`).
 
-Libraries: SFML 3 (beeld, input, audio), Box2D 3 (physics), libtcod (AI) en nlohmann-json (levels en saves).
+Libraries: SFML 3 (beeld, input, audio), Box2D 3 (physics), libtcod (AI), nlohmann-json (levels en saves) en Catch2 (tests).
 Ze worden automatisch opgehaald door **vcpkg**. CMake is niet nodig.
 
 ---
@@ -82,6 +83,8 @@ engine/
 game/
   src/                      main.cpp, scenes/ en scripts/ van de validatie-app
   assets/                   sprites/, audio/, levels/, fonts/
+tests/
+  src/                      tests, bijvoorbeeld Clock_tests.cpp. Bouwen en daarna out/x64/Debug/tests.exe draaien.
 tools/                      check-public-headers.ps1
 ```
 

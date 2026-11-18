@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <exception>
+#include <format>
 #include <string>
 
 #include "debug/FpsCounter.h"
@@ -17,6 +18,21 @@
 
 namespace engine
 {
+
+	namespace
+	{
+
+		constexpr const char* DebugFontPath = "assets/fonts/arial.ttf";
+
+		std::string FormatTimeScale(float scale)
+		{
+			std::string text = std::format("{:.2f}", scale);
+			if (text.back() == '0')
+				text.pop_back();
+			return text + "x";
+		}
+
+	}
 
 	Engine::Engine() = default;
 
@@ -57,6 +73,8 @@ namespace engine
 		ServiceLocator::Provide<EventQueue>(m_eventQueue.get());
 		ServiceLocator::Provide<Clock>(&m_clock);
 
+		m_clock.SetTimeScaleLimits(settings.minTimeScale, settings.maxTimeScale);
+
 		m_isInitialized = true;
 		Logger::Log("Engine gestart");
 		return true;
@@ -82,6 +100,7 @@ namespace engine
 
 			m_renderer->BeginFrame(GetClearColor()); // 6. tekenen
 			m_sceneManager.Render();
+			RenderTimeScale();
 			m_fpsCounter->Update(m_clock.GetUnscaledDeltaTime());
 			m_fpsCounter->Render();
 			// TODO(US13/US14): DebugDraw tekenen, als allerlaatste.
@@ -123,7 +142,14 @@ namespace engine
 	{
 		// Sneltoetsen van de engine, afgehandeld voordat de game de input ziet.
 		// TODO(US04): F1 zet de FPS-teller aan en uit.
-		// TODO(US06): PageUp / PageDown / Home veranderen m_clock.SetTimeScale(...).
+		if (m_input->IsKeyPressed(KeyCode::PageUp))
+			m_clock.SetTimeScale(m_clock.GetTimeScale() * 2.0f);
+		if (m_input->IsKeyPressed(KeyCode::PageDown))
+			m_clock.SetTimeScale(m_clock.GetTimeScale() / 2.0f);
+		if (m_input->IsKeyPressed(KeyCode::Home))
+			m_clock.SetTimeScale(1.0f);
+		if (m_input->IsKeyPressed(KeyCode::P))
+			m_clock.SetPaused(!m_clock.IsPaused());
 		// TODO(US105): een toets opent de designmode van de LevelEditor.
 	}
 
@@ -150,6 +176,14 @@ namespace engine
 			m_physics->Step(fixedDeltaTime);
 			m_physicsAccumulator -= fixedDeltaTime;
 		}
+	}
+
+	void Engine::RenderTimeScale()
+	{
+		const std::string text = m_clock.IsPaused() ? "0x (pauze)" : FormatTimeScale(m_clock.GetTimeScale());
+
+		m_renderer->SetScreenView();
+		m_renderer->DrawText(text, DebugFontPath, 20, { 10.0f, 10.0f }, Color{ 1.0f, 1.0f, 1.0f, 1.0f });
 	}
 
 } // namespace engine

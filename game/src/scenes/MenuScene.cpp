@@ -5,6 +5,7 @@
 #include <engine/world/Camera.h>
 
 #include "scripts/SceneSwitcher.h"
+#include "scripts/SpeedTestMover.h"
 
 void MenuScene::OnLoad()
 {
@@ -21,6 +22,12 @@ void MenuScene::OnLoad()
 	auto* hint = CreateGameObject<engine::Text>("Hint");
 	hint->text = "Druk op Enter om te starten";
 	hint->GetTransform().position = { 640.0f, 480.0f };
+
+	// Testobject voor de gameplay-snelheid (US06).
+	auto* mover = CreateGameObject("SpeedTestMover");
+	mover->GetTransform().position = { 640.0f, 580.0f };
+	mover->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
+	mover->AddComponent<SpeedTestMover>();
 
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
