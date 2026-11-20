@@ -6,8 +6,8 @@
 namespace engine
 {
 
-	// Implementeer dit om een bericht te krijgen bij muisinvoer (US03 Medium).
-	// TODO(US03): aanmelden bij de InputFacade.
+	// Implement this to receive a callback on mouse input (US03 Medium).
+	// TODO(US03): register with the InputFacade.
 	class IMouseListener
 	{
 		public:

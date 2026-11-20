@@ -5,11 +5,11 @@
 namespace engine
 {
 
-	// Maakt een effect met deeltjes, zoals rook, vuur of een explosie (US101).
+	// Creates a particle effect, such as smoke, fire or an explosion (US101).
 	class ParticleEmitter : public Component
 	{
 		public:
-			// TODO(US101): spawn rate, levensduur, snelheid, richting, grootte en kleur.
+			// TODO(US101): spawn rate, lifetime, speed, direction, size and color.
 			void Play();
 			void Stop();
 			void Emit(int count);

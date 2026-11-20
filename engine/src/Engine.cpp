@@ -48,7 +48,7 @@ namespace engine
 
 		try
 		{
-			// 1. Services aanmaken. Engine is eigenaar (unique_ptr).
+			// 1. Create services. Engine owns them (unique_ptr).
 			m_eventQueue = std::make_unique<EventQueue>();
 			m_renderer =
 				std::make_unique<RenderFacade>(settings.windowWidth, settings.windowHeight, settings.windowTitle);
@@ -60,12 +60,12 @@ namespace engine
 		}
 		catch (const std::exception& exception)
 		{
-			Logger::LogError(std::string("Engine::Init mislukt: ") + exception.what());
+			Logger::LogError(std::string("Engine::Init failed: ") + exception.what());
 			Shutdown();
 			return false;
 		}
 
-		// 2. Registreren bij de ServiceLocator, via hun interface.
+		// 2. Register with the ServiceLocator via their interfaces.
 		ServiceLocator::Provide<IRenderFacade>(m_renderer.get());
 		ServiceLocator::Provide<IInputFacade>(m_input.get());
 		ServiceLocator::Provide<IAudioFacade>(m_audio.get());
@@ -76,7 +76,7 @@ namespace engine
 		m_clock.SetTimeScaleLimits(settings.minTimeScale, settings.maxTimeScale);
 
 		m_isInitialized = true;
-		Logger::Log("Engine gestart");
+		Logger::Log("Engine started");
 		return true;
 	}
 
@@ -84,38 +84,38 @@ namespace engine
 	{
 		if (!m_isInitialized)
 		{
-			Logger::LogError("Engine::Run: roep eerst Init() aan");
+			Logger::LogError("Engine::Run: call Init() first");
 			return;
 		}
 
-		// De game loop. De volgorde is bewust gekozen, zie docs/ARCHITECTUUR.md.
+		// The game loop. The order is deliberate; see docs/ARCHITECTURE.md.
 		while (m_renderer->IsOpen() && !m_input->IsCloseRequested())
 		{
-			m_clock.Tick();                                // 1. tijd meten
-			m_input->Poll();                               // 2. input lezen
-			HandleEngineHotkeys();                         //    sneltoetsen van de engine zelf
-			m_sceneManager.Update(m_clock.GetDeltaTime()); // 3. gamecode (OnStart/OnUpdate)
-			StepPhysics();                                 // 4. physics met vaste stap
-			m_eventQueue->Dispatch();                      // 5. events verdelen
+			m_clock.Tick();                                // 1. measure time
+			m_input->Poll();                               // 2. read input
+			HandleEngineHotkeys();                         //    engine hotkeys
+			m_sceneManager.Update(m_clock.GetDeltaTime()); // 3. game code (OnStart/OnUpdate)
+			StepPhysics();                                 // 4. fixed-step physics
+			m_eventQueue->Dispatch();                      // 5. dispatch events
 
-			m_renderer->BeginFrame(GetClearColor()); // 6. tekenen
+			m_renderer->BeginFrame(GetClearColor()); // 6. draw
 			m_sceneManager.Render();
 			RenderTimeScale();
 			m_fpsCounter->Update(m_clock.GetUnscaledDeltaTime());
 			m_fpsCounter->Render();
-			// TODO(US13/US14): DebugDraw tekenen, als allerlaatste.
+			// TODO(US13/US14): draw DebugDraw last.
 			m_renderer->EndFrame();
 
-			m_sceneManager.EndFrame(); // 7. opruimen en scene wisselen
+			m_sceneManager.EndFrame(); // 7. cleanup and switch scenes
 		}
 	}
 
 	void Engine::Shutdown()
 	{
-		// Eerst de scene, want componenten gebruiken de facades nog in OnDestroy.
+		// Scene first: components still use the facades in OnDestroy.
 		m_sceneManager.UnloadActiveScene();
 
-		// Dan de services afmelden, in omgekeerde volgorde.
+		// Then unregister services, in reverse order.
 		ServiceLocator::Provide<Clock>(nullptr);
 		ServiceLocator::Provide<EventQueue>(nullptr);
 		ServiceLocator::Provide<IPhysicsFacade>(nullptr);
@@ -140,8 +140,8 @@ namespace engine
 
 	void Engine::HandleEngineHotkeys()
 	{
-		// Sneltoetsen van de engine, afgehandeld voordat de game de input ziet.
-		// TODO(US04): F1 zet de FPS-teller aan en uit.
+		// Engine hotkeys, handled before game code sees input.
+		// TODO(US04): F1 toggles the FPS counter.
 		if (m_input->IsKeyPressed(KeyCode::PageUp))
 			m_clock.SetTimeScale(m_clock.GetTimeScale() * 2.0f);
 		if (m_input->IsKeyPressed(KeyCode::PageDown))
@@ -150,7 +150,7 @@ namespace engine
 			m_clock.SetTimeScale(1.0f);
 		if (m_input->IsKeyPressed(KeyCode::P))
 			m_clock.SetPaused(!m_clock.IsPaused());
-		// TODO(US105): een toets opent de designmode van de LevelEditor.
+		// TODO(US105): a key opens the LevelEditor design mode.
 	}
 
 	Color Engine::GetClearColor() const
@@ -165,11 +165,11 @@ namespace engine
 
 	void Engine::StepPhysics()
 	{
-		// Box2D werkt het stabielst met een vaste tijdstap. We tellen de deltaTime op
-		// en doen een physicsstap zolang daar een hele vaste stap in past.
+		// Box2D is most stable with a fixed timestep. Accumulate deltaTime and
+		// step physics while a whole fixed step fits in the accumulator.
 		const float fixedDeltaTime = m_clock.GetFixedDeltaTime();
 		m_physicsAccumulator += m_clock.GetDeltaTime();
-		m_physicsAccumulator = std::min(m_physicsAccumulator, 0.25f); // nooit meer dan 0,25 s inhalen
+		m_physicsAccumulator = std::min(m_physicsAccumulator, 0.25f); // never catch up more than 0.25 s
 
 		while (m_physicsAccumulator >= fixedDeltaTime)
 		{
@@ -180,7 +180,7 @@ namespace engine
 
 	void Engine::RenderTimeScale()
 	{
-		const std::string text = m_clock.IsPaused() ? "0x (pauze)" : FormatTimeScale(m_clock.GetTimeScale());
+		const std::string text = m_clock.IsPaused() ? "0x (pause)" : FormatTimeScale(m_clock.GetTimeScale());
 
 		m_renderer->SetScreenView();
 		m_renderer->DrawText(text, DebugFontPath, 20, { 10.0f, 10.0f }, Color{ 1.0f, 1.0f, 1.0f, 1.0f });

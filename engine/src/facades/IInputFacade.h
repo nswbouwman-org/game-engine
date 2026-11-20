@@ -12,13 +12,13 @@ namespace engine
 		public:
 			virtual ~IInputFacade() = default;
 
-			// Leest alle events van het venster. Engine roept dit één keer per frame aan.
+			// Reads all window events. Engine calls this once per frame.
 			virtual void Poll() = 0;
 			virtual bool IsCloseRequested() const = 0;
 
 			virtual bool IsKeyHeld(KeyCode key) const = 0;
-			virtual bool IsKeyPressed(KeyCode key) const = 0;  // deze frame ingedrukt
-			virtual bool IsKeyReleased(KeyCode key) const = 0; // deze frame losgelaten
+			virtual bool IsKeyPressed(KeyCode key) const = 0;  // pressed this frame
+			virtual bool IsKeyReleased(KeyCode key) const = 0; // released this frame
 
 			virtual bool IsMouseButtonHeld(MouseButton button) const = 0;
 			virtual bool IsMouseButtonPressed(MouseButton button) const = 0;

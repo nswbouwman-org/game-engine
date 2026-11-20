@@ -17,7 +17,7 @@ namespace engine
 			Color color{ 1.0f, 1.0f, 1.0f, 1.0f };
 
 		protected:
-			void RenderSelf() override; // TODO(US08): tekenen via IRenderFacade (DrawText toevoegen)
+			void RenderSelf() override; // TODO(US08): draw via IRenderFacade (add DrawText)
 	};
 
 } // namespace engine

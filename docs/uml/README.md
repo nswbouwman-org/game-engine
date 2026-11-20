@@ -1,27 +1,27 @@
-# Klassendiagrammen
+# Class diagrams
 
-**`0-klassendiagram`** is het volledige klassendiagram in één plaat: wereld, UI, componenten,
-input en events, en de interne laag met facades, ServiceLocator en EventQueue. Gebruik dit in het
-technisch document. Kleine hulpklassen (Point, Color, Clock, Logger, KeyCode, ...) staan in diagram 5.
+**`0-klassendiagram`** is the full class diagram in one image: world, UI, components,
+input and events, and the internal layer with facades, ServiceLocator and EventQueue. Use this in the
+technical document. Small helper classes (Point, Color, Clock, Logger, KeyCode, ...) are in diagram 5.
 
-Daarnaast zijn er vijf kleinere plaatjes die op één deel inzoomen, handig voor uitleg of een presentatie:
+In addition there are five smaller images that zoom in on one part, useful for explanation or a presentation:
 
-| # | Bestand | Laat zien |
+| # | File | Shows |
 | --- | --- | --- |
-| 1 | `1-overzicht` | De vier lagen (game, publieke API, intern, libraries) met alle klassenamen |
-| 2 | `2-wereld` | Engine, SceneManager, Scene, GameObject, Transform, Camera en UI: wie is eigenaar van wat |
-| 3 | `3-componenten` | Component en alle componenten die ervan erven |
-| 4 | `4-facades-en-services` | Hoe componenten via interfaces en de ServiceLocator bij SFML en Box2D komen |
-| 5 | `5-input-events-en-overig` | Input, events, tijd, debug, level/save en de interne systemen |
+| 1 | `1-overzicht` | The four layers (game, public API, internal, libraries) with all class names |
+| 2 | `2-wereld` | Engine, SceneManager, Scene, GameObject, Transform, Camera and UI: who owns what |
+| 3 | `3-componenten` | Component and all components that inherit from it |
+| 4 | `4-facades-en-services` | How components reach SFML and Box2D via interfaces and the ServiceLocator |
+| 5 | `5-input-events-en-overig` | Input, events, time, debug, level/save and the internal systems |
 
-Kleuren: **groen** = publieke API (`engine/include`), **grijs** = intern (`engine/src`),
-**blauw** = game, **oranje** = library. `(USxx)` achter een naam = nog een lege basis voor die user story.
+Colors: **green** = public API (`engine/include`), **gray** = internal (`engine/src`),
+**blue** = game, **orange** = library. `(USxx)` after a name = still an empty stub for that user story.
 
-## Aanpassen
+## Editing
 
-De `.puml`-bestanden zijn de bron; de `.png`'s worden ervan gemaakt. Pas na een wijziging in de code
-ook het diagram aan (Definition of Done). `stijl.iuml` bevat de kleuren voor alle diagrammen.
+The `.puml` files are the source; the `.png`s are generated from them. After a code change,
+update the diagram as well (Definition of Done). `stijl.iuml` holds the colors for all diagrams.
 
-Plaatjes opnieuw maken:
-- **Visual Studio Code** met de extensie *PlantUML*: open een `.puml` en kies *Export Current Diagram*.
-- **Command line** (Java nodig): `java -jar plantuml.jar -tpng docs/uml/*.puml`
+Regenerate images:
+- **Visual Studio Code** with the *PlantUML* extension: open a `.puml` and choose *Export Current Diagram*.
+- **Command line** (Java required): `java -jar plantuml.jar -tpng docs/uml/*.puml`

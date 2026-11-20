@@ -9,7 +9,7 @@ namespace engine
 		Right,
 		Middle,
 
-		Count // altijd als laatste: het aantal knoppen
+		Count // always last: the number of buttons
 	};
 
 } // namespace engine

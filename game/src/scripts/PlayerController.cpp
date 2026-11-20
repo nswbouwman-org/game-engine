@@ -14,10 +14,10 @@ void PlayerController::OnUpdate(float deltaTime)
 	if (Input::GetKey(KeyCode::Right) || Input::GetKey(KeyCode::D))
 		direction.x += 1.0f;
 	if (Input::GetKey(KeyCode::Up) || Input::GetKey(KeyCode::W))
-		direction.y -= 1.0f; // y loopt naar beneden
+		direction.y -= 1.0f; // y increases downward
 	if (Input::GetKey(KeyCode::Down) || Input::GetKey(KeyCode::S))
 		direction.y += 1.0f;
 
-	// TODO(US14): via Rigidbody::SetVelocity, zodat de speler niet door muren loopt.
+	// TODO(US14): via Rigidbody::SetVelocity, so the player cannot walk through walls.
 	GetTransform().position += direction * (speed * deltaTime);
 }

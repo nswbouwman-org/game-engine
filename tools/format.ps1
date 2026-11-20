@@ -1,9 +1,9 @@
-# Formatteert alle .h- en .cpp-bestanden van engine/, game/ en tests/ volgens .clang-format.
+# Formats all .h and .cpp files under engine/, game/, and tests/ according to .clang-format.
 #
-#   powershell -ExecutionPolicy Bypass -File tools/format.ps1          alles formatteren
-#   powershell -ExecutionPolicy Bypass -File tools/format.ps1 -Check   alleen laten zien welke bestanden afwijken
+#   powershell -ExecutionPolicy Bypass -File tools/format.ps1          format everything
+#   powershell -ExecutionPolicy Bypass -File tools/format.ps1 -Check   only show files that differ
 #
-# Gebruikt de clang-format die met Visual Studio meekomt; een eigen clang-format op het PATH mag ook.
+# Uses the clang-format bundled with Visual Studio; a clang-format on PATH is fine too.
 
 param([switch]$Check)
 
@@ -27,7 +27,7 @@ function Find-ClangFormat {
 
 $clangFormat = Find-ClangFormat
 if (-not $clangFormat) {
-    Write-Host "clang-format niet gevonden. Installeer Visual Studio met de workload 'Desktop development with C++'." -ForegroundColor Red
+    Write-Host "clang-format not found. Install Visual Studio with the 'Desktop development with C++' workload." -ForegroundColor Red
     exit 1
 }
 
@@ -41,13 +41,13 @@ if ($Check) {
         if ($LASTEXITCODE -ne 0) { $wrong += $file.FullName }
     }
     if ($wrong.Count -gt 0) {
-        Write-Host "Niet geformatteerd:" -ForegroundColor Yellow
+        Write-Host "Not formatted:" -ForegroundColor Yellow
         $wrong | ForEach-Object { Write-Host "  $_" }
         exit 1
     }
-    Write-Host "OK: alle $($files.Count) bestanden zijn geformatteerd." -ForegroundColor Green
+    Write-Host "OK: all $($files.Count) files are formatted." -ForegroundColor Green
     exit 0
 }
 
 & $clangFormat -i $files.FullName
-Write-Host "$($files.Count) bestanden geformatteerd met $clangFormat" -ForegroundColor Green
+Write-Host "$($files.Count) files formatted with $clangFormat" -ForegroundColor Green

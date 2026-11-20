@@ -6,12 +6,12 @@ namespace engine
 	void NavigationAgent::SetDestination(Point destination)
 	{
 		m_destination = destination;
-		// TODO(US13): route opvragen bij het NavigationSystem.
+		// TODO(US13): request a path from NavigationSystem.
 	}
 
 	void NavigationAgent::OnUpdate(float /*deltaTime*/)
 	{
-		// TODO(US13): langs de route bewegen (via de Rigidbody, zodat de NPC niet door muren gaat).
+		// TODO(US13): move along the path (via Rigidbody so the NPC does not pass through walls).
 	}
 
 } // namespace engine

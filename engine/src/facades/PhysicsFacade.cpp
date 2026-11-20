@@ -9,7 +9,7 @@ namespace engine
 		: m_eventQueue(eventQueue)
 	{
 		b2WorldDef worldDef = b2DefaultWorldDef();
-		worldDef.gravity = b2Vec2{ 0.0f, 0.0f }; // top-down: geen zwaartekracht
+		worldDef.gravity = b2Vec2{ 0.0f, 0.0f }; // top-down: no gravity
 		m_world = b2CreateWorld(&worldDef);
 	}
 
@@ -20,11 +20,11 @@ namespace engine
 
 	void PhysicsFacade::Step(float fixedDeltaTime)
 	{
-		b2World_Step(m_world, fixedDeltaTime, 4); // 4 substeps, zoals Box2D aanraadt
+		b2World_Step(m_world, fixedDeltaTime, 4); // 4 substeps, as Box2D recommends
 
-		// TODO(US14): contactevents ophalen met b2World_GetContactEvents en als
-		//             CollisionEvent op m_eventQueue zetten (zie technisch document 6.5).
-		// TODO(US14): posities van dynamische bodies terugschrijven naar de Transform.
+		// TODO(US14): fetch contact events with b2World_GetContactEvents and push
+		//             CollisionEvent onto m_eventQueue (see technical document 6.5).
+		// TODO(US14): write dynamic body positions back to Transform.
 		(void)m_eventQueue;
 	}
 

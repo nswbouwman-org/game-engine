@@ -11,16 +11,16 @@ namespace engine
 			int y = 0;
 	};
 
-	// Berekent routes en zicht op een raster met libtcod (US13). Intern: alleen voor de engine.
-	// libtcod wordt alleen in NavigationSystem.cpp geïncludeerd.
+	// Computes paths and vision on a grid with libtcod (US13). Internal: engine only.
+	// libtcod is included only in NavigationSystem.cpp.
 	class NavigationSystem
 	{
 		public:
-			// Geeft een lege route bij een onbereikbaar doel (geen crash).
+			// Returns an empty path when the goal is unreachable (no crash).
 			std::vector<GridCell> FindPath(GridCell start, GridCell goal) const;
 
-			// TODO(US13): raster opbouwen uit statische colliders (TCODMap),
-			//             line of sight (computeFov), Dijkstra-kaart voor achtervolgen.
+			// TODO(US13): build grid from static colliders (TCODMap),
+			//             line of sight (computeFov), Dijkstra map for chasing.
 	};
 
 } // namespace engine

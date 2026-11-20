@@ -12,12 +12,12 @@ namespace engine
 
 	void Logger::LogWarning(std::string_view message)
 	{
-		std::cout << "[waarschuwing] " << message << '\n';
+		std::cout << "[warning] " << message << '\n';
 	}
 
 	void Logger::LogError(std::string_view message)
 	{
-		std::cerr << "[fout] " << message << '\n';
+		std::cerr << "[error] " << message << '\n';
 	}
 
 } // namespace engine

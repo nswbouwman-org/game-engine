@@ -20,12 +20,12 @@ namespace engine
 
 	void ParticleEmitter::OnUpdate(float /*deltaTime*/)
 	{
-		// TODO(US101): deeltjes bewegen en laten vervagen.
+		// TODO(US101): move particles and fade them out.
 	}
 
 	void ParticleEmitter::OnRender()
 	{
-		// TODO(US101): deeltjes tekenen via IRenderFacade.
+		// TODO(US101): draw particles via IRenderFacade.
 	}
 
 } // namespace engine

@@ -21,7 +21,7 @@ namespace engine
 		if (m_parent == nullptr)
 			return m_transform.position;
 
-		// TODO(US05 Maximum): ook de rotatie en schaal van de parent meenemen.
+		// TODO(US05 Maximum): also include parent rotation and scale.
 		return m_parent->GetWorldPosition() + m_transform.position;
 	}
 
@@ -66,8 +66,8 @@ namespace engine
 		if (!IsActiveInWorld())
 			return;
 
-		// Met een index en een vaste count: een component dat tijdens OnUpdate wordt
-		// toegevoegd, doet pas de volgende frame mee en de lus loopt niet stuk.
+		// With an index and fixed count: a component added during OnUpdate participates
+		// next frame, so the loop cannot break.
 		const std::size_t count = m_components.size();
 		for (std::size_t i = 0; i < count; ++i)
 		{

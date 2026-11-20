@@ -5,8 +5,8 @@
 namespace engine
 {
 
-	// Meldingen naar de console. Gebruik dit in plaats van std::cout,
-	// zodat alle meldingen er hetzelfde uitzien.
+	// Messages to the console. Use this instead of std::cout,
+	// so all messages look the same.
 	class Logger
 	{
 		public:

@@ -8,14 +8,14 @@ namespace engine
 	bool SaveSystem::Save(const std::string& slot)
 	{
 		// TODO(US11)
-		Logger::LogWarning("SaveSystem::Save is nog niet geïmplementeerd: " + slot);
+		Logger::LogWarning("SaveSystem::Save is not implemented yet: " + slot);
 		return false;
 	}
 
 	bool SaveSystem::Load(const std::string& slot)
 	{
 		// TODO(US11)
-		Logger::LogWarning("SaveSystem::Load is nog niet geïmplementeerd: " + slot);
+		Logger::LogWarning("SaveSystem::Load is not implemented yet: " + slot);
 		return false;
 	}
 

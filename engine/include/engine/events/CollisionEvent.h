@@ -7,8 +7,8 @@ namespace engine
 
 	class GameObject;
 
-	// Wordt door physics op de EventQueue gezet bij het begin (Enter) en einde (Exit)
-	// van een botsing (US14).
+	// Pushed onto the EventQueue by physics at the start (Enter) and end (Exit)
+	// of a collision (US14).
 	class CollisionEvent : public Event
 	{
 		public:

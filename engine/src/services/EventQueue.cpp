@@ -27,7 +27,7 @@ namespace engine
 
 	void EventQueue::Dispatch()
 	{
-		// Alleen de events van dit moment. Zo kan Dispatch nooit in een oneindige lus raken.
+		// Only events at this moment, so Dispatch cannot spin in an infinite loop.
 		std::vector<std::unique_ptr<Event>> current;
 		current.swap(m_events);
 
@@ -37,7 +37,7 @@ namespace engine
 			if (found == m_listeners.end())
 				continue;
 
-			// Kopie: een listener mag zich tijdens OnEvent afmelden.
+			// Copy: a listener may unsubscribe during OnEvent.
 			const std::vector<IEventListener*> listeners = found->second;
 			for (IEventListener* listener : listeners)
 				listener->OnEvent(*event);

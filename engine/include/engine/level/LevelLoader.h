@@ -7,8 +7,8 @@ namespace engine
 
 	class Scene;
 
-	// Vult een scene met de GameObjects uit een JSON-levelbestand (US01).
-	// Bij een ontbrekend of kapot bestand: foutmelding met bestandsnaam en reden, geen crash.
+	// Fills a scene with GameObjects from a JSON level file (US01).
+	// For a missing or corrupt file: error message with file name and reason, no crash.
 	//
 	//     void Level1Scene::OnLoad() { LevelLoader::Load(*this, "assets/levels/level1.json"); }
 	class LevelLoader

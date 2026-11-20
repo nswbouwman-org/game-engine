@@ -11,12 +11,12 @@
 namespace engine
 {
 
-	// Houdt bij welke scenes er zijn en welke actief is.
+	// Keeps track of which scenes exist and which one is active.
 	//
 	//     scenes.RegisterScene<MenuScene>("Menu");
 	//     scenes.LoadScene("Menu");
 	//
-	// Een wissel gebeurt aan het einde van de frame, zodat de lopende frame netjes afloopt.
+	// A switch happens at the end of the frame so the running frame finishes cleanly.
 	class SceneManager
 	{
 		public:
@@ -26,15 +26,15 @@ namespace engine
 			void RegisterScene(const std::string& sceneName);
 			void RegisterScene(const std::string& sceneName, SceneFactory factory);
 
-			// Geeft false en een foutmelding bij een onbekende naam. De huidige scene blijft dan actief.
+			// Returns false and an error message for an unknown name. The current scene stays active.
 			bool LoadScene(const std::string& sceneName);
 			Scene* GetActiveScene() const;
 
-			// TODO(US07): LoadLevel, ReloadLevel en UnloadLevel.
-			// TODO(US02 Maximum): scenes bovenop elkaar, zoals een pauzemenu over Gameplay.
+			// TODO(US07): LoadLevel, ReloadLevel and UnloadLevel.
+			// TODO(US02 Maximum): scenes stacked on top of each other, such as a pause menu over Gameplay.
 
 		private:
-			friend class Engine; // alleen de Engine roept deze functies aan in de game loop
+			friend class Engine; // only Engine calls these functions in the game loop
 
 			void Update(float deltaTime);
 			void Render();
@@ -50,7 +50,7 @@ namespace engine
 	template <typename T>
 	void SceneManager::RegisterScene(const std::string& sceneName)
 	{
-		static_assert(std::is_base_of_v<Scene, T>, "RegisterScene<T>: T moet van Scene erven");
+		static_assert(std::is_base_of_v<Scene, T>, "RegisterScene<T>: T must derive from Scene");
 		RegisterScene(sceneName, [] { return std::make_unique<T>(); });
 	}
 

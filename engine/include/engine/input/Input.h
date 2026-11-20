@@ -7,11 +7,11 @@
 namespace engine
 {
 
-	// Toetsenbord en muis uitlezen vanuit gamecode, zoals Input in Unity (US03).
+	// Read keyboard and mouse from game code, like Input in Unity (US03).
 	//
-	//     if (Input::GetKey(KeyCode::Right)) ...       // wordt ingehouden
-	//     if (Input::GetKeyDown(KeyCode::Space)) ...   // is deze frame ingedrukt
-	//     if (Input::GetKeyUp(KeyCode::Space)) ...     // is deze frame losgelaten
+	//     if (Input::GetKey(KeyCode::Right)) ...       // held down
+	//     if (Input::GetKeyDown(KeyCode::Space)) ...   // pressed this frame
+	//     if (Input::GetKeyUp(KeyCode::Space)) ...     // released this frame
 	class Input
 	{
 		public:
@@ -23,10 +23,10 @@ namespace engine
 			static bool GetMouseButtonDown(MouseButton button);
 			static bool GetMouseButtonUp(MouseButton button);
 
-			// Positie in pixels op het scherm (niet in de wereld).
+			// Position in screen pixels (not in the world).
 			static Point GetMousePosition();
 
-			// TODO(US03 Medium): acties zoals "Jump" in plaats van vaste toetsen, uit een configuratiebestand.
+			// TODO(US03 Medium): actions such as "Jump" instead of fixed keys, from a configuration file.
 	};
 
 } // namespace engine

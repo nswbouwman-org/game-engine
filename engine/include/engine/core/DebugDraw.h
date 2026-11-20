@@ -6,8 +6,8 @@
 namespace engine
 {
 
-	// Lijnen en rechthoeken tekenen om te debuggen, bijvoorbeeld colliders (US14)
-	// of de route van een NPC (US13). Wordt als laatste getekend, boven alles.
+	// Draw lines and rectangles for debugging, for example colliders (US14)
+	// or an NPC path (US13). Drawn last, on top of everything.
 	class DebugDraw
 	{
 		public:

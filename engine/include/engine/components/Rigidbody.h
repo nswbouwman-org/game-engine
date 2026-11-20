@@ -8,19 +8,19 @@ namespace engine
 
 	enum class BodyType
 	{
-		Static,    // muren: bewegen nooit
-		Dynamic,   // bewegen en botsen
-		Kinematic, // bewegen vanuit code, worden niet geduwd
+		Static,    // walls: never move
+		Dynamic,   // move and collide
+		Kinematic, // moved from code, not pushed by forces
 	};
 
-	// Laat een GameObject meedoen met physics (US14). Werkt samen met een Collider.
+	// Lets a GameObject participate in physics (US14). Works together with a Collider.
 	class Rigidbody : public Component
 	{
 		public:
 			BodyType bodyType = BodyType::Dynamic;
 			float mass = 1.0f;
 
-			// TODO(US14): aanmelden bij IPhysicsFacade in OnStart, afmelden in OnDestroy.
+			// TODO(US14): register with IPhysicsFacade in OnStart, unregister in OnDestroy.
 			void SetVelocity(Point velocity);
 			Point GetVelocity() const;
 

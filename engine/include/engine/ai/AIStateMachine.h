@@ -5,12 +5,12 @@
 namespace engine
 {
 
-	// Finite state machine voor NPC-gedrag, zoals rondlopen, achtervolgen en terugkeren (US13).
+	// Finite state machine for NPC behaviour, such as wandering, chasing and returning (US13).
 	class AIStateMachine : public Component
 	{
 		public:
-			// TODO(US13): states en overgangen op basis van afstand tot de speler.
-			// TODO(US13 Medium): in te stellen zonder enginecode.
+			// TODO(US13): states and transitions based on distance to the player.
+			// TODO(US13 Medium): configurable without engine code.
 			void OnUpdate(float deltaTime) override;
 	};
 

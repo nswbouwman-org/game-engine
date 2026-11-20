@@ -2,7 +2,7 @@
 
 #include <engine/world/Transform.h>
 
-// Testobject voor de gameplay-snelheid (US06).
+// Test object for gameplay speed (US06).
 void SpeedTestMover::OnUpdate(float deltaTime)
 {
 	engine::Transform& transform = GetTransform();

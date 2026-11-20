@@ -3,8 +3,8 @@
 namespace engine
 {
 
-	// TODO(US13/US14): de vormen bewaren en ze aan het einde van de frame tekenen
-	//                  via IRenderFacade (DrawLine en DrawRect toevoegen).
+	// TODO(US13/US14): store shapes and draw them at end of frame
+	//                  via IRenderFacade (add DrawLine and DrawRect).
 
 	void DebugDraw::DrawLine(Point /*from*/, Point /*to*/, Color /*color*/)
 	{

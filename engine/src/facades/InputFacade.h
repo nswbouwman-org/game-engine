@@ -3,20 +3,20 @@
 #include <array>
 #include <cstddef>
 
-#include <SFML/Graphics.hpp> // mag: dit bestand staat in engine/src
+#include <SFML/Graphics.hpp> // allowed: this file lives in engine/src
 
 #include "facades/IInputFacade.h"
 
 namespace engine
 {
 
-	// Leest input via SFML. Houdt per toets bij of hij nu en vorige frame ingedrukt was,
-	// zodat we Held, Pressed en Released kunnen onderscheiden.
+	// Reads input via SFML. Tracks per-key state this frame and last frame so we can
+	// distinguish Held, Pressed, and Released.
 	class InputFacade : public IInputFacade
 	{
 		public:
-			// Krijgt het venster van RenderFacade. Dit is de enige plek waar twee facades
-			// elkaar kennen; dat mag, omdat beide in engine/src staan.
+			// Receives the window from RenderFacade. This is the only place two facades
+			// know each other; that is fine because both live in engine/src.
 			explicit InputFacade(sf::RenderWindow& window);
 
 			void Poll() override;

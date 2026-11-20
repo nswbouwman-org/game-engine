@@ -4,7 +4,7 @@
 #include <string>
 #include <unordered_map>
 
-#include <SFML/Audio.hpp> // mag: dit bestand staat in engine/src
+#include <SFML/Audio.hpp> // allowed: this file lives in engine/src
 
 #include "facades/IAudioFacade.h"
 
@@ -23,14 +23,14 @@ namespace engine
 		private:
 			const sf::SoundBuffer* GetBuffer(const std::string& path);
 
-			// Een SoundBuffer moet langer bestaan dan elke Sound die hem gebruikt: daarom een cache.
+			// A SoundBuffer must outlive every Sound that uses it; hence the cache.
 			std::unordered_map<std::string, sf::SoundBuffer> m_buffers;
 
-			// Een sf::Sound speelt alleen zolang het object bestaat. std::list, zodat een
-			// sound niet verplaatst wordt als er een bij komt.
+			// sf::Sound only plays while the object exists. std::list so a sound is not
+			// moved when another is appended.
 			std::list<sf::Sound> m_sounds;
 
-			sf::Music m_music; // wordt gestreamd vanaf schijf
+			sf::Music m_music; // streamed from disk
 	};
 
 } // namespace engine
