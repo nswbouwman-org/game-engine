@@ -8,7 +8,7 @@ namespace engine
 
 	BehaviourScript::~BehaviourScript()
 	{
-		// Afmelden, anders roept de EventQueue straks een verwijderd object aan.
+		// Unsubscribe, or EventQueue may call a destroyed object later.
 		if (EventQueue* queue = ServiceLocator::Get<EventQueue>())
 		{
 			for (EventType type : m_subscriptions)

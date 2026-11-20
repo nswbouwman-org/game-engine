@@ -8,16 +8,16 @@ namespace engine
 	class GameObject;
 	class Scene;
 
-	// Ingame leveleditor (US105). Intern: Engine opent de designmode met een sneltoets.
+	// In-game level editor (US105). Internal: Engine opens design mode via a hotkey.
 	class LevelEditor
 	{
 		public:
 			void Toggle();
 			bool IsOpen() const;
 
-			// TODO(US105): objecten toevoegen uit een lijst, verplaatsen met de muis en verwijderen.
+			// TODO(US105): add objects from a list, move with the mouse, delete.
 			GameObject* CreateObject(Scene& scene);
-			bool SaveScene(const Scene& scene, const std::string& path); // naar het levelformaat van US01
+			bool SaveScene(const Scene& scene, const std::string& path); // to the US01 level format
 
 		private:
 			bool m_isOpen = false;

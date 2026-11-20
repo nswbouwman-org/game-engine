@@ -6,16 +6,16 @@
 namespace engine
 {
 
-	// Basisklasse voor de vorm van een object in physics (US14).
-	// Gebruik BoxCollider of CircleCollider.
+	// Base class for an object's physics shape (US14).
+	// Use BoxCollider or CircleCollider.
 	class Collider : public Component
 	{
 		public:
-			Point offset;           // ten opzichte van het midden van het GameObject
-			bool isTrigger = false; // TODO(US14 Medium): detectie zonder botsing
+			Point offset;           // relative to the center of the GameObject
+			bool isTrigger = false; // TODO(US14 Medium): detection without collision
 
 		protected:
-			Collider() = default; // abstract: maak een BoxCollider of CircleCollider
+			Collider() = default; // abstract: create a BoxCollider or CircleCollider
 	};
 
 } // namespace engine

@@ -16,7 +16,7 @@ namespace engine
 		if (renderer == nullptr)
 			return;
 
-		// Het component kent geen SFML: het geeft alleen het pad en de Transform door.
+		// The component does not know SFML: it only passes the path and Transform.
 		const GameObject* object = GetGameObject();
 		const Transform& transform = object->GetTransform();
 		renderer->DrawSprite(texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint);

@@ -7,16 +7,16 @@
 namespace engine
 {
 
-	// Speelt animaties uit een spritesheet af door het stuk van de texture
-	// van de Sprite op hetzelfde GameObject te wisselen (US09).
+	// Plays animations from a spritesheet by swapping the Sprite's texture region
+	// on the same GameObject (US09).
 	class Animator : public Component
 	{
 		public:
-			// TODO(US09): animaties toevoegen (naam, frames, framerate, herhalen of eenmalig).
+			// TODO(US09): add animations (name, frames, framerate, loop or play once).
 			void Play(const std::string& animationName);
 			void Stop();
 
-			// TODO(US09 Medium): state machine met overgangen, animaties laden uit een bestand.
+			// TODO(US09 Medium): state machine with transitions, load animations from a file.
 	};
 
 } // namespace engine

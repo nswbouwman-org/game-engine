@@ -10,7 +10,7 @@ namespace engine
 
 	void FpsCounter::Update(float unscaledDeltaTime)
 	{
-		// Elke 0,5 seconde de getoonde waarde bijwerken.
+		// Refresh the displayed value every 0.5 seconds.
 		m_timeSinceRefresh += unscaledDeltaTime;
 		++m_framesSinceRefresh;
 		if (m_timeSinceRefresh >= 0.5f)
@@ -25,7 +25,7 @@ namespace engine
 	{
 		if (!m_isVisible)
 			return;
-		// TODO(US04): m_shownFps rechtsboven tekenen (heeft DrawText van US08 nodig).
+		// TODO(US04): draw m_shownFps top-right (needs DrawText from US08).
 	}
 
 } // namespace engine

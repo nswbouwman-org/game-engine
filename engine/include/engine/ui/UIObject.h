@@ -5,16 +5,16 @@
 namespace engine
 {
 
-	// Basisklasse voor HUD en menu's (US08). UI-objecten staan vast op het scherm,
-	// bewegen niet mee met de camera en worden altijd boven de wereld getekend.
-	// De positie in de Transform is in schermpixels.
+	// Base class for HUD and menus (US08). UI objects stay fixed on the screen,
+	// do not move with the camera and are always drawn above the world.
+	// The position in the Transform is in screen pixels.
 	class UIObject : public GameObject
 	{
 		public:
 			float width = 0.0f;
 			float height = 0.0f;
 
-			// TODO(US08 Medium): anker (hoek of midden van het scherm).
+			// TODO(US08 Medium): anchor (corner or center of the screen).
 	};
 
 } // namespace engine

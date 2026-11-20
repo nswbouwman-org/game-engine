@@ -8,10 +8,10 @@ namespace engine
 		public:
 			virtual ~IPhysicsFacade() = default;
 
-			// Eén vaste stap van de simulatie. Engine roept dit aan met een vaste tijdstap.
+			// One fixed simulation step. Engine calls this with a fixed timestep.
 			virtual void Step(float fixedDeltaTime) = 0;
 
-			// TODO(US14): RegisterBody / UnregisterBody voor Rigidbody + Collider.
+			// TODO(US14): RegisterBody / UnregisterBody for Rigidbody + Collider.
 			// TODO(US14 Maximum): Raycast.
 	};
 

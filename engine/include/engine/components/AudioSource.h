@@ -7,7 +7,7 @@
 namespace engine
 {
 
-	// Speelt een geluidseffect af, fire and forget (US12).
+	// Plays a sound effect, fire and forget (US12).
 	//
 	//     auto* audio = player->AddComponent<engine::AudioSource>();
 	//     audio->clip = "assets/audio/jump.wav";
@@ -19,7 +19,7 @@ namespace engine
 
 			void Play();
 
-			// TODO(US12 Medium): volume. TODO(US12 Maximum): links/rechts en afstand tot de speler.
+			// TODO(US12 Medium): volume. TODO(US12 Maximum): left/right pan and distance to the player.
 	};
 
 } // namespace engine

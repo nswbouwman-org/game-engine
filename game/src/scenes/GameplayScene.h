@@ -2,7 +2,7 @@
 
 #include <engine/world/Scene.h>
 
-// Speelbare demo: een speler die je met de pijltjes of WASD bestuurt (US02, US05).
+// Playable demo: a player you control with arrow keys or WASD (US02, US05).
 class GameplayScene : public engine::Scene
 {
 	public:

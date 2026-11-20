@@ -13,7 +13,7 @@ namespace engine
 			bool interactable = true;
 			std::function<void()> onClick;
 
-			// TODO(US08 Medium): hover en klik afhandelen via Input.
+			// TODO(US08 Medium): handle hover and click via Input.
 	};
 
 } // namespace engine

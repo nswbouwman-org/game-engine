@@ -3,8 +3,8 @@
 namespace engine
 {
 
-	// Alle soorten events. Een nieuw soort event? Voeg hier een waarde toe
-	// en maak een klasse die van Event erft (zie CollisionEvent).
+	// All event kinds. Adding a new kind? Add a value here
+	// and create a class that inherits from Event (see CollisionEvent).
 	enum class EventType
 	{
 		Collision,

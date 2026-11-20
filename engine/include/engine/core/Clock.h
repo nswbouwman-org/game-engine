@@ -5,31 +5,31 @@
 namespace engine
 {
 
-	// Meet de tijd per frame. Engine roept Tick() één keer per frame aan.
+	// Measures time per frame. Engine calls Tick() once per frame.
 	class Clock
 	{
 		public:
 			void Tick();
 
-			// Tijd sinds de start, in seconden (niet geschaald).
+			// Time since start, in seconds (not scaled).
 			float GetTime() const;
 
-			// Tijd van de vorige frame, vermenigvuldigd met de time scale (0 tijdens pauze).
-			// Dit gaat naar OnUpdate en naar physics.
+			// Previous frame time, multiplied by the time scale (0 while paused).
+			// This goes to OnUpdate and to physics.
 			float GetDeltaTime() const;
 
-			// Echte tijd van de vorige frame. Voor de FPS-teller en de UI (US04, US06).
+			// Real previous frame time. For the FPS counter and the UI (US04, US06).
 			float GetUnscaledDeltaTime() const;
 
-			// Vaste stap voor physics: 1/60 seconde.
+			// Fixed step for physics: 1/60 second.
 			float GetFixedDeltaTime() const;
 
-			// Gameplay-snelheid (US06). 1 = normaal, 2 = twee keer zo snel.
+			// Gameplay speed (US06). 1 = normal, 2 = twice as fast.
 			float GetTimeScale() const;
-			void SetTimeScale(float scale); // begrensd tussen de ingestelde grenzen
+			void SetTimeScale(float scale); // clamped between the configured limits
 			void SetTimeScaleLimits(float minScale, float maxScale);
 
-			// Pauze laat de time scale ongemoeid, zodat hervatten op dezelfde snelheid doorgaat.
+			// Pause leaves the time scale unchanged so resuming continues at the same speed.
 			bool IsPaused() const;
 			void SetPaused(bool isPaused);
 

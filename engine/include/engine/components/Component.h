@@ -7,16 +7,16 @@ namespace engine
 	class Scene;
 	struct Transform;
 
-	// Basisklasse voor alles wat je aan een GameObject hangt, net als in Unity.
+	// Base class for everything you attach to a GameObject, like in Unity.
 	//
-	// Levenscyclus:
-	//   OnStart()   één keer, vlak voor de eerste OnUpdate
-	//   OnUpdate()  elke frame, als het component én het GameObject actief zijn
-	//   OnRender()  elke frame na de update; componenten die iets tekenen overschrijven dit
-	//   OnDestroy() als het component of zijn GameObject wordt opgeruimd
+	// Lifecycle:
+	//   OnStart()   once, just before the first OnUpdate
+	//   OnUpdate()  every frame, when the component and GameObject are active
+	//   OnRender()  every frame after update; components that draw override this
+	//   OnDestroy() when the component or its GameObject is cleaned up
 	//
-	// Let op: in de constructor hangt het component nog niet aan een GameObject.
-	// Haal andere componenten en services dus op in OnStart.
+	// Note: in the constructor the component is not yet attached to a GameObject.
+	// Get other components and services in OnStart instead.
 	class Component
 	{
 		public:
@@ -35,7 +35,7 @@ namespace engine
 			void SetActive(bool isActive);
 
 		private:
-			friend class GameObject; // GameObject zet de eigenaar en de interne vlaggen
+			friend class GameObject; // GameObject sets the owner and internal flags
 
 			GameObject* m_gameObject = nullptr;
 			bool m_isActive = true;

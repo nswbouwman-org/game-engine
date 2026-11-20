@@ -38,7 +38,7 @@ namespace engine
 
 	void RenderFacade::SetScreenView()
 	{
-		// TODO(US08 Medium): view aanpassen als het venster van grootte verandert.
+		// TODO(US08 Medium): update the view when the window is resized.
 		m_window.setView(m_window.getDefaultView());
 	}
 
@@ -49,8 +49,8 @@ namespace engine
 		if (texture == nullptr)
 			return;
 
-		sf::Sprite sprite(*texture);                               // SFML 3: een sprite heeft altijd een texture
-		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // draaien om het midden
+		sf::Sprite sprite(*texture);                               // SFML 3: a sprite always has a texture
+		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // rotate about the center
 		sprite.setPosition({ position.x, position.y });
 		sprite.setRotation(sf::degrees(rotation));
 		sprite.setScale({ scale.x, scale.y });
@@ -78,7 +78,7 @@ namespace engine
 
 	const sf::Texture* RenderFacade::GetTexture(const std::string& path)
 	{
-		// Een texture wordt één keer geladen en daarna uit de cache gehaald.
+		// Each texture is loaded once, then served from the cache.
 		if (auto found = m_textures.find(path); found != m_textures.end())
 			return &found->second;
 
@@ -88,7 +88,7 @@ namespace engine
 		sf::Texture texture;
 		if (!texture.loadFromFile(path))
 		{
-			Logger::LogError("Texture niet gevonden: " + path);
+			Logger::LogError("Texture not found: " + path);
 			m_missingTextures.insert(path);
 			return nullptr;
 		}
@@ -108,7 +108,7 @@ namespace engine
 		sf::Font font;
 		if (!font.openFromFile(path))
 		{
-			Logger::LogError("Font niet gevonden: " + path);
+			Logger::LogError("Font not found: " + path);
 			m_missingFonts.insert(path);
 			return nullptr;
 		}

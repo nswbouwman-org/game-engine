@@ -6,12 +6,12 @@
 namespace engine
 {
 
-	// Laat een NPC via een route naar een doel lopen, om obstakels heen (US13).
-	// De route komt van het NavigationSystem (libtcod) in engine/src/navigation.
+	// Makes an NPC walk along a path to a destination, around obstacles (US13).
+	// The path comes from NavigationSystem (libtcod) in engine/src/navigation.
 	class NavigationAgent : public Component
 	{
 		public:
-			float speed = 100.0f; // pixels per seconde
+			float speed = 100.0f; // pixels per second
 
 			void SetDestination(Point destination);
 			void OnUpdate(float deltaTime) override;

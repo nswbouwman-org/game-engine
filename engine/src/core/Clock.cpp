@@ -18,7 +18,7 @@ namespace engine
 		const std::chrono::duration<float> frame = now - m_lastTick;
 		m_lastTick = now;
 
-		// Begrensd, zodat een breakpoint of trage frame de wereld niet laat "teleporteren".
+		// Clamped so a breakpoint or slow frame does not make the world "teleport".
 		m_unscaledDeltaTime = std::min(frame.count(), 0.25f);
 		m_time += m_unscaledDeltaTime;
 	}
@@ -55,7 +55,7 @@ namespace engine
 
 	void Clock::SetTimeScaleLimits(float minScale, float maxScale)
 	{
-		// Een time scale van 0 zou een pauze zijn; daarvoor is SetPaused.
+		// A time scale of 0 would mean pause; use SetPaused for that.
 		m_minTimeScale = std::max(minScale, 0.01f);
 		m_maxTimeScale = std::max(maxScale, m_minTimeScale);
 		SetTimeScale(m_timeScale);

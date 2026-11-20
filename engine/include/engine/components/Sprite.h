@@ -8,15 +8,15 @@
 namespace engine
 {
 
-	// Tekent een afbeelding op de positie van het GameObject. Het draaipunt is het midden.
+	// Draws an image at the GameObject's position. The pivot is the center.
 	class Sprite : public Component
 	{
 		public:
-			std::string texturePath; // bijvoorbeeld "assets/sprites/player.png"
+			std::string texturePath; // for example "assets/sprites/player.png"
 			Color tint{ 1.0f, 1.0f, 1.0f, 1.0f };
 
-			// TODO(US09): een stuk van de texture tonen (textureRect), voor spritesheets.
-			// TODO: tekenvolgorde (sortingOrder) als objecten over elkaar heen vallen.
+			// TODO(US09): show a region of the texture (textureRect), for spritesheets.
+			// TODO: draw order (sortingOrder) when objects overlap.
 
 			void OnRender() override;
 	};

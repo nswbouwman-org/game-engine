@@ -6,13 +6,13 @@
 namespace engine
 {
 
-	// Het beeld op de wereld. Het midden van het scherm staat op de wereldpositie van de camera.
-	// Hang de camera onder de speler (SetParent) om hem te laten volgen.
+	// The view onto the world. The center of the screen is at the camera's world position.
+	// Parent the camera to the player (SetParent) to make it follow.
 	class Camera : public GameObject
 	{
 		public:
 			Color backgroundColor{ 0.0f, 0.0f, 0.0f, 1.0f };
-			float zoom = 1.0f; // 2 = twee keer zo dichtbij
+			float zoom = 1.0f; // 2 = twice as close
 	};
 
 } // namespace engine

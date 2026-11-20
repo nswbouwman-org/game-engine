@@ -2,7 +2,7 @@
 
 #include <engine/components/BehaviourScript.h>
 
-// Testobject voor de gameplay-snelheid (US06).
+// Test object for gameplay speed (US06).
 class SpeedTestMover : public engine::BehaviourScript
 {
 	public:

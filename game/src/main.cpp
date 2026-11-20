@@ -1,6 +1,6 @@
-// Validatie-app: laat elke feature van de engine zien.
-// Deze code gebruikt de engine precies zoals een gamedeveloper dat zou doen:
-// alleen headers uit engine/include, nooit SFML of Box2D.
+// Validation app: demonstrates every engine feature.
+// This code uses the engine exactly as a game developer would:
+// only headers from engine/include, never SFML or Box2D.
 
 #include <engine/Engine.h>
 
@@ -10,7 +10,7 @@
 int main()
 {
 	engine::Engine engine;
-	if (!engine.Init({ "Validatie-app", 1280, 720 }))
+	if (!engine.Init({ "Validation app", 1280, 720 }))
 		return 1;
 
 	engine::SceneManager& scenes = engine.GetSceneManager();
@@ -18,7 +18,7 @@ int main()
 	scenes.RegisterScene<GameplayScene>("Gameplay");
 	scenes.LoadScene("Menu");
 
-	engine.Run(); // draait tot het venster sluit
+	engine.Run(); // runs until the window closes
 	engine.Shutdown();
 	return 0;
 }

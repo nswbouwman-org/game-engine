@@ -5,11 +5,11 @@
 namespace engine
 {
 
-	// Gegevens opslaan en terugladen (US11).
+	// Save and load data (US11).
 	class SaveSystem
 	{
 		public:
-			// TODO(US11): getallen, tekst en lijsten opslaan. Ontbrekend bestand = nieuwe lege save.
+			// TODO(US11): save numbers, strings and lists. Missing file = new empty save.
 			[[nodiscard]] static bool Save(const std::string& slot);
 			[[nodiscard]] static bool Load(const std::string& slot);
 	};

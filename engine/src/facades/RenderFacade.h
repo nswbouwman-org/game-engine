@@ -4,14 +4,14 @@
 #include <unordered_map>
 #include <unordered_set>
 
-#include <SFML/Graphics.hpp> // mag: dit bestand staat in engine/src
+#include <SFML/Graphics.hpp> // allowed: this file lives in engine/src
 
 #include "facades/IRenderFacade.h"
 
 namespace engine
 {
 
-	// Tekent met SFML. Eigenaar van het venster en van de texture-cache.
+	// Renders with SFML. Owns the window and the texture cache.
 	class RenderFacade : public IRenderFacade
 	{
 		public:
@@ -30,7 +30,7 @@ namespace engine
 			void DrawText(const std::string& text, const std::string& fontPath, unsigned size, Point position,
 				Color color) override;
 
-			// Alleen voor InputFacade: die leest de events van dit venster.
+			// For InputFacade only: it reads events from this window.
 			sf::RenderWindow& GetWindow();
 
 		private:
@@ -40,7 +40,7 @@ namespace engine
 
 			sf::RenderWindow m_window;
 			std::unordered_map<std::string, sf::Texture> m_textures;
-			std::unordered_set<std::string> m_missingTextures; // om de fout maar één keer te melden
+			std::unordered_set<std::string> m_missingTextures; // log each missing texture only once
 			std::unordered_map<std::string, sf::Font> m_fonts;
 			std::unordered_set<std::string> m_missingFonts;
 	};

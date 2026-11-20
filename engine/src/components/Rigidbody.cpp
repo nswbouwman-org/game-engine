@@ -3,7 +3,7 @@
 namespace engine
 {
 
-	// TODO(US14): de snelheid doorgeven aan de body in PhysicsFacade.
+	// TODO(US14): pass velocity to the body in PhysicsFacade.
 
 	void Rigidbody::SetVelocity(Point velocity)
 	{

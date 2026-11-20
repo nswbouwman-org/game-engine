@@ -5,8 +5,8 @@
 #include <engine/components/BehaviourScript.h>
 #include <engine/input/KeyCode.h>
 
-// Wisselt van scene als je op een toets drukt.
-// Laat zien dat een component argumenten kan krijgen via AddComponent:
+// Switches scene when you press a key.
+// Shows that a component can receive arguments via AddComponent:
 //     object->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
 class SceneSwitcher : public engine::BehaviourScript
 {

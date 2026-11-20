@@ -5,8 +5,8 @@
 namespace engine
 {
 
-	// Implementeer dit om een bericht te krijgen bij een toetsaanslag (US03 Medium).
-	// TODO(US03): aanmelden bij de InputFacade.
+	// Implement this to receive a callback on a key press (US03 Medium).
+	// TODO(US03): register with the InputFacade.
 	class IKeyListener
 	{
 		public:

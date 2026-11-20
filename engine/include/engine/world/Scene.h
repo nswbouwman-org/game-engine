@@ -14,8 +14,8 @@ namespace engine
 	class Camera;
 	class SceneManager;
 
-	// Een scene bevat GameObjects, zoals het menu of een level.
-	// Maak een eigen scene door hiervan te erven en OnLoad te overschrijven:
+	// A scene contains GameObjects, such as the menu or a level.
+	// Create your own scene by inheriting from this and overriding OnLoad:
 	//
 	//     class MenuScene : public engine::Scene
 	//     {
@@ -23,7 +23,7 @@ namespace engine
 	//         void OnLoad() override { CreateGameObject("Logo"); }
 	//     };
 	//
-	// De scene is eigenaar van al zijn GameObjects (ook de children).
+	// The scene owns all its GameObjects (including children).
 	class Scene
 	{
 		public:
@@ -33,16 +33,16 @@ namespace engine
 			Scene(const Scene&) = delete;
 			Scene& operator=(const Scene&) = delete;
 
-			// Levenscyclus (US02). OnLoad vult de scene, OnUnload ruimt eigen dingen op.
+			// Lifecycle (US02). OnLoad fills the scene, OnUnload cleans up your own resources.
 			virtual void OnLoad() {}
 			virtual void OnUnload() {}
 
-			// Maakt een GameObject (of een subklasse zoals Camera) in deze scene.
-			// Objecten die tijdens een frame worden gemaakt, doen vanaf de volgende frame mee.
+			// Creates a GameObject (or a subclass such as Camera) in this scene.
+			// Objects created during a frame participate from the next frame onward.
 			template <typename T = GameObject>
 			T* CreateGameObject(const std::string& objectName);
 
-			// Markeert het object en zijn children. Ze worden aan het einde van de frame opgeruimd.
+			// Marks the object and its children. They are cleaned up at the end of the frame.
 			void Destroy(GameObject* object);
 
 			GameObject* FindByName(const std::string& objectName) const;
@@ -56,7 +56,7 @@ namespace engine
 			std::size_t GetObjectCount() const;
 
 		private:
-			friend class SceneManager; // alleen de SceneManager laadt, update en tekent scenes
+			friend class SceneManager; // only SceneManager loads, updates and renders scenes
 
 			GameObject* AddGameObject(std::unique_ptr<GameObject> object);
 			void Update(float deltaTime);
@@ -72,7 +72,7 @@ namespace engine
 	template <typename T>
 	T* Scene::CreateGameObject(const std::string& objectName)
 	{
-		static_assert(std::is_base_of_v<GameObject, T>, "CreateGameObject<T>: T moet van GameObject erven");
+		static_assert(std::is_base_of_v<GameObject, T>, "CreateGameObject<T>: T must derive from GameObject");
 
 		auto object = std::make_unique<T>();
 		object->name = objectName;
