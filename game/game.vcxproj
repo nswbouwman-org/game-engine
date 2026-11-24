@@ -57,6 +57,7 @@
   <ItemGroup>
     <ClInclude Include="src\scenes\GameplayScene.h" />
     <ClInclude Include="src\scenes\MenuScene.h" />
+    <ClInclude Include="src\scripts\HudController.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
@@ -65,6 +66,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scenes\GameplayScene.cpp" />
     <ClCompile Include="src\scenes\MenuScene.cpp" />
+    <ClCompile Include="src\scripts\HudController.cpp" />
     <ClCompile Include="src\scripts\PlayerController.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />

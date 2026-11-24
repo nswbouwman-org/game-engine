@@ -57,6 +57,9 @@ namespace engine
 			Scene* GetScene() const;
 
 		protected:
+			// For subclasses that update themselves, such as Button (US08). Called after the components.
+			virtual void UpdateSelf(float /*deltaTime*/) {}
+
 			// For subclasses that draw themselves, such as Text (US08). Called after the components.
 			virtual void RenderSelf() {}
 

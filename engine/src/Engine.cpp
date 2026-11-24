@@ -181,9 +181,10 @@ namespace engine
 	void Engine::RenderTimeScale()
 	{
 		const std::string text = m_clock.IsPaused() ? "0x (pause)" : FormatTimeScale(m_clock.GetTimeScale());
+		const Point windowSize = m_renderer->GetWindowSize();
 
 		m_renderer->SetScreenView();
-		m_renderer->DrawText(text, DebugFontPath, 20, { 10.0f, 10.0f }, Color{ 1.0f, 1.0f, 1.0f, 1.0f });
+		m_renderer->DrawText(text, DebugFontPath, 20, { 10.0f, windowSize.y - 30.0f }, Color{ 1.0f, 1.0f, 1.0f, 1.0f });
 	}
 
 } // namespace engine
