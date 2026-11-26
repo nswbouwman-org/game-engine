@@ -12,12 +12,12 @@ namespace engine
 	{
 		public:
 			std::string text;
-			std::string fontPath = "assets/fonts/default.ttf";
+			std::string fontPath = "assets/fonts/arial.ttf";
 			unsigned size = 24;
 			Color color{ 1.0f, 1.0f, 1.0f, 1.0f };
 
 		protected:
-			void RenderSelf() override; // TODO(US08): draw via IRenderFacade (add DrawText)
+			void RenderSelf() override;
 	};
 
 } // namespace engine

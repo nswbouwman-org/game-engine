@@ -1,10 +1,11 @@
 #include "scenes/MenuScene.h"
 
 #include <engine/components/Sprite.h>
+#include <engine/ui/Button.h>
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
+#include <engine/world/SceneManager.h>
 
-#include "scripts/SceneSwitcher.h"
 #include "scripts/SpeedTestMover.h"
 
 void MenuScene::OnLoad()
@@ -18,19 +19,18 @@ void MenuScene::OnLoad()
 	logo->GetTransform().position = { 640.0f, 320.0f };
 	logo->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/logo.png";
 
-	// Text only becomes visible once US08 (DrawText) is done.
-	auto* hint = CreateGameObject<engine::Text>("Hint");
-	hint->text = "Press Enter to start";
-	hint->GetTransform().position = { 640.0f, 480.0f };
+	auto* startButton = CreateGameObject<engine::Button>("StartButton");
+	startButton->anchor = engine::UIAnchor::TopCenter;
+	startButton->text = "Start";
+	startButton->size = 28;
+	startButton->width = 120.0f;
+	startButton->height = 40.0f;
+	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
+	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
 
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");
 	mover->GetTransform().position = { 640.0f, 580.0f };
 	mover->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
 	mover->AddComponent<SpeedTestMover>();
-
-	auto* controls = CreateGameObject("MenuControls");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
-
-	// TODO(US02/US08): real menu buttons, e.g. to jump straight to each demo.
 }

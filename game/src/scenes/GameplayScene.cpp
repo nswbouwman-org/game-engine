@@ -1,8 +1,11 @@
 #include "scenes/GameplayScene.h"
 
 #include <engine/components/Sprite.h>
+#include <engine/ui/HealthBar.h>
+#include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 
+#include "scripts/HudController.h"
 #include "scripts/PlayerController.h"
 #include "scripts/SceneSwitcher.h"
 
@@ -28,6 +31,24 @@ void GameplayScene::OnLoad()
 		rock->GetTransform().position = { 160.0f + 200.0f * static_cast<float>(i), (i % 2 == 0) ? 180.0f : 540.0f };
 		rock->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
 	}
+
+	// HUD
+	auto* healthBar = CreateGameObject<engine::HealthBar>("HealthBar");
+	healthBar->anchor = engine::UIAnchor::TopLeft;
+	healthBar->GetTransform().position = { 16.0f, 16.0f };
+	healthBar->width = 220.0f;
+	healthBar->height = 22.0f;
+	healthBar->health = 100.0f;
+	healthBar->maxHealth = 100.0f;
+
+	auto* timer = CreateGameObject<engine::Text>("Timer");
+	timer->anchor = engine::UIAnchor::TopRight;
+	timer->GetTransform().position = { -110.0f, 16.0f };
+	timer->size = 22;
+	timer->text = "00:00";
+
+	auto* hud = CreateGameObject("Hud");
+	hud->AddComponent<HudController>()->SetTargets(healthBar, timer);
 
 	// Escape: back to the menu.
 	auto* controls = CreateGameObject("GameplayControls");

@@ -23,6 +23,8 @@ namespace engine
 			virtual void SetWorldView(Point center, float zoom) = 0;
 			virtual void SetScreenView() = 0;
 
+			virtual Point GetWindowSize() const = 0;
+
 			virtual void DrawSprite(
 				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) = 0;
 
@@ -30,7 +32,12 @@ namespace engine
 			virtual void DrawText(
 				const std::string& text, const std::string& fontPath, unsigned size, Point position, Color color) = 0;
 
-			// TODO(US13/US14): DrawLine and DrawRect for DebugDraw.
+			virtual float MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size) = 0;
+
+			// Position is the top-left corner of the rectangle.
+			virtual void DrawRect(Point position, Point size, Color color) = 0;
+
+			// TODO(US13/US14): DrawLine for DebugDraw.
 	};
 
 } // namespace engine

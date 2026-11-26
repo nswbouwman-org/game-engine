@@ -38,8 +38,14 @@ namespace engine
 
 	void RenderFacade::SetScreenView()
 	{
-		// TODO(US08 Medium): update the view when the window is resized.
-		m_window.setView(m_window.getDefaultView());
+		const sf::Vector2u size = m_window.getSize();
+		m_window.setView(sf::View(sf::FloatRect({ 0.0f, 0.0f }, { static_cast<float>(size.x), static_cast<float>(size.y) })));
+	}
+
+	Point RenderFacade::GetWindowSize() const
+	{
+		const sf::Vector2u size = m_window.getSize();
+		return { static_cast<float>(size.x), static_cast<float>(size.y) };
 	}
 
 	void RenderFacade::DrawSprite(
@@ -69,6 +75,24 @@ namespace engine
 		drawable.setPosition({ position.x, position.y });
 		drawable.setFillColor(ToSfml(color));
 		m_window.draw(drawable);
+	}
+
+	float RenderFacade::MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size)
+	{
+		const sf::Font* font = GetFont(fontPath);
+		if (font == nullptr)
+			return 0.0f;
+
+		const sf::Text drawable(*font, text, size);
+		return drawable.getLocalBounds().size.x;
+	}
+
+	void RenderFacade::DrawRect(Point position, Point size, Color color)
+	{
+		sf::RectangleShape rect({ size.x, size.y });
+		rect.setPosition({ position.x, position.y });
+		rect.setFillColor(ToSfml(color));
+		m_window.draw(rect);
 	}
 
 	sf::RenderWindow& RenderFacade::GetWindow()

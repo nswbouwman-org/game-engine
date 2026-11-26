@@ -82,6 +82,8 @@ namespace engine
 			}
 			component.OnUpdate(deltaTime);
 		}
+
+		UpdateSelf(deltaTime);
 	}
 
 	void GameObject::Render()

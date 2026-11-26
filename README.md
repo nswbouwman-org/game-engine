@@ -104,7 +104,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US05 | GameObject | `world/GameObject`, `components/Component`, `world/Transform` | Add/Get/RemoveComponent, lifecycle, cleanup at end of frame, parent-child (position only) |
 | US06 | Speed | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, scaled and unscaled deltaTime |
 | US07 | Navigate levels | `world/SceneManager` | - |
-| US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | UI is drawn separately and above the world. Not yet: `DrawText` |
+| US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | Screen-space UI above the world, anchors, Text/Button/HealthBar, DrawText/DrawRect |
 | US09 | Spritesheet | `components/Animator`, `components/Sprite` | Empty stub |
 | US10 | Tweened animation | `components/Tween` | Empty stub |
 | US11 | Save / load | `save/SaveSystem` | Empty stub |

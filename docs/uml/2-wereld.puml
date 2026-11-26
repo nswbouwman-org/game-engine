@@ -59,6 +59,8 @@ class Camera {
 class UIObject {
   +width : float
   +height : float
+  +anchor : UIAnchor
+  +GetScreenPosition() : Point
 }
 class Text {
   +text : string
@@ -68,6 +70,12 @@ class Text {
 class Button {
   +interactable : bool
   +onClick : function
+}
+class HealthBar {
+  +health : float
+  +maxHealth : float
+  +backgroundColor : Color
+  +fillColor : Color
 }
 
 Engine ..> EngineSettings
@@ -82,6 +90,7 @@ GameObject --> "0..1" GameObject : parent
 GameObject <|-- Camera
 GameObject <|-- UIObject
 UIObject <|-- Text
+UIObject <|-- HealthBar
 Text <|-- Button
 
 note right of Scene
@@ -93,5 +102,7 @@ end note
 note bottom of UIObject
   UI wordt na de wereld getekend,
   in schermpixels (US08).
+  position is een offset
+  vanaf anchor.
 end note
 @enduml

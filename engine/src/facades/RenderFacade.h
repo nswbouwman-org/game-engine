@@ -24,11 +24,17 @@ namespace engine
 			void SetWorldView(Point center, float zoom) override;
 			void SetScreenView() override;
 
+			Point GetWindowSize() const override;
+
 			void DrawSprite(
 				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) override;
 
 			void DrawText(const std::string& text, const std::string& fontPath, unsigned size, Point position,
 				Color color) override;
+
+			float MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size) override;
+
+			void DrawRect(Point position, Point size, Color color) override;
 
 			// For InputFacade only: it reads events from this window.
 			sf::RenderWindow& GetWindow();

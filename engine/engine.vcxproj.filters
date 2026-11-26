@@ -171,6 +171,9 @@
     <ClInclude Include="include\engine\ui\Button.h">
       <Filter>include\engine\ui</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\ui\HealthBar.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\ui\Text.h">
       <Filter>include\engine\ui</Filter>
     </ClInclude>
@@ -311,7 +314,16 @@
     <ClCompile Include="src\services\EventQueue.cpp">
       <Filter>src\services</Filter>
     </ClCompile>
+    <ClCompile Include="src\ui\Button.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\HealthBar.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\Text.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\UIObject.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
     <ClCompile Include="src\world\GameObject.cpp">

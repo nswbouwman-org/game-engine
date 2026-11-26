@@ -58,6 +58,8 @@ package "UI (US08)" <<api>> {
   class UIObject {
     +width : float
     +height : float
+    +anchor : UIAnchor
+    +GetScreenPosition() : Point
   }
   class Text {
     +text : string
@@ -65,6 +67,10 @@ package "UI (US08)" <<api>> {
   }
   class Button {
     +onClick : function
+  }
+  class HealthBar {
+    +health : float
+    +maxHealth : float
   }
 }
 
@@ -180,6 +186,7 @@ GameObject --> "0..1" GameObject : parent
 GameObject <|-- Camera
 GameObject <|-- UIObject
 UIObject <|-- Text
+UIObject <|-- HealthBar
 Text <|-- Button
 
 ' --- componenten ---
