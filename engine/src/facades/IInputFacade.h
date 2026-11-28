@@ -6,6 +6,8 @@
 
 namespace engine
 {
+	class IKeyListener;
+	class IMouseListener;
 
 	class IInputFacade
 	{
@@ -25,7 +27,11 @@ namespace engine
 			virtual bool IsMouseButtonReleased(MouseButton button) const = 0;
 			virtual Point GetMousePosition() const = 0;
 
-			// TODO(US03 Medium): AddKeyListener / AddMouseListener.
+			// Input events (US03 Medium). Poll() sends every change to the registered listeners.
+			virtual void AddKeyListener(IKeyListener* listener) = 0;
+			virtual void RemoveKeyListener(IKeyListener* listener) = 0;
+			virtual void AddMouseListener(IMouseListener* listener) = 0;
+			virtual void RemoveMouseListener(IMouseListener* listener) = 0;
 	};
 
 } // namespace engine

@@ -5,7 +5,9 @@
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
+#include <engine/core/Logger.h>
 
+#include "scripts/SceneSwitcher.h"
 #include "scripts/SpeedTestMover.h"
 
 void MenuScene::OnLoad()
@@ -27,6 +29,11 @@ void MenuScene::OnLoad()
 	startButton->height = 40.0f;
 	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
 	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
+
+	// Keyboard shortcut to the input demo (US03).
+	auto* controls = CreateGameObject("MenuControls");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num3, "InputDemo");
+	engine::Logger::Log("Menu: 3 = input demo (US03)");
 
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");

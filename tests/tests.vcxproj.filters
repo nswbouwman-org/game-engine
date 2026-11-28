@@ -15,6 +15,7 @@
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h">
       <Filter>src\mocks</Filter>
     </ClInclude>
+    <ClInclude Include="src\mocks\MockInputFacade.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Clock_tests.cpp">
@@ -28,5 +29,12 @@
     <ClCompile Include="..\engine\src\world\GameObject.cpp" />
     <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
     <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
+    <ClCompile Include="src\Input_tests.cpp" />
+    <ClCompile Include="..\engine\src\input\Input.cpp" />
+    <ClCompile Include="..\engine\src\input\InputActions.cpp" />
+    <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
+    <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
+    <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
+    <ClCompile Include="..\engine\src\core\Logger.cpp" />
   </ItemGroup>
 </Project>

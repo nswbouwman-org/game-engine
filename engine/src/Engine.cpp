@@ -13,6 +13,7 @@
 #include "facades/InputFacade.h"
 #include "facades/PhysicsFacade.h"
 #include "facades/RenderFacade.h"
+#include "input/InputActions.h"
 #include "services/EventQueue.h"
 #include "services/ServiceLocator.h"
 
@@ -53,6 +54,7 @@ namespace engine
 			m_renderer =
 				std::make_unique<RenderFacade>(settings.windowWidth, settings.windowHeight, settings.windowTitle);
 			m_input = std::make_unique<InputFacade>(m_renderer->GetWindow());
+			m_inputActions = std::make_unique<InputActions>();
 			m_audio = std::make_unique<AudioFacade>();
 			m_physics = std::make_unique<PhysicsFacade>(*m_eventQueue);
 			m_fpsCounter = std::make_unique<FpsCounter>();
@@ -68,6 +70,7 @@ namespace engine
 		// 2. Register with the ServiceLocator via their interfaces.
 		ServiceLocator::Provide<IRenderFacade>(m_renderer.get());
 		ServiceLocator::Provide<IInputFacade>(m_input.get());
+		ServiceLocator::Provide<InputActions>(m_inputActions.get());
 		ServiceLocator::Provide<IAudioFacade>(m_audio.get());
 		ServiceLocator::Provide<IPhysicsFacade>(m_physics.get());
 		ServiceLocator::Provide<EventQueue>(m_eventQueue.get());
@@ -120,6 +123,7 @@ namespace engine
 		ServiceLocator::Provide<EventQueue>(nullptr);
 		ServiceLocator::Provide<IPhysicsFacade>(nullptr);
 		ServiceLocator::Provide<IAudioFacade>(nullptr);
+		ServiceLocator::Provide<InputActions>(nullptr);
 		ServiceLocator::Provide<IInputFacade>(nullptr);
 		ServiceLocator::Provide<IRenderFacade>(nullptr);
 
@@ -127,6 +131,7 @@ namespace engine
 		m_fpsCounter.reset();
 		m_physics.reset();
 		m_audio.reset();
+		m_inputActions.reset();
 		m_input.reset();
 		m_renderer.reset();
 		m_eventQueue.reset();
