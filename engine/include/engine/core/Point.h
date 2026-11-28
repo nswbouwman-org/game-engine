@@ -3,8 +3,8 @@
 namespace engine
 {
 
-	// Een 2D-punt of -vector in pixels.
-	// (0, 0) is linksboven in de wereld, x loopt naar rechts en y naar beneden.
+	// A 2D point or vector in pixels.
+	// (0, 0) is top-left in the world, x increases to the right and y downward.
 	struct Point
 	{
 			float x = 0.0f;

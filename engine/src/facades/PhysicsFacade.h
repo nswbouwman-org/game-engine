@@ -1,6 +1,6 @@
 #pragma once
 
-#include <box2d/box2d.h> // mag: dit bestand staat in engine/src
+#include <box2d/box2d.h> // allowed: this file lives in engine/src
 
 #include "facades/IPhysicsFacade.h"
 
@@ -9,8 +9,8 @@ namespace engine
 
 	class EventQueue;
 
-	// Physics met Box2D 3. Box2D werkt in meters, de engine in pixels.
-	// Alleen deze klasse rekent dat om (1 meter = 32 pixels).
+	// Physics with Box2D 3. Box2D uses meters; the engine uses pixels.
+	// Only this class converts between them (1 meter = 32 pixels).
 	class PhysicsFacade : public IPhysicsFacade
 	{
 		public:
@@ -25,7 +25,7 @@ namespace engine
 			void Step(float fixedDeltaTime) override;
 
 		private:
-			EventQueue& m_eventQueue; // hier komen de CollisionEvents op (US14)
+			EventQueue& m_eventQueue; // CollisionEvents are queued here (US14)
 			b2WorldId m_world{};
 	};
 

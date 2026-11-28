@@ -2,8 +2,8 @@
 
 #include <engine/components/BehaviourScript.h>
 
-// Beweegt de speler met de pijltjestoetsen of WASD.
-// Voorbeeld van een eigen script: erft van BehaviourScript en overschrijft OnUpdate.
+// Moves the player with arrow keys or WASD.
+// Example of a custom script: inherits from BehaviourScript and overrides OnUpdate.
 class PlayerController : public engine::BehaviourScript
 {
 	public:

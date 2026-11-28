@@ -38,8 +38,14 @@ namespace engine
 
 	void RenderFacade::SetScreenView()
 	{
-		// TODO(US08 Medium): view aanpassen als het venster van grootte verandert.
-		m_window.setView(m_window.getDefaultView());
+		const sf::Vector2u size = m_window.getSize();
+		m_window.setView(sf::View(sf::FloatRect({ 0.0f, 0.0f }, { static_cast<float>(size.x), static_cast<float>(size.y) })));
+	}
+
+	Point RenderFacade::GetWindowSize() const
+	{
+		const sf::Vector2u size = m_window.getSize();
+		return { static_cast<float>(size.x), static_cast<float>(size.y) };
 	}
 
 	void RenderFacade::DrawSprite(
@@ -49,13 +55,44 @@ namespace engine
 		if (texture == nullptr)
 			return;
 
-		sf::Sprite sprite(*texture);                               // SFML 3: een sprite heeft altijd een texture
-		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // draaien om het midden
+		sf::Sprite sprite(*texture);                               // SFML 3: a sprite always has a texture
+		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // rotate about the center
 		sprite.setPosition({ position.x, position.y });
 		sprite.setRotation(sf::degrees(rotation));
 		sprite.setScale({ scale.x, scale.y });
 		sprite.setColor(ToSfml(tint));
 		m_window.draw(sprite);
+	}
+
+	void RenderFacade::DrawText(
+		const std::string& text, const std::string& fontPath, unsigned size, Point position, Color color)
+	{
+		const sf::Font* font = GetFont(fontPath);
+		if (font == nullptr)
+			return;
+
+		sf::Text drawable(*font, text, size);
+		drawable.setPosition({ position.x, position.y });
+		drawable.setFillColor(ToSfml(color));
+		m_window.draw(drawable);
+	}
+
+	float RenderFacade::MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size)
+	{
+		const sf::Font* font = GetFont(fontPath);
+		if (font == nullptr)
+			return 0.0f;
+
+		const sf::Text drawable(*font, text, size);
+		return drawable.getLocalBounds().size.x;
+	}
+
+	void RenderFacade::DrawRect(Point position, Point size, Color color)
+	{
+		sf::RectangleShape rect({ size.x, size.y });
+		rect.setPosition({ position.x, position.y });
+		rect.setFillColor(ToSfml(color));
+		m_window.draw(rect);
 	}
 
 	sf::RenderWindow& RenderFacade::GetWindow()
@@ -65,7 +102,7 @@ namespace engine
 
 	const sf::Texture* RenderFacade::GetTexture(const std::string& path)
 	{
-		// Een texture wordt één keer geladen en daarna uit de cache gehaald.
+		// Each texture is loaded once, then served from the cache.
 		if (auto found = m_textures.find(path); found != m_textures.end())
 			return &found->second;
 
@@ -75,12 +112,32 @@ namespace engine
 		sf::Texture texture;
 		if (!texture.loadFromFile(path))
 		{
-			Logger::LogError("Texture niet gevonden: " + path);
+			Logger::LogError("Texture not found: " + path);
 			m_missingTextures.insert(path);
 			return nullptr;
 		}
 
 		auto inserted = m_textures.emplace(path, std::move(texture));
+		return &inserted.first->second;
+	}
+
+	const sf::Font* RenderFacade::GetFont(const std::string& path)
+	{
+		if (auto found = m_fonts.find(path); found != m_fonts.end())
+			return &found->second;
+
+		if (m_missingFonts.contains(path))
+			return nullptr;
+
+		sf::Font font;
+		if (!font.openFromFile(path))
+		{
+			Logger::LogError("Font not found: " + path);
+			m_missingFonts.insert(path);
+			return nullptr;
+		}
+
+		auto inserted = m_fonts.emplace(path, std::move(font));
 		return &inserted.first->second;
 	}
 

@@ -10,16 +10,16 @@ namespace engine
 		public:
 			virtual ~IAudioFacade() = default;
 
-			// Geluidseffect, fire and forget. Speelt over de muziek heen.
+			// Sound effect, fire and forget. Plays over the music.
 			virtual void PlayEffect(const std::string& path) = 0;
 
-			// Muziek: één nummer tegelijk, herhaalt.
+			// Music: one track at a time, looping.
 			virtual void PlayMusic(const std::string& path) = 0;
 			virtual void PauseMusic() = 0;
 			virtual void ResumeMusic() = 0;
 			virtual void StopMusic() = 0;
 
-			// TODO(US12 Medium): volume voor muziek en effecten, overgang tussen nummers.
+			// TODO(US12 Medium): music and effect volume, crossfade between tracks.
 	};
 
 } // namespace engine

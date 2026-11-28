@@ -8,15 +8,15 @@
 namespace engine
 {
 
-	// Basisklasse voor eigen gedrag in de game, zoals MonoBehaviour in Unity.
+	// Base class for custom in-game behaviour, like MonoBehaviour in Unity.
 	//
 	//     class PlayerController : public engine::BehaviourScript
 	//     {
 	//         void OnUpdate(float deltaTime) override { ... }
 	//     };
 	//
-	// Wil je events ontvangen? Roep SubscribeTo aan in OnStart en overschrijf OnEvent.
-	// Het script meldt zich vanzelf weer af als het wordt opgeruimd.
+	// Want to receive events? Call SubscribeTo in OnStart and override OnEvent.
+	// The script unregisters itself when it is cleaned up.
 	class BehaviourScript : public Component, public IEventListener
 	{
 		public:

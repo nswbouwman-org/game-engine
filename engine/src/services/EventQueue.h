@@ -10,19 +10,18 @@
 namespace engine
 {
 
-	// Modules roepen elkaar niet direct aan, maar zetten een event op de queue
-	// (Event Queue-patroon). Engine roept Dispatch één keer per frame aan, na physics.
+	// Modules do not call each other directly; they enqueue an event (Event Queue pattern).
+	// Engine calls Dispatch once per frame, after physics.
 	class EventQueue
 	{
 		public:
-			// De queue wordt eigenaar van het event.
+			// The queue owns the event.
 			void Push(std::unique_ptr<Event> event);
 
 			void Subscribe(EventType type, IEventListener* listener);
 			void Unsubscribe(EventType type, IEventListener* listener);
 
-			// Verdeelt de events die er nu staan. Events die tijdens het verdelen
-			// worden toegevoegd, komen de volgende frame aan de beurt.
+			// Dispatches events currently in the queue. Events added during dispatch are handled next frame.
 			void Dispatch();
 
 		private:

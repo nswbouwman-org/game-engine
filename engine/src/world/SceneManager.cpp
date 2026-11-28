@@ -9,7 +9,7 @@ namespace engine
 	{
 		if (!factory)
 		{
-			Logger::LogError("RegisterScene: geen factory voor scene '" + sceneName + "'");
+			Logger::LogError("RegisterScene: no factory for scene '" + sceneName + "'");
 			return;
 		}
 		m_factories[sceneName] = std::move(factory);
@@ -19,11 +19,11 @@ namespace engine
 	{
 		if (!m_factories.contains(sceneName))
 		{
-			Logger::LogError("Onbekende scene '" + sceneName + "'. De huidige scene blijft actief.");
+			Logger::LogError("Unknown scene '" + sceneName + "'. The current scene stays active.");
 			return false;
 		}
 
-		// De eerste scene laden we meteen. Een wissel gebeurt aan het einde van de frame.
+		// Load the first scene immediately; a switch happens at end of frame.
 		if (m_activeScene == nullptr)
 			SwitchTo(sceneName);
 		else
@@ -68,19 +68,19 @@ namespace engine
 			return;
 
 		m_activeScene->OnUnload();
-		m_activeScene.reset(); // de scene ruimt al zijn GameObjects op
+		m_activeScene.reset(); // the scene already cleans up its GameObjects
 	}
 
 	void SceneManager::SwitchTo(const std::string& sceneName)
 	{
-		// Eerst de oude scene weg, dan pas de nieuwe maken: zo staan ze nooit samen in het geheugen.
+		// Remove the old scene before creating the new one so they never coexist in memory.
 		UnloadActiveScene();
 
 		m_activeScene = m_factories.at(sceneName)();
 		m_activeScene->m_name = sceneName;
 		m_activeScene->m_sceneManager = this;
 		m_activeScene->OnLoad();
-		Logger::Log("Scene geladen: " + sceneName);
+		Logger::Log("Scene loaded: " + sceneName);
 	}
 
 } // namespace engine

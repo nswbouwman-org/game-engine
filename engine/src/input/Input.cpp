@@ -6,7 +6,7 @@
 namespace engine
 {
 
-	// Input is een dunne laag voor de gamedeveloper over de interne IInputFacade.
+	// Input is a thin layer for game developers over the internal IInputFacade.
 
 	bool Input::GetKey(KeyCode key)
 	{

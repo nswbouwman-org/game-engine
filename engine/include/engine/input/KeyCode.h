@@ -3,9 +3,9 @@
 namespace engine
 {
 
-	// Eigen toetsen, zodat sf::Keyboard::Key nooit in de API komt.
-	// InputFacade zet de SFML-toetsen om naar deze waarden.
-	// De lijst is bewust compact; clang-format laat hem daarom met rust.
+	// Custom keys so sf::Keyboard::Key never appears in the API.
+	// InputFacade maps SFML keys to these values.
+	// The list is intentionally compact; clang-format leaves it alone for that reason.
 	// clang-format off
 	enum class KeyCode
 	{
@@ -19,7 +19,7 @@ namespace engine
 		PageUp, PageDown, Home, End,
 		F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12,
 
-		Count // altijd als laatste: het aantal toetsen
+		Count // always last: the number of keys
 	};
 	// clang-format on
 

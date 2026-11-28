@@ -3,12 +3,12 @@
 namespace engine
 {
 
-	// FPS-teller rechtsboven in beeld, aan en uit met een sneltoets (US04). Intern: Engine is eigenaar.
+	// FPS counter top-right on screen, toggled by hotkey (US04). Internal: Engine owns it.
 	class FpsCounter
 	{
 		public:
 			void Toggle();
-			void Update(float unscaledDeltaTime); // ongeschaalde tijd, anders klopt de FPS niet bij US06
+			void Update(float unscaledDeltaTime); // unscaled time, or FPS is wrong with US06 time scale
 			void Render();
 
 		private:

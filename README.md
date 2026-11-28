@@ -1,23 +1,24 @@
 # Game engine – Team F
 
-2D game engine in C++ voor CodedFun Games, met een structuur die lijkt op Unity.
-De repository bevat twee projecten in één Visual Studio-solution:
+2D game engine in C++ for CodedFun Games, with a structure similar to Unity.
+The repository contains three projects in one Visual Studio solution:
 
-- **engine**: de engine zelf, als statische library (`engine.lib`).
-- **game**: de validatie-app. Gebruikt de engine precies zoals een gamedeveloper dat zou doen.
+- **engine**: the engine itself, as a static library (`engine.lib`).
+- **game**: the validation app. Uses the engine exactly as a game developer would.
+- **tests**: console program with tests. Currently: gameplay speed (`tests/src/Clock_tests.cpp`).
 
-Libraries: SFML 3 (beeld, input, audio), Box2D 3 (physics), libtcod (AI) en nlohmann-json (levels en saves).
-Ze worden automatisch opgehaald door **vcpkg**. CMake is niet nodig.
+Libraries: SFML 3 (graphics, input, audio), Box2D 3 (physics), libtcod (AI), nlohmann-json (levels and saves) and Catch2 (tests).
+They are fetched automatically by **vcpkg**. CMake is not needed.
 
 ---
 
-## Eenmalig per laptop
+## Once per laptop
 
-**1. Visual Studio 2022 of 2026** – open de Visual Studio Installer, kies *Modify* en vink de workload
-**Desktop development with C++** aan. Beide versies werken door elkaar: het project gebruikt automatisch
-de compiler van de versie waarin je het opent.
+**1. Visual Studio 2022 or 2026** – open the Visual Studio Installer, choose *Modify* and enable the workload
+**Desktop development with C++**. Both versions work interchangeably: the project automatically uses
+the compiler of the version you open it in.
 
-**2. vcpkg** – open PowerShell en voer uit:
+**2. vcpkg** – open PowerShell and run:
 
 ```powershell
 git clone https://github.com/microsoft/vcpkg.git C:\dev\vcpkg
@@ -25,46 +26,46 @@ C:\dev\vcpkg\bootstrap-vcpkg.bat -disableMetrics
 C:\dev\vcpkg\vcpkg integrate install
 ```
 
-De laatste regel koppelt vcpkg aan Visual Studio. Daarna weet elk project met een `vcpkg.json` zelf
-welke libraries het nodig heeft. Herstart Visual Studio als die al open stond.
+The last line links vcpkg to Visual Studio. After that, every project with a `vcpkg.json` knows
+which libraries it needs. Restart Visual Studio if it was already open.
 
-Twijfel je of je vcpkg al hebt? Voer deze stap gewoon uit: het kan geen kwaad, en zo gebruikt iedereen
-dezelfde installatie. De libraries zelf installeer je **niet** met de hand; dat doet de eerste build.
-Geeft `git` een foutmelding, installeer dan eerst Git voor Windows (git-scm.com).
+Not sure whether you already have vcpkg? Just run this step: it is harmless, and this way everyone
+uses the same install. You do **not** install the libraries by hand; the first build does that.
+If `git` gives an error, install Git for Windows first (git-scm.com).
 
-**3. Repository** – clone de repository, ga naar `development` en open **`GameEngine.sln`**.
-Kies bovenin **Debug** en **x64** en druk op **F5**.
+**3. Repository** – clone the repository, switch to `development` and open **`GameEngine.sln`**.
+Select **Debug** and **x64** at the top and press **F5**.
 
-> De eerste build duurt 15 tot 20 minuten: vcpkg compileert dan SFML, Box2D en libtcod.
-> Daarna staan ze in de cache en gaat het snel.
+> The first build takes 15 to 20 minutes: vcpkg then compiles SFML, Box2D and libtcod.
+> After that they are cached and it is fast.
 
-Je ziet een menu. **Enter** start de demo, de pijltjes of **WASD** bewegen de speler en **Escape** gaat terug naar het menu.
+You see a menu. **Enter** starts the demo, the arrow keys or **WASD** move the player and **Escape** returns to the menu.
 
-**Werkt het niet?**
+**Not working?**
 
-| Melding | Oplossing |
+| Message | Fix |
 | --- | --- |
-| `Cannot open include file: 'SFML/Graphics.hpp'` | Stap 2 is niet (goed) gedaan. Voer `vcpkg integrate install` uit en herstart Visual Studio. |
-| Visual Studio vraagt om te retargeten | Klik *Cancel*: dat is niet nodig. Commit nooit een wijziging van `PlatformToolset` in een `.vcxproj`. |
-| Venster opent, maar sprites ontbreken | Start met F5 vanuit Visual Studio. De app zoekt `assets/` in de map `game/`. |
+| `Cannot open include file: 'SFML/Graphics.hpp'` | Step 2 was not (done correctly). Run `vcpkg integrate install` and restart Visual Studio. |
+| Visual Studio asks to retarget | Click *Cancel*: that is not needed. Never commit a `PlatformToolset` change in a `.vcxproj`. |
+| Window opens, but sprites are missing | Start with F5 from Visual Studio. The app looks for `assets/` in the `game/` folder. |
 
-**Formatteren:** `Ctrl+K, Ctrl+D` formatteert het open bestand volgens `.clang-format`.
-Alle bestanden tegelijk: `powershell -ExecutionPolicy Bypass -File tools/format.ps1`.
+**Formatting:** `Ctrl+K, Ctrl+D` formats the open file according to `.clang-format`.
+All files at once: `powershell -ExecutionPolicy Bypass -File tools/format.ps1`.
 
-**Tip:** zet in de Solution Explorer **Show All Files** aan (knop bovenin). Je ziet dan de echte mappen,
-en *Add > New Item* zet een nieuw bestand meteen in de goede map.
+**Tip:** turn on **Show All Files** in Solution Explorer (button at the top). You then see the real folders,
+and *Add > New Item* places a new file in the right folder immediately.
 
 ---
 
-## Mappen
+## Folders
 
 ```
 GameEngine.sln
-vcpkg.json                  welke libraries we gebruiken (en de vaste versie)
-build/Common.props          instellingen voor beide projecten (C++20, /W4, vcpkg)
-docs/                       architectuur, conventies; docs/uml/ = klassendiagrammen
+vcpkg.json                  which libraries we use (and the pinned version)
+build/Common.props          settings for both projects (C++20, /W4, vcpkg)
+docs/                       architecture, conventions; docs/uml/ = class diagrams
 engine/
-  include/engine/           PUBLIEKE API: wat de gamedeveloper ziet. Nooit SFML/Box2D/libtcod!
+  include/engine/           PUBLIC API: what the game developer sees. Never SFML/Box2D/libtcod!
     Engine.h
     core/                   Point, Color, Clock, Timer, Logger, DebugDraw
     world/                  SceneManager, Scene, GameObject, Transform, Camera
@@ -73,69 +74,71 @@ engine/
     events/                 Event, CollisionEvent, IEventListener
     ui/                     UIObject, Text, Button
     level/  save/  ai/      LevelLoader, SaveSystem, NavigationAgent, AIStateMachine
-  src/                      INTERN: implementatie
-    facades/                interfaces (IRenderFacade, ...) + SFML/Box2D-implementaties
+  src/                      INTERNAL: implementation
+    facades/                interfaces (IRenderFacade, ...) + SFML/Box2D implementations
     services/               ServiceLocator, EventQueue
     navigation/             libtcod
     debug/  editor/         FpsCounter, LevelEditor
-    ...                     .cpp-bestanden, in dezelfde mappen als de headers
+    ...                     .cpp files, in the same folders as the headers
 game/
-  src/                      main.cpp, scenes/ en scripts/ van de validatie-app
+  src/                      main.cpp, scenes/ and scripts/ of the validation app
   assets/                   sprites/, audio/, levels/, fonts/
+tests/
+  src/                      tests, e.g. Clock_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/                      check-public-headers.ps1
 ```
 
 ---
 
-## Waar komt mijn user story?
+## Where does my user story go?
 
-Elke user story heeft al een plek. Zoek in Visual Studio via **View > Task List** naar je eigen
-`TODO(USxx)`: daar staat wat er nog moet gebeuren.
+Every user story already has a place. In Visual Studio use **View > Task List** to find your
+`TODO(USxx)`: that is what still needs to be done.
 
-| US | Onderwerp | Bestanden | Al aanwezig in de opzet |
+| US | Topic | Files | Already in the setup |
 | --- | --- | --- | --- |
-| US01 | Level / regio | `level/LevelLoader`, `game/assets/levels/` | Lege basis. Werkende versie staat in de oude US01-branch (`feature/48-USERSTORY-01-Level-Regio`). |
-| US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Registreren, wisselen aan einde frame, foutmelding bij onbekende scene, `OnLoad`/`OnUnload` |
-| US03 | Input | `input/`, `facades/InputFacade` | Pressed/Held/Released, muispositie. Nog niet: listeners, acties, rebinden |
-| US04 | FPS | `debug/FpsCounter`, `Engine::HandleEngineHotkeys` | FPS berekenen. Nog niet: sneltoets, tekenen |
-| US05 | GameObject | `world/GameObject`, `components/Component`, `world/Transform` | Add/Get/RemoveComponent, levenscyclus, opruimen aan einde frame, parent-child (alleen positie) |
-| US06 | Snelheid | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, geschaalde en ongeschaalde deltaTime |
-| US07 | Levels navigeren | `world/SceneManager` | - |
-| US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | UI wordt apart en boven de wereld getekend. Nog niet: `DrawText` |
-| US09 | Spritesheet | `components/Animator`, `components/Sprite` | Lege basis |
-| US10 | Berekende animatie | `components/Tween` | Lege basis |
-| US11 | Opslaan / laden | `save/SaveSystem` | Lege basis |
-| US12 | Audio | `components/AudioSource`, `facades/AudioFacade` | Effecten (fire and forget) en muziek afspelen/pauzeren/stoppen |
-| US13 | AI | `ai/`, `src/navigation/` | Lege basis, libtcod staat in vcpkg.json |
-| US14 | Physics | `components/Rigidbody`, `Collider`, `BoxCollider`, `CircleCollider`, `facades/PhysicsFacade`, `events/CollisionEvent` | Box2D-wereld met vaste tijdstap. Nog niet: bodies, events |
-| US101 | Particles | `components/ParticleEmitter` | Lege basis |
-| US105 | Level editor | `src/editor/LevelEditor` | Lege basis |
+| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Empty stub. Working version is on the old US01 branch (`feature/48-USERSTORY-01-Level-Regio`). |
+| US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Register, switch at end of frame, error on unknown scene, `OnLoad`/`OnUnload` |
+| US03 | Input | `input/`, `facades/InputFacade` | Pressed/Held/Released, mouse position. Not yet: listeners, actions, rebinding |
+| US04 | FPS | `debug/FpsCounter`, `Engine::HandleEngineHotkeys` | FPS calculation. Not yet: hotkey, drawing |
+| US05 | GameObject | `world/GameObject`, `components/Component`, `world/Transform` | Add/Get/RemoveComponent, lifecycle, cleanup at end of frame, parent-child (position only) |
+| US06 | Speed | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, scaled and unscaled deltaTime |
+| US07 | Navigate levels | `world/SceneManager` | - |
+| US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | Screen-space UI above the world, anchors, Text/Button/HealthBar, DrawText/DrawRect |
+| US09 | Spritesheet | `components/Animator`, `components/Sprite` | Empty stub |
+| US10 | Tweened animation | `components/Tween` | Empty stub |
+| US11 | Save / load | `save/SaveSystem` | Empty stub |
+| US12 | Audio | `components/AudioSource`, `facades/AudioFacade` | Effects (fire and forget) and music play/pause/stop |
+| US13 | AI | `ai/`, `src/navigation/` | Empty stub, libtcod is in vcpkg.json |
+| US14 | Physics | `components/Rigidbody`, `Collider`, `BoxCollider`, `CircleCollider`, `facades/PhysicsFacade`, `events/CollisionEvent` | Box2D world with fixed timestep. Not yet: bodies, events |
+| US101 | Particles | `components/ParticleEmitter` | Empty stub |
+| US105 | Level editor | `src/editor/LevelEditor` | Empty stub |
 
 ---
 
-## Van user story tot merge
+## From user story to merge
 
 ```powershell
 git checkout development
 git pull
 git checkout -b feature/US03-input
-# ... werken, klein en vaak committen: "US03: GetKeyDown voor muisknoppen"
-git merge development          # regelmatig, zodat conflicten klein blijven
+# ... work, commit small and often: "US03: GetKeyDown for mouse buttons"
+git merge development          # regularly, so conflicts stay small
 git push -u origin feature/US03-input
 ```
 
-Open daarna een pull request naar `development`. Minimaal één teamlid reviewt.
-GitHub Actions bouwt de solution en controleert de publieke headers.
+Then open a pull request to `development`. At least one teammate reviews.
+GitHub Actions builds the solution and checks the public headers.
 
 ---
 
-## Vijf regels
+## Five rules
 
-1. **SFML, Box2D, libtcod en nlohmann alleen in `engine/src`.** Nooit in `engine/include` of `game/src`.
-   `tools/check-public-headers.ps1` controleert dit bij elke pull request.
-2. **De game gebruikt alleen `engine/include`.** Mist er iets? Voeg het toe aan de API, niet als hack in de game.
-3. **Geen losse `new` en `delete`.** De scene is eigenaar van GameObjects, een GameObject van zijn componenten.
-4. **Services ophalen in `OnStart`, niet in een constructor.**
-5. **Nieuwe `.cpp` of `.h`? Toevoegen via Visual Studio**, zodat hij in `engine.vcxproj` komt.
+1. **SFML, Box2D, libtcod and nlohmann only in `engine/src`.** Never in `engine/include` or `game/src`.
+   `tools/check-public-headers.ps1` checks this on every pull request.
+2. **The game uses only `engine/include`.** Missing something? Add it to the API, not as a hack in the game.
+3. **No bare `new` and `delete`.** The scene owns GameObjects, a GameObject owns its components.
+4. **Fetch services in `OnStart`, not in a constructor.**
+5. **New `.cpp` or `.h`? Add via Visual Studio**, so it ends up in `engine.vcxproj`.
 
-Meer uitleg: [docs/ARCHITECTUUR.md](docs/ARCHITECTUUR.md), [docs/CONVENTIES.md](docs/CONVENTIES.md) en de klassendiagrammen in [docs/uml/](docs/uml/README.md).
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CONVENTIONS.md](docs/CONVENTIONS.md) and the class diagrams in [docs/uml/](docs/uml/README.md).

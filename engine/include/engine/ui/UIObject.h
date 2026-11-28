@@ -1,20 +1,36 @@
 #pragma once
 
+#include "engine/core/Point.h"
 #include "engine/world/GameObject.h"
 
 namespace engine
 {
 
-	// Basisklasse voor HUD en menu's (US08). UI-objecten staan vast op het scherm,
-	// bewegen niet mee met de camera en worden altijd boven de wereld getekend.
-	// De positie in de Transform is in schermpixels.
+	enum class UIAnchor
+	{
+		TopLeft,
+		TopCenter,
+		TopRight,
+		CenterLeft,
+		Center,
+		CenterRight,
+		BottomLeft,
+		BottomCenter,
+		BottomRight
+	};
+
+	// Base class for HUD and menus (US08). UI objects stay fixed on the screen,
+	// do not move with the camera and are always drawn above the world.
+	// Transform.position is an offset from the chosen screen anchor.
 	class UIObject : public GameObject
 	{
 		public:
 			float width = 0.0f;
 			float height = 0.0f;
+			UIAnchor anchor = UIAnchor::TopLeft;
 
-			// TODO(US08 Medium): anker (hoek of midden van het scherm).
+			// Screen-pixel position after applying the anchor to the current window size.
+			Point GetScreenPosition() const;
 	};
 
 } // namespace engine

@@ -18,6 +18,9 @@
     <ClInclude Include="src\scenes\MenuScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\HudController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
     <ClInclude Include="src\scripts\PlayerController.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
@@ -33,6 +36,9 @@
     <ClInclude Include="src\scenes\ComponentDemoScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\SpeedTestMover.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -43,6 +49,9 @@
     </ClCompile>
     <ClCompile Include="src\scenes\MenuScene.cpp">
       <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\HudController.cpp">
+      <Filter>src\scripts</Filter>
     </ClCompile>
     <ClCompile Include="src\scripts\PlayerController.cpp">
       <Filter>src\scripts</Filter>
@@ -57,6 +66,7 @@
       <Filter>src\scenes</Filter>
     </ClCompile>
     <ClCompile Include="src\scripts\ComponentDemoController.cpp">
+    <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
   </ItemGroup>

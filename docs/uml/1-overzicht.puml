@@ -28,7 +28,7 @@ rectangle API #F1F8F2;line:2E7D32 [
 | Engine | SceneManager | Component | UIObject | Input | LevelLoader | Clock |
 | EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveSystem | Timer |
 | | GameObject | Sprite | Button | IKeyListener | NavigationAgent | Logger |
-| | Transform | Animator, Tween | | IMouseListener | AIStateMachine | DebugDraw |
+| | Transform | Animator, Tween | HealthBar | IMouseListener | AIStateMachine | DebugDraw |
 | | Camera | AudioSource | | Event, CollisionEvent | | Point, Color |
 | | | Rigidbody, Colliders | | IEventListener | | |
 | | | ParticleEmitter | | | | |

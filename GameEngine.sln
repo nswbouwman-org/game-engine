@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.11.12402.416 oobstable
@@ -7,13 +7,15 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "game", "game\game.vcxproj",
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "engine", "engine\engine.vcxproj", "{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "tests", "tests\tests.vcxproj", "{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{9581659B-5474-536A-9A9F-E5BB323F27D0}"
 	ProjectSection(SolutionItems) = preProject
 		.clang-format = .clang-format
 		docs\uml\0-klassendiagram.puml = docs\uml\0-klassendiagram.puml
-		docs\ARCHITECTUUR.md = docs\ARCHITECTUUR.md
+		docs\ARCHITECTURE.md = docs\ARCHITECTURE.md
 		build\Common.props = build\Common.props
-		docs\CONVENTIES.md = docs\CONVENTIES.md
+		docs\CONVENTIONS.md = docs\CONVENTIONS.md
 		tools\format.ps1 = tools\format.ps1
 		README.md = README.md
 		docs\uml\README.md = docs\uml\README.md
@@ -34,6 +36,10 @@ Global
 		{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}.Debug|x64.Build.0 = Debug|x64
 		{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}.Release|x64.ActiveCfg = Release|x64
 		{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}.Release|x64.Build.0 = Release|x64
+		{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}.Debug|x64.ActiveCfg = Debug|x64
+		{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}.Debug|x64.Build.0 = Debug|x64
+		{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}.Release|x64.ActiveCfg = Release|x64
+		{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

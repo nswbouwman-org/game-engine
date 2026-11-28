@@ -3,8 +3,8 @@
 namespace engine
 {
 
-	// Kleur met kanalen van 0 tot 1, net als in Unity.
-	// De RenderFacade rekent dit om naar het formaat van SFML.
+	// Color with channels from 0 to 1, like Unity.
+	// RenderFacade converts this to SFML's format.
 	struct Color
 	{
 			float r = 1.0f;

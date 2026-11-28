@@ -27,7 +27,7 @@ namespace engine
 
 	void InputFacade::Poll()
 	{
-		// Wat nu ingedrukt is, wordt "vorige frame".
+		// Current key state becomes "previous frame".
 		m_previousKeys = m_keys;
 		m_previousButtons = m_buttons;
 
@@ -59,13 +59,13 @@ namespace engine
 			}
 			else if (event->is<sf::Event::FocusLost>())
 			{
-				// Anders blijft een toets "hangen" als je hem loslaat in een ander venster.
+				// Otherwise a key can stay "stuck" if released while another window is focused.
 				m_keys.fill(false);
 				m_buttons.fill(false);
 			}
 		}
 
-		// Unknown is geen echte toets.
+		// Unknown is not a real key.
 		m_keys[Index(KeyCode::Unknown)] = false;
 	}
 
@@ -113,7 +113,7 @@ namespace engine
 	{
 		using Key = sf::Keyboard::Key;
 
-		// Letters en cijfers staan in beide enums op volgorde, dus die kunnen we optellen.
+		// Letters and digits use the same order in both enums, so we can offset.
 		if (key >= Key::A && key <= Key::Z)
 			return static_cast<KeyCode>(
 				static_cast<int>(KeyCode::A) + (static_cast<int>(key) - static_cast<int>(Key::A)));

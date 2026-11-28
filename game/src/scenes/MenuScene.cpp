@@ -2,26 +2,32 @@
 
 #include <engine/components/Sprite.h>
 #include <engine/core/Logger.h>
+#include <engine/ui/Button.h>
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
+#include <engine/world/SceneManager.h>
 
-#include "scripts/SceneSwitcher.h"
+#include "scripts/SpeedTestMover.h"
 
 void MenuScene::OnLoad()
 {
 	auto* camera = CreateGameObject<engine::Camera>("MainCamera");
 	camera->backgroundColor = { 0.10f, 0.12f, 0.22f, 1.0f };
-	camera->GetTransform().position = { 640.0f, 360.0f }; // midden van een venster van 1280x720
+	camera->GetTransform().position = { 640.0f, 360.0f }; // center of a 1280x720 window
 	SetMainCamera(camera);
 
 	auto* logo = CreateGameObject("Logo");
 	logo->GetTransform().position = { 640.0f, 320.0f };
 	logo->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/logo.png";
 
-	// Tekst wordt pas zichtbaar als US08 (DrawText) klaar is.
-	auto* hint = CreateGameObject<engine::Text>("Hint");
-	hint->text = "Druk op Enter om te starten";
-	hint->GetTransform().position = { 640.0f, 480.0f };
+	auto* startButton = CreateGameObject<engine::Button>("StartButton");
+	startButton->anchor = engine::UIAnchor::TopCenter;
+	startButton->text = "Start";
+	startButton->size = 28;
+	startButton->width = 120.0f;
+	startButton->height = 40.0f;
+	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
+	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
 
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
@@ -32,4 +38,9 @@ void MenuScene::OnLoad()
 	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");
 
 	// TODO(US02/US08): echte menuknoppen.
+	// Test object for gameplay speed (US06).
+	auto* mover = CreateGameObject("SpeedTestMover");
+	mover->GetTransform().position = { 640.0f, 580.0f };
+	mover->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
+	mover->AddComponent<SpeedTestMover>();
 }

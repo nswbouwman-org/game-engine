@@ -14,16 +14,16 @@ namespace engine
 
 	class Scene;
 
-	// Een object in de wereld. Heeft altijd een Transform en kan componenten en kinderen hebben.
+	// An object in the world. Always has a Transform and can have components and children.
 	//
-	// Maak een GameObject niet zelf aan met new of make_unique, maar via de scene:
+	// Do not create a GameObject yourself with new or make_unique; use the scene instead:
 	//     GameObject* player = scene.CreateGameObject("Player");
-	// De scene is eigenaar en ruimt het object op.
+	// The scene owns it and cleans the object up.
 	class GameObject
 	{
 		public:
 			GameObject() = default;
-			virtual ~GameObject() = default; // virtual: Camera en UIObject erven hiervan
+			virtual ~GameObject() = default; // virtual: Camera and UIObject inherit from this
 
 			GameObject(const GameObject&) = delete;
 			GameObject& operator=(const GameObject&) = delete;
@@ -32,14 +32,14 @@ namespace engine
 			std::string tag;
 			bool active = true;
 
-			// Componenten. Het GameObject is eigenaar van zijn componenten.
+			// Components. The GameObject owns its components.
 			template <typename T, typename... Args>
 			T* AddComponent(Args&&... args);
 
 			template <typename T>
 			T* GetComponent() const;
 
-			// Het component wordt aan het einde van de frame opgeruimd (US05 Medium).
+			// The component is cleaned up at the end of the frame (US05 Medium).
 			template <typename T>
 			void RemoveComponent();
 
@@ -47,21 +47,24 @@ namespace engine
 			const Transform& GetTransform() const;
 			Point GetWorldPosition() const;
 
-			// Hiërarchie. Een child beweegt mee met zijn parent.
+			// Hierarchy. A child moves with its parent.
 			void SetParent(GameObject* newParent);
 			GameObject* GetParent() const;
 			const std::vector<GameObject*>& GetChildren() const;
 
-			// Actief als dit object én al zijn parents actief zijn.
+			// Active when this object and all its parents are active.
 			bool IsActiveInWorld() const;
 			Scene* GetScene() const;
 
 		protected:
-			// Voor subklassen die zelf iets tekenen, zoals Text (US08). Wordt na de componenten aangeroepen.
+			// For subclasses that update themselves, such as Button (US08). Called after the components.
+			virtual void UpdateSelf(float /*deltaTime*/) {}
+
+			// For subclasses that draw themselves, such as Text (US08). Called after the components.
 			virtual void RenderSelf() {}
 
 		private:
-			friend class Scene; // alleen de scene roept Update/Render aan en ruimt op
+			friend class Scene; // only the scene calls Update/Render and cleans up
 
 			void Update(float deltaTime);
 			void Render();
@@ -71,17 +74,17 @@ namespace engine
 			Transform m_transform;
 			std::vector<std::unique_ptr<Component>> m_components;
 			GameObject* m_parent = nullptr;
-			std::vector<GameObject*> m_children; // geen eigenaar: de scene is eigenaar van alle objecten
+			std::vector<GameObject*> m_children; // not an owner: the scene owns all objects
 			Scene* m_scene = nullptr;
 			bool m_isMarkedForDestroy = false;
 	};
 
-	// Templates moeten in de header staan, anders kan de compiler ze niet invullen.
+	// Templates must live in the header, otherwise the compiler cannot instantiate them.
 
 	template <typename T, typename... Args>
 	T* GameObject::AddComponent(Args&&... args)
 	{
-		static_assert(std::is_base_of_v<Component, T>, "AddComponent<T>: T moet van Component erven");
+		static_assert(std::is_base_of_v<Component, T>, "AddComponent<T>: T must derive from Component");
 
 		auto component = std::make_unique<T>(std::forward<Args>(args)...);
 		T* result = component.get();
@@ -93,7 +96,7 @@ namespace engine
 	template <typename T>
 	T* GameObject::GetComponent() const
 	{
-		static_assert(std::is_base_of_v<Component, T>, "GetComponent<T>: T moet van Component erven");
+		static_assert(std::is_base_of_v<Component, T>, "GetComponent<T>: T must derive from Component");
 
 		for (const auto& component : m_components)
 		{

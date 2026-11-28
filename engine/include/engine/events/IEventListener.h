@@ -5,8 +5,8 @@
 namespace engine
 {
 
-	// Implementeer dit om events te ontvangen van de EventQueue.
-	// In een BehaviourScript gebruik je SubscribeTo(EventType::...), zie BehaviourScript.h.
+	// Implement this to receive events from the EventQueue.
+	// In a BehaviourScript use SubscribeTo(EventType::...); see BehaviourScript.h.
 	class IEventListener
 	{
 		public:

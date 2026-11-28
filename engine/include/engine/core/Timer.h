@@ -3,8 +3,8 @@
 namespace engine
 {
 
-	// Aftellen in gamecode, bijvoorbeeld een cooldown.
-	// Roep Update(deltaTime) aan in OnUpdate van je script.
+	// Countdown in game code, for example a cooldown.
+	// Call Update(deltaTime) in OnUpdate of your script.
 	class Timer
 	{
 		public:

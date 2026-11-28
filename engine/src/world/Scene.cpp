@@ -23,7 +23,7 @@ namespace engine
 
 	Scene::~Scene()
 	{
-		// Eerst alle OnDestroy-aanroepen, terwijl alle objecten nog bestaan. Daarna pas verwijderen.
+		// Call OnDestroy on all components while objects still exist, then remove them.
 		for (const auto& object : m_objects)
 			object->DestroyAllComponents();
 		m_objects.clear();
@@ -94,7 +94,7 @@ namespace engine
 
 	void Scene::Update(float deltaTime)
 	{
-		// Vaste count: objecten die tijdens deze frame worden gemaakt, starten de volgende frame.
+		// Fixed count: objects created during this frame start updating next frame.
 		const std::size_t count = m_objects.size();
 		for (std::size_t i = 0; i < count; ++i)
 		{
@@ -109,7 +109,7 @@ namespace engine
 		if (renderer == nullptr)
 			return;
 
-		// 1. De wereld, gezien vanuit de camera.
+		// 1. World from the camera view.
 		if (m_mainCamera != nullptr)
 			renderer->SetWorldView(m_mainCamera->GetWorldPosition(), m_mainCamera->zoom);
 		else
@@ -121,7 +121,7 @@ namespace engine
 				object->Render();
 		}
 
-		// 2. De UI, in schermpixels en altijd boven de wereld (US08).
+		// 2. UI in screen pixels, always above the world (US08).
 		renderer->SetScreenView();
 		for (const auto& object : m_objects)
 		{
@@ -144,7 +144,7 @@ namespace engine
 				m_mainCamera = nullptr;
 		}
 
-		// Koppelingen naar objecten die verdwijnen losmaken.
+		// Clear parent/child links to objects that are being removed.
 		for (const auto& object : m_objects)
 		{
 			if (object->m_isMarkedForDestroy)

@@ -8,8 +8,8 @@
 namespace engine
 {
 
-	// Alles wat de engine nodig heeft om te tekenen. Hier staat geen enkel SFML-type,
-	// zodat componenten niet afhangen van SFML (Dependency Inversion).
+	// Everything the engine needs to draw. No SFML types here so components do not
+	// depend on SFML (Dependency Inversion).
 	class IRenderFacade
 	{
 		public:
@@ -19,14 +19,25 @@ namespace engine
 			virtual void EndFrame() = 0;
 			virtual bool IsOpen() const = 0;
 
-			// Wereld tekenen vanuit de camera, of UI tekenen in schermpixels (US08).
+			// Draw the world from the camera, or draw UI in screen pixels (US08).
 			virtual void SetWorldView(Point center, float zoom) = 0;
 			virtual void SetScreenView() = 0;
+
+			virtual Point GetWindowSize() const = 0;
 
 			virtual void DrawSprite(
 				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) = 0;
 
-			// TODO(US08): DrawText. TODO(US13/US14): DrawLine en DrawRect voor DebugDraw.
+			// Position is the top-left corner of the text.
+			virtual void DrawText(
+				const std::string& text, const std::string& fontPath, unsigned size, Point position, Color color) = 0;
+
+			virtual float MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size) = 0;
+
+			// Position is the top-left corner of the rectangle.
+			virtual void DrawRect(Point position, Point size, Color color) = 0;
+
+			// TODO(US13/US14): DrawLine for DebugDraw.
 	};
 
 } // namespace engine

@@ -10,8 +10,8 @@
 namespace engine
 {
 
-	// Alleen vooruit gedeclareerd: deze klassen gebruiken SFML en Box2D
-	// en mogen daarom niet in een publieke header worden geïncludeerd.
+	// Forward-declared only: these classes use SFML and Box2D
+	// and must therefore not be included in a public header.
 	class RenderFacade;
 	class InputFacade;
 	class AudioFacade;
@@ -25,9 +25,13 @@ namespace engine
 			std::string windowTitle = "Game";
 			unsigned windowWidth = 1280;
 			unsigned windowHeight = 720;
+
+			// Limits for gameplay speed (US06).
+			float minTimeScale = 0.25f;
+			float maxTimeScale = 4.0f;
 	};
 
-	// Ingang voor de gamedeveloper.
+	// Entry point for the game developer.
 	//
 	//     engine::Engine engine;
 	//     if (!engine.Init()) return 1;
@@ -39,7 +43,7 @@ namespace engine
 	{
 		public:
 			Engine();
-			~Engine(); // staat in Engine.cpp, omdat de facades hier alleen vooruit gedeclareerd zijn
+			~Engine(); // defined in Engine.cpp because the facades are only forward-declared here
 
 			Engine(const Engine&) = delete;
 			Engine& operator=(const Engine&) = delete;
@@ -53,6 +57,7 @@ namespace engine
 		private:
 			void HandleEngineHotkeys();
 			void StepPhysics();
+			void RenderTimeScale();
 			Color GetClearColor() const;
 
 			std::unique_ptr<RenderFacade> m_renderer;

@@ -7,7 +7,7 @@ namespace engine
 
 	void AudioFacade::PlayEffect(const std::string& path)
 	{
-		// Geluiden die klaar zijn, opruimen.
+		// Remove finished sounds.
 		m_sounds.remove_if([](const sf::Sound& sound) { return sound.getStatus() == sf::Sound::Status::Stopped; });
 
 		const sf::SoundBuffer* buffer = GetBuffer(path);
@@ -22,7 +22,7 @@ namespace engine
 		m_music.stop();
 		if (!m_music.openFromFile(path))
 		{
-			Logger::LogError("Muziek niet gevonden: " + path);
+			Logger::LogError("Music not found: " + path);
 			return;
 		}
 		m_music.setLooping(true);
@@ -53,7 +53,7 @@ namespace engine
 		sf::SoundBuffer buffer;
 		if (!buffer.loadFromFile(path))
 		{
-			Logger::LogError("Geluid niet gevonden: " + path);
+			Logger::LogError("Sound not found: " + path);
 			return nullptr;
 		}
 
