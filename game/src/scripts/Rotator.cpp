@@ -1,7 +1,21 @@
-#include "Rotator.h"
-#include <cmath>
+#include "scripts/Rotator.h"
+
+#include <engine/core/Logger.h>
+#include <engine/world/GameObject.h>
+
+void Rotator::OnStart()
+{
+	if (logLifecycle)
+		engine::Logger::Log("Rotator::OnStart op " + GetGameObject()->name);
+}
 
 void Rotator::OnUpdate(float deltaTime)
 {
-	GetTransform().rotation = std::fmod(GetTransform().rotation + speed * deltaTime, 360.0f);
+	GetTransform().rotation += speed * deltaTime;
+}
+
+void Rotator::OnDestroy()
+{
+	if (logLifecycle)
+		engine::Logger::Log("Rotator::OnDestroy op " + GetGameObject()->name);
 }

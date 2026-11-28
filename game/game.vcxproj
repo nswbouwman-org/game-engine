@@ -55,6 +55,8 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\scripts\ComponentDemoController.h" />
+    <ClInclude Include="src\scenes\ComponentDemoScene.h" />
     <ClInclude Include="src\scenes\GameplayScene.h" />
     <ClInclude Include="src\scenes\MenuScene.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
@@ -62,6 +64,8 @@
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\scripts\ComponentDemoController.cpp" />
+    <ClCompile Include="src\scenes\ComponentDemoScene.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scenes\GameplayScene.cpp" />
     <ClCompile Include="src\scenes\MenuScene.cpp" />

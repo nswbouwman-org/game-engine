@@ -1,6 +1,7 @@
 #include "scenes/MenuScene.h"
 
 #include <engine/components/Sprite.h>
+#include <engine/core/Logger.h>
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 
@@ -24,6 +25,11 @@ void MenuScene::OnLoad()
 
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
 
-	// TODO(US02/US08): echte menuknoppen, bijvoorbeeld om direct naar elke demo te gaan.
+	// Tot US08 klaar is, staan de keuzes in de console.
+	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");
+
+	// TODO(US02/US08): echte menuknoppen.
 }

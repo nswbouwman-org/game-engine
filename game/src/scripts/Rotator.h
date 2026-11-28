@@ -2,11 +2,14 @@
 
 #include <engine/components/BehaviourScript.h>
 
-//laat een GameObject om zijn eigen midden draaien
+// Laat een GameObject om zijn eigen midden draaien (US05).
 class Rotator : public engine::BehaviourScript
 {
 	public:
+		void OnStart() override;
 		void OnUpdate(float deltaTime) override;
+		void OnDestroy() override;
 
-		float speed = 90.0f;//graden per seconde
+		float speed = 90.0f;       // graden per seconde
+		bool logLifecycle = false; // OnStart/OnDestroy in de console zetten (voor de demo)
 };
