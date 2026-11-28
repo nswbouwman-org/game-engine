@@ -8,6 +8,7 @@
 #include <engine/world/SceneManager.h>
 
 #include "scripts/SpeedTestMover.h"
+#include <scripts/SceneSwitcher.h>
 
 void MenuScene::OnLoad()
 {
@@ -37,7 +38,6 @@ void MenuScene::OnLoad()
 	// Tot US08 klaar is, staan de keuzes in de console.
 	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");
 
-	// TODO(US02/US08): echte menuknoppen.
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");
 	mover->GetTransform().position = { 640.0f, 580.0f };

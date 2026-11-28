@@ -57,10 +57,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\mocks\SceneTestAccess.h" />
     <ClInclude Include="src\mocks\MockRenderFacade.h" />
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\GameObject_tests.cpp" />
     <ClCompile Include="src\Clock_tests.cpp" />
     <ClCompile Include="src\HUD_tests.cpp" />
     <!-- Alleen losse engine-bronnen: engine.lib trekt SFML en Box2D mee, en die zijn hier niet nodig. -->
