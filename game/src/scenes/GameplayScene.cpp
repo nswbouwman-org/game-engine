@@ -1,5 +1,6 @@
 #include "scenes/GameplayScene.h"
 
+#include <engine/components/Animator.h>
 #include <engine/components/Sprite.h>
 #include <engine/ui/HealthBar.h>
 #include <engine/ui/Text.h>
@@ -16,7 +17,9 @@ void GameplayScene::OnLoad()
 	auto* player = CreateGameObject("Player");
 	player->tag = "Player";
 	player->GetTransform().position = { 640.0f, 360.0f };
-	player->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/player.png";
+	player->GetTransform().scale = { 3.0f, 3.0f };
+	player->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/soldier_red.png";
+	player->AddComponent<engine::Animator>()->Load("assets/animations/player.json");
 	player->AddComponent<PlayerController>();
 
 	// The camera is a child of the player, so it moves with them.

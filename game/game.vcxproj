@@ -78,6 +78,17 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\animations\player.json" />
+    <None Include="assets\audio\.gitkeep" />
+    <None Include="assets\fonts\.gitkeep" />
+    <None Include="assets\fonts\arial.ttf" />
+    <None Include="assets\levels\.gitkeep" />
+    <None Include="assets\sprites\logo.png" />
+    <None Include="assets\sprites\player.png" />
+    <None Include="assets\sprites\rock.png" />
+    <None Include="assets\sprites\soldier_red.png" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Bouwt eerst de engine en linkt engine.lib automatisch. -->
     <ProjectReference Include="..\engine\engine.vcxproj">
       <Project>{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}</Project>

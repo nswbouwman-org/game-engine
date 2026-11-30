@@ -8,6 +8,7 @@ title Facades, ServiceLocator en EventQueue
 
 package "Publieke API (engine/include)" <<api>> {
   class Sprite
+  class Animator
   class Input {
     +{static} GetKey(key) : bool
     +{static} GetKeyDown(key) : bool
@@ -28,7 +29,7 @@ package "Intern (engine/src)" <<intern>> {
     +BeginFrame(clear : Color)
     +SetWorldView(center : Point, zoom : float)
     +SetScreenView()
-    +DrawSprite(path, pos, rot, scale, tint)
+    +DrawSprite(path, pos, rot, scale, tint, sourceRect)
     +EndFrame()
   }
   interface IInputFacade <<intern>> {
@@ -73,6 +74,7 @@ package "Libraries" <<library>> {
 
 ' componenten gebruiken alleen interfaces
 Sprite ..> IRenderFacade
+Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
 Rigidbody ..> IPhysicsFacade

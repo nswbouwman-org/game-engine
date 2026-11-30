@@ -28,10 +28,13 @@ interface IEventListener {
 class Sprite {
   +texturePath : string
   +tint : Color
+  +sourceRect : IntRect
 }
-class "Animator  (US09)" as Animator {
+class Animator {
+  +Load(path : string) : bool
   +Play(name : string)
   +Stop()
+  +SetBool(name : string, value : bool)
 }
 class "Tween  (US10)" as Tween
 class "AudioSource  (US12)" as AudioSource {
@@ -78,5 +81,5 @@ Component <|-- AIStateMachine
 Collider <|-- BoxCollider
 Collider <|-- CircleCollider
 IEventListener <|.. BehaviourScript
-Animator .[norank].> Sprite : wisselt frame
+Animator .[norank].> Sprite : wisselt frame / sourceRect
 @enduml

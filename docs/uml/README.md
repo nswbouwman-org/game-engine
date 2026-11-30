@@ -2,7 +2,7 @@
 
 **`0-klassendiagram`** is the full class diagram in one image: world, UI, components,
 input and events, and the internal layer with facades, ServiceLocator and EventQueue. Use this in the
-technical document. Small helper classes (Point, Color, Clock, Logger, KeyCode, ...) are in diagram 5.
+technical document. Small helper classes (Point, Color, IntRect, Clock, Logger, KeyCode, ...) are in diagram 5.
 
 In addition there are five smaller images that zoom in on one part, useful for explanation or a presentation:
 

@@ -3,6 +3,7 @@
 #include <string>
 
 #include "engine/core/Color.h"
+#include "engine/core/IntRect.h"
 #include "engine/core/Point.h"
 
 namespace engine
@@ -25,8 +26,9 @@ namespace engine
 
 			virtual Point GetWindowSize() const = 0;
 
-			virtual void DrawSprite(
-				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) = 0;
+			// sourceRect empty (width/height <= 0) draws the full texture.
+			virtual void DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale,
+				Color tint, IntRect sourceRect) = 0;
 
 			// Position is the top-left corner of the text.
 			virtual void DrawText(

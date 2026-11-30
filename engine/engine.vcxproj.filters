@@ -126,6 +126,9 @@
     <ClInclude Include="include\engine\core\DebugDraw.h">
       <Filter>include\engine\core</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\core\IntRect.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\core\Logger.h">
       <Filter>include\engine\core</Filter>
     </ClInclude>
@@ -137,6 +140,9 @@
     </ClInclude>
     <ClInclude Include="include\engine\Engine.h">
       <Filter>include\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\events\AnimationEvent.h">
+      <Filter>include\engine\events</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\events\CollisionEvent.h">
       <Filter>include\engine\events</Filter>

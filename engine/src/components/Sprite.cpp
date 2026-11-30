@@ -19,7 +19,8 @@ namespace engine
 		// The component does not know SFML: it only passes the path and Transform.
 		const GameObject* object = GetGameObject();
 		const Transform& transform = object->GetTransform();
-		renderer->DrawSprite(texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint);
+		renderer->DrawSprite(
+			texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint, sourceRect);
 	}
 
 } // namespace engine

@@ -26,8 +26,8 @@ namespace engine
 
 			Point GetWindowSize() const override;
 
-			void DrawSprite(
-				const std::string& texturePath, Point position, float rotation, Point scale, Color tint) override;
+			void DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale, Color tint,
+				IntRect sourceRect) override;
 
 			void DrawText(const std::string& text, const std::string& fontPath, unsigned size, Point position,
 				Color color) override;

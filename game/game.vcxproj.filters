@@ -10,6 +10,24 @@
     <Filter Include="src\scripts">
       <UniqueIdentifier>{82220B55-5A5E-5381-A4C2-2BA6BD6C6DE6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="assets">
+      <UniqueIdentifier>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\animations">
+      <UniqueIdentifier>{B2C3D4E5-F6A7-8901-BCDE-F12345678901}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\audio">
+      <UniqueIdentifier>{C3D4E5F6-A7B8-9012-CDEF-123456789012}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\fonts">
+      <UniqueIdentifier>{D4E5F6A7-B8C9-0123-DEF0-234567890123}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\levels">
+      <UniqueIdentifier>{E5F6A7B8-C9D0-1234-EF01-345678901234}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\sprites">
+      <UniqueIdentifier>{F6A7B8C9-D0E1-2345-F012-456789012345}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\scenes\GameplayScene.h">
@@ -66,8 +84,39 @@
       <Filter>src\scenes</Filter>
     </ClCompile>
     <ClCompile Include="src\scripts\ComponentDemoController.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
     <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\animations\player.json">
+      <Filter>assets\animations</Filter>
+    </None>
+    <None Include="assets\audio\.gitkeep">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\fonts\.gitkeep">
+      <Filter>assets\fonts</Filter>
+    </None>
+    <None Include="assets\fonts\arial.ttf">
+      <Filter>assets\fonts</Filter>
+    </None>
+    <None Include="assets\levels\.gitkeep">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\sprites\logo.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\player.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\rock.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\soldier_red.png">
+      <Filter>assets\sprites</Filter>
+    </None>
   </ItemGroup>
 </Project>

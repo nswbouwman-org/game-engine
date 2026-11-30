@@ -105,7 +105,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US06 | Speed | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, scaled and unscaled deltaTime |
 | US07 | Navigate levels | `world/SceneManager` | - |
 | US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | Screen-space UI above the world, anchors, Text/Button/HealthBar, DrawText/DrawRect |
-| US09 | Spritesheet | `components/Animator`, `components/Sprite` | Empty stub |
+| US09 | Spritesheet | `components/Animator`, `components/Sprite`, `events/AnimationEvent`, `game/assets/animations/` | Spritesheet clips + state machine from JSON, `sourceRect`, frame events. Not yet: game listeners for Footstep/Hit |
 | US10 | Tweened animation | `components/Tween` | Empty stub |
 | US11 | Save / load | `save/SaveSystem` | Empty stub |
 | US12 | Audio | `components/AudioSource`, `facades/AudioFacade` | Effects (fire and forget) and music play/pause/stop |

@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "engine/core/Color.h"
+#include "engine/core/IntRect.h"
 #include "engine/core/Point.h"
 #include "facades/IRenderFacade.h"
 
@@ -34,7 +35,7 @@ namespace test
 			engine::Point GetWindowSize() const override { return windowSize; }
 
 			void DrawSprite(const std::string& /*texturePath*/, engine::Point /*position*/, float /*rotation*/,
-				engine::Point /*scale*/, engine::Color /*tint*/) override
+				engine::Point /*scale*/, engine::Color /*tint*/, engine::IntRect /*sourceRect*/) override
 			{
 			}
 
