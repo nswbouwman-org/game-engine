@@ -5,7 +5,7 @@ The repository contains three projects in one Visual Studio solution:
 
 - **engine**: the engine itself, as a static library (`engine.lib`).
 - **game**: the validation app. Uses the engine exactly as a game developer would.
-- **tests**: console program with tests. Currently: gameplay speed (`tests/src/Clock_tests.cpp`).
+- **tests**: console program with tests (`tests/src/Clock_tests.cpp`, `tests/src/HUD_tests.cpp`).
 
 Libraries: SFML 3 (graphics, input, audio), Box2D 3 (physics), libtcod (AI), nlohmann-json (levels and saves) and Catch2 (tests).
 They are fetched automatically by **vcpkg**. CMake is not needed.
@@ -33,7 +33,7 @@ Not sure whether you already have vcpkg? Just run this step: it is harmless, and
 uses the same install. You do **not** install the libraries by hand; the first build does that.
 If `git` gives an error, install Git for Windows first (git-scm.com).
 
-**3. Repository** – clone the repository, switch to `development` and open **`GameEngine.sln`**.
+**3. Repository** – clone the repository, switch to `development` and open `GameEngine.sln`.
 Select **Debug** and **x64** at the top and press **F5**.
 
 > The first build takes 15 to 20 minutes: vcpkg then compiles SFML, Box2D and libtcod.
@@ -57,7 +57,39 @@ and *Add > New Item* places a new file in the right folder immediately.
 
 ---
 
+## Run from the terminal
+
+Open **Developer PowerShell for Visual Studio** in the repository root, so `msbuild` is on the PATH.
+
+**Solution.** Builds the engine, the game, and the tests.
+
+```powershell
+msbuild GameEngine.sln /m /p:Configuration=Debug /p:Platform=x64
+```
+
+**Game.** Run it from `game\`, so it finds `assets\`.
+
+```powershell
+cd game
+..\out\x64\Debug\game.exe
+cd ..
+```
+
+**Tests.** Run them from the repository root.
+
+```powershell
+out\x64\Debug\tests.exe
+```
+
+**One project.** Building the game also builds the engine. The engine is a static library (`out\x64\Debug\engine.lib`) and has no program to start.
+
+For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\game.exe`, and the tests are `out\x64\Release\tests.exe`.
+
+---
+
 ## Folders
+
+`engine/include/engine` is the public API. Every header supplied to the game developer lives there. Those headers do not reference external libraries. The game includes them as `<engine/...>`.
 
 ```
 GameEngine.sln
@@ -65,7 +97,7 @@ vcpkg.json                  which libraries we use (and the pinned version)
 build/Common.props          settings for both projects (C++20, /W4, vcpkg)
 docs/                       architecture, conventions; docs/uml/ = class diagrams
 engine/
-  include/engine/           PUBLIC API: what the game developer sees. Never SFML/Box2D/libtcod!
+  include/engine/           public API: every header for the game developer, no library references
     Engine.h
     core/                   Point, Color, Clock, Timer, Logger, DebugDraw
     world/                  SceneManager, Scene, GameObject, Transform, Camera
@@ -74,18 +106,20 @@ engine/
     events/                 Event, CollisionEvent, IEventListener
     ui/                     UIObject, Text, Button
     level/  save/  ai/      LevelLoader, SaveSystem, NavigationAgent, AIStateMachine
-  src/                      INTERNAL: implementation
-    facades/                interfaces (IRenderFacade, ...) + SFML/Box2D implementations
+  src/                      source
+    facades/                interfaces and implementations (SFML, Box2D, libtcod, nlohmann-json)
     services/               ServiceLocator, EventQueue
-    navigation/             libtcod
-    debug/  editor/         FpsCounter, LevelEditor
+    debug/                  FpsCounter
+    editor/                 LevelEditor
     ...                     .cpp files, in the same folders as the headers
 game/
   src/                      main.cpp, scenes/ and scripts/ of the validation app
   assets/                   sprites/, audio/, levels/, fonts/
 tests/
   src/                      tests, e.g. Clock_tests.cpp. Build then run out/x64/Debug/tests.exe.
-tools/                      check-public-headers.ps1
+tools/
+  check-game-includes.ps1
+  check-public-headers.ps1
 ```
 
 ---
@@ -109,7 +143,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US10 | Tweened animation | `components/Tween` | Empty stub |
 | US11 | Save / load | `save/SaveSystem` | Empty stub |
 | US12 | Audio | `components/AudioSource`, `facades/AudioFacade` | Effects (fire and forget) and music play/pause/stop |
-| US13 | AI | `ai/`, `src/navigation/` | Empty stub, libtcod is in vcpkg.json |
+| US13 | AI | `ai/`, `facades/INavigationFacade`, `facades/NavigationFacade` | Empty stub, libtcod is in vcpkg.json |
 | US14 | Physics | `components/Rigidbody`, `Collider`, `BoxCollider`, `CircleCollider`, `facades/PhysicsFacade`, `events/CollisionEvent` | Box2D world with fixed timestep. Not yet: bodies, events |
 | US101 | Particles | `components/ParticleEmitter` | Empty stub |
 | US105 | Level editor | `src/editor/LevelEditor` | Empty stub |
@@ -128,17 +162,16 @@ git push -u origin feature/US03-input
 ```
 
 Then open a pull request to `development`. At least one teammate reviews.
-GitHub Actions builds the solution and checks the public headers.
+GitHub Actions builds the solution in Release, runs the tests, and checks that `game/src` and `engine/include` include no external libraries.
 
 ---
 
-## Five rules
+## Rules
 
-1. **SFML, Box2D, libtcod and nlohmann only in `engine/src`.** Never in `engine/include` or `game/src`.
-   `tools/check-public-headers.ps1` checks this on every pull request.
-2. **The game uses only `engine/include`.** Missing something? Add it to the API, not as a hack in the game.
+1. **The game uses the C++ standard library and the engine.** `tools/check-game-includes.ps1` checks `game/src` on every pull request.
+2. **Every header for the game developer lives in `engine/include/engine`.** Those headers do not reference external libraries. `tools/check-public-headers.ps1` checks `engine/include` on every pull request. SFML, Box2D, libtcod, nlohmann-json and Catch2 stay in `engine/src` or in the tests.
 3. **No bare `new` and `delete`.** The scene owns GameObjects, a GameObject owns its components.
 4. **Fetch services in `OnStart`, not in a constructor.**
-5. **New `.cpp` or `.h`? Add via Visual Studio**, so it ends up in `engine.vcxproj`.
+5. **New `.cpp` or `.h`? Add them in Visual Studio**, so they end up in `engine.vcxproj`. If not using Visual Studio, pay attention to this manually.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CONVENTIONS.md](docs/CONVENTIONS.md) and the class diagrams in [docs/uml/](docs/uml/README.md).

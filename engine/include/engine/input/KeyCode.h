@@ -3,8 +3,7 @@
 namespace engine
 {
 
-	// Custom keys so sf::Keyboard::Key never appears in the API.
-	// InputFacade maps SFML keys to these values.
+	// Keys used by Input. InputFacade, in engine/src, maps these to the input library.
 	// The list is intentionally compact; clang-format leaves it alone for that reason.
 	// clang-format off
 	enum class KeyCode

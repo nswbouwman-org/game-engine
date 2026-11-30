@@ -1,6 +1,6 @@
 #pragma once
 
-#include <box2d/box2d.h> // allowed: this file lives in engine/src
+#include <box2d/box2d.h>
 
 #include "facades/IPhysicsFacade.h"
 

@@ -7,7 +7,7 @@ namespace engine
 {
 
 	// Makes an NPC walk along a path to a destination, around obstacles (US13).
-	// The path comes from NavigationSystem (libtcod) in engine/src/navigation.
+	// The path comes from INavigationFacade. NavigationFacade implements that with libtcod.
 	class NavigationAgent : public Component
 	{
 		public:

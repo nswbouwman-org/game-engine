@@ -61,9 +61,6 @@
     <Filter Include="src\level">
       <UniqueIdentifier>{D55BD4A4-D6B3-5BEB-9B65-B108F842CDAD}</UniqueIdentifier>
     </Filter>
-    <Filter Include="src\navigation">
-      <UniqueIdentifier>{469D4434-7F8A-54E0-AFF7-1AB3998AF4A1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="src\save">
       <UniqueIdentifier>{FC039D7F-C176-56F7-9D67-9FEFD042DD2D}</UniqueIdentifier>
     </Filter>
@@ -210,7 +207,16 @@
     <ClInclude Include="src\facades\IInputFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
+    <ClInclude Include="src\facades\IJsonFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\INavigationFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
     <ClInclude Include="src\facades\InputFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\facades\JsonFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
     <ClInclude Include="src\facades\IPhysicsFacade.h">
@@ -219,14 +225,14 @@
     <ClInclude Include="src\facades\IRenderFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
+    <ClInclude Include="src\facades\NavigationFacade.h">
+      <Filter>src\facades</Filter>
+    </ClInclude>
     <ClInclude Include="src\facades\PhysicsFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
     <ClInclude Include="src\facades\RenderFacade.h">
       <Filter>src\facades</Filter>
-    </ClInclude>
-    <ClInclude Include="src\navigation\NavigationSystem.h">
-      <Filter>src\navigation</Filter>
     </ClInclude>
     <ClInclude Include="src\services\EventQueue.h">
       <Filter>src\services</Filter>
@@ -293,6 +299,12 @@
     <ClCompile Include="src\facades\InputFacade.cpp">
       <Filter>src\facades</Filter>
     </ClCompile>
+    <ClCompile Include="src\facades\JsonFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
+    <ClCompile Include="src\facades\NavigationFacade.cpp">
+      <Filter>src\facades</Filter>
+    </ClCompile>
     <ClCompile Include="src\facades\PhysicsFacade.cpp">
       <Filter>src\facades</Filter>
     </ClCompile>
@@ -304,9 +316,6 @@
     </ClCompile>
     <ClCompile Include="src\level\LevelLoader.cpp">
       <Filter>src\level</Filter>
-    </ClCompile>
-    <ClCompile Include="src\navigation\NavigationSystem.cpp">
-      <Filter>src\navigation</Filter>
     </ClCompile>
     <ClCompile Include="src\save\SaveSystem.cpp">
       <Filter>src\save</Filter>

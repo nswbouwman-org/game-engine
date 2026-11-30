@@ -1,6 +1,4 @@
 // Validation app: demonstrates every engine feature.
-// This code uses the engine exactly as a game developer would:
-// only headers from engine/include, never SFML or Box2D.
 
 #include <engine/Engine.h>
 

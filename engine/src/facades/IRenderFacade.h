@@ -8,8 +8,8 @@
 namespace engine
 {
 
-	// Everything the engine needs to draw. No SFML types here so components do not
-	// depend on SFML (Dependency Inversion).
+	// Drawing for one frame. Components call this interface.
+	// RenderFacade implements it with SFML, and another implementation can replace that one.
 	class IRenderFacade
 	{
 		public:
