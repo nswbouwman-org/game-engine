@@ -1,12 +1,13 @@
 ' Diagram 4: hoe de engine bij de libraries komt.
-' Componenten kennen alleen een interface. Alleen de implementaties kennen SFML of Box2D.
+' Elke library zit achter een facade-interface, zodat de implementatie vervangen kan worden.
+' Sprite, AudioSource, Rigidbody en NavigationAgent gebruiken die interface. Ze roepen de library niet zelf aan.
 @startuml 4-facades-en-services
 !include stijl.iuml
 skinparam linetype polyline
 skinparam nodesep 30
 title Facades, ServiceLocator en EventQueue
 
-package "Publieke API (engine/include)" <<api>> {
+package "Publieke API (engine/include/engine)" <<api>> {
   class Sprite
   class Animator
   class Input {
@@ -15,6 +16,7 @@ package "Publieke API (engine/include)" <<api>> {
   }
   class AudioSource
   class Rigidbody
+  class NavigationAgent
   class BehaviourScript {
     #SubscribeTo(type : EventType)
   }
@@ -49,11 +51,20 @@ package "Intern (engine/src)" <<intern>> {
   interface IPhysicsFacade <<intern>> {
     +Step(fixedDeltaTime : float)
   }
+  interface INavigationFacade <<intern>> {
+    +FindPath(start, goal) : vector<GridCell>
+  }
+  interface IJsonFacade <<intern>> {
+    +ReadFile(path) : bool
+    +WriteFile(path) : bool
+  }
 
   class RenderFacade <<intern>>
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
+  class NavigationFacade <<intern>>
+  class JsonFacade <<intern>>
 
   class ServiceLocator <<intern>> {
     +{static} Provide<T>(service : T*)
@@ -70,6 +81,8 @@ package "Intern (engine/src)" <<intern>> {
 package "Libraries" <<library>> {
   class SFML <<library>>
   class Box2D <<library>>
+  class libtcod <<library>>
+  class nlohmann <<library>>
 }
 
 ' componenten gebruiken alleen interfaces
@@ -78,6 +91,7 @@ Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
 Rigidbody ..> IPhysicsFacade
+NavigationAgent ..> INavigationFacade
 BehaviourScript ..> EventQueue : SubscribeTo
 
 ' implementaties
@@ -85,6 +99,8 @@ IRenderFacade <|.. RenderFacade
 IInputFacade <|.. InputFacade
 IAudioFacade <|.. AudioFacade
 IPhysicsFacade <|.. PhysicsFacade
+INavigationFacade <|.. NavigationFacade
+IJsonFacade <|.. JsonFacade
 InputFacade -left-> RenderFacade : venster
 PhysicsFacade .right.> EventQueue : CollisionEvent
 ServiceLocator -[hidden]down- EventQueue
@@ -93,6 +109,8 @@ RenderFacade .down.> SFML
 InputFacade .down.> SFML
 AudioFacade .down.> SFML
 PhysicsFacade .down.> Box2D
+NavigationFacade .down.> libtcod
+JsonFacade .down.> nlohmann
 
 ' Engine maakt alles aan en registreert het
 Engine ..> ServiceLocator : Provide()

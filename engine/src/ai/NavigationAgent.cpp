@@ -6,7 +6,7 @@ namespace engine
 	void NavigationAgent::SetDestination(Point destination)
 	{
 		m_destination = destination;
-		// TODO(US13): request a path from NavigationSystem.
+		// TODO(US13): request a path from INavigationFacade.
 	}
 
 	void NavigationAgent::OnUpdate(float /*deltaTime*/)

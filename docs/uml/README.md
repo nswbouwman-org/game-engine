@@ -14,7 +14,7 @@ In addition there are five smaller images that zoom in on one part, useful for e
 | 4 | `4-facades-en-services` | How components reach SFML and Box2D via interfaces and the ServiceLocator |
 | 5 | `5-input-events-en-overig` | Input, events, time, debug, level/save and the internal systems |
 
-Colors: **green** = public API (`engine/include`), **gray** = internal (`engine/src`),
+Colors: **green** = public API (`engine/include/engine`), **gray** = internal (`engine/src`),
 **blue** = game, **orange** = library. `(USxx)` after a name = still an empty stub for that user story.
 
 ## Editing

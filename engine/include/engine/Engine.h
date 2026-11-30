@@ -10,12 +10,12 @@
 namespace engine
 {
 
-	// Forward-declared only: these classes use SFML and Box2D
-	// and must therefore not be included in a public header.
+	// Defined in engine/src. Forward-declared so this header does not need their definitions.
 	class RenderFacade;
 	class InputFacade;
 	class AudioFacade;
 	class PhysicsFacade;
+	class JsonFacade;
 	class EventQueue;
 	class FpsCounter;
 	class LevelEditor;
@@ -64,6 +64,7 @@ namespace engine
 			std::unique_ptr<InputFacade> m_input;
 			std::unique_ptr<AudioFacade> m_audio;
 			std::unique_ptr<PhysicsFacade> m_physics;
+			std::unique_ptr<JsonFacade> m_json;
 			std::unique_ptr<EventQueue> m_eventQueue;
 			std::unique_ptr<FpsCounter> m_fpsCounter;   // US04
 			std::unique_ptr<LevelEditor> m_levelEditor; // US105

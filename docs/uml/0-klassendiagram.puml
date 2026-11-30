@@ -1,6 +1,6 @@
 ' Klassendiagram van de engine in één plaat (de diagrammen 2, 3 en 4 samen).
 ' Hulpklassen zoals Point, Color, IntRect, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
-' Groen = publieke API (engine/include), grijs = intern (engine/src), oranje = library.
+' Groen = publieke API (engine/include/engine), grijs = intern (engine/src), oranje = library.
 @startuml 0-klassendiagram
 left to right direction
 !include stijl.iuml

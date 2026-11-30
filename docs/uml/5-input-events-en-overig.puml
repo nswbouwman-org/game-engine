@@ -122,9 +122,6 @@ package "Level, save en AI" <<api>> {
 }
 
 package "Interne systemen" <<intern>> {
-  class "NavigationSystem  (US13)" as NavigationSystem <<intern>> {
-    +FindPath(start, goal) : vector<GridCell>
-  }
   class "FpsCounter  (US04)" as FpsCounter <<intern>> {
     +Toggle()
     +Update(unscaledDt : float)

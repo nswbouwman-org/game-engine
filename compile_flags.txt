@@ -1,0 +1,6 @@
+-xc++
+-std=c++20
+-Igame/src
+-Iengine/include
+-Iengine/src
+-Ivcpkg_installed/x64-windows/x64-windows/include

@@ -24,8 +24,10 @@ gives warning C4458. Use e.g. `objectName` or `durationSeconds`.
 ## Files
 
 - One class per file, filename = class name: `Sprite.h` and `Sprite.cpp`.
+- Public headers live in `engine/include/engine`. The include path is `engine/include`, so game code writes `#include <engine/...>`.
 - The `.cpp` lives in the same subfolder under `engine/src` as the `.h` under `engine/include/engine`.
   So `include/engine/components/Sprite.h` → `src/components/Sprite.cpp`.
+- Headers under `engine/src`, such as the facades, are not part of the public API.
 - `#pragma once` at the top of every header.
 - All engine code is in `namespace engine`. The game is not.
 
@@ -37,13 +39,13 @@ gives warning C4458. Use e.g. `objectName` or `durationSeconds`.
 #include <string>                       // standard library
 #include <vector>
 
-#include <SFML/Graphics.hpp>            // library (ONLY in engine/src)
+#include <SFML/Graphics.hpp>            // external library (engine/src only, not in engine/include or the game)
 
 #include "engine/world/GameObject.h"    // public engine headers
 #include "facades/IRenderFacade.h"      // internal engine headers (only in engine/src)
 ```
 
-In the game: `#include <engine/...>` with angle brackets, and `"scripts/..."` for your own files.
+In the game: `#include <engine/...>` with angle brackets, `"scripts/..."` for your own files, and C++ standard headers such as `<string>`. External includes are not allowed to implement userstories directly into the frontend without having a proper engine implementation.
 
 ## Memory
 
