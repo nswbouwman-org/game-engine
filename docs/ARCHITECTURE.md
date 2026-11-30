@@ -46,6 +46,7 @@ and one class that calls the library:
 
 Components know only the interface (Dependency Inversion). For example `Sprite::OnRender` calls
 `IRenderFacade::DrawSprite` with a path and the Transform, and does not know that an `sf::Sprite` exists.
+Spritesheet animation (`Animator`, JSON clips, frame events) is documented in [ANIMATION.md](ANIMATION.md).
 Using a different library means writing a new implementation of the same interface.
 
 Why no more PIMPL? Both keep SFML out of public headers. With interfaces you write ordinary classes

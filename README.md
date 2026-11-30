@@ -63,7 +63,7 @@ and *Add > New Item* places a new file in the right folder immediately.
 GameEngine.sln
 vcpkg.json                  which libraries we use (and the pinned version)
 build/Common.props          settings for both projects (C++20, /W4, vcpkg)
-docs/                       architecture, conventions; docs/uml/ = class diagrams
+docs/                       architecture, conventions, animation; docs/uml/ = class diagrams
 engine/
   include/engine/           PUBLIC API: what the game developer sees. Never SFML/Box2D/libtcod!
     Engine.h
@@ -82,7 +82,7 @@ engine/
     ...                     .cpp files, in the same folders as the headers
 game/
   src/                      main.cpp, scenes/ and scripts/ of the validation app
-  assets/                   sprites/, audio/, levels/, fonts/
+  assets/                   sprites/, animations/, audio/, levels/, fonts/
 tests/
   src/                      tests, e.g. Clock_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/                      check-public-headers.ps1
