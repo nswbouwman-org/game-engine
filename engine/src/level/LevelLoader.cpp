@@ -3,16 +3,13 @@
 #include "engine/core/Logger.h"
 #include "engine/world/Scene.h"
 
-// nlohmann/json is available via vcpkg. Include it only here, never in a public header.
-// #include <nlohmann/json.hpp>
-
 namespace engine
 {
 
 	bool LevelLoader::Load(Scene& /*scene*/, const std::string& path)
 	{
-		// TODO(US01): port the working version from the old US01 branch (feature/48-USERSTORY-01-Level-Regio)
-		//             and adapt it to this setup (scene.CreateGameObject, AddComponent<Sprite>, ...).
+		// TODO(US01): read the file through IJsonFacade, then create GameObjects.
+		//             Port the working version from feature/48-USERSTORY-01-Level-Regio.
 		Logger::LogWarning("LevelLoader is not implemented yet: " + path);
 		return false;
 	}

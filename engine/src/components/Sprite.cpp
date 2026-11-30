@@ -16,7 +16,7 @@ namespace engine
 		if (renderer == nullptr)
 			return;
 
-		// The component does not know SFML: it only passes the path and Transform.
+		// The sprite supplies what to draw. IRenderFacade performs the draw.
 		const GameObject* object = GetGameObject();
 		const Transform& transform = object->GetTransform();
 		renderer->DrawSprite(texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint);

@@ -3,7 +3,7 @@
 #include <array>
 #include <cstddef>
 
-#include <SFML/Graphics.hpp> // allowed: this file lives in engine/src
+#include <SFML/Graphics.hpp>
 
 #include "facades/IInputFacade.h"
 

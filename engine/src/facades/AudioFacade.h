@@ -4,7 +4,7 @@
 #include <string>
 #include <unordered_map>
 
-#include <SFML/Audio.hpp> // allowed: this file lives in engine/src
+#include <SFML/Audio.hpp>
 
 #include "facades/IAudioFacade.h"
 
