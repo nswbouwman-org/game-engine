@@ -16,6 +16,9 @@
       <Filter>src\mocks</Filter>
     </ClInclude>
     <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\SceneTestAccess.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Clock_tests.cpp">
@@ -36,5 +39,9 @@
     <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
     <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
     <ClCompile Include="..\engine\src\core\Logger.cpp" />
+    <ClCompile Include="src\GameObject_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
   </ItemGroup>
 </Project>

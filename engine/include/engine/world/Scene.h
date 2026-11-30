@@ -57,6 +57,7 @@ namespace engine
 
 		private:
 			friend class SceneManager; // only SceneManager loads, updates and renders scenes
+			friend class SceneTestAccess; // unit tests run a frame without Engine (tests/src/mocks)
 
 			GameObject* AddGameObject(std::unique_ptr<GameObject> object);
 			void Update(float deltaTime);

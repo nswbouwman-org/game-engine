@@ -55,16 +55,21 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\scripts\ComponentDemoController.h" />
+    <ClInclude Include="src\scenes\ComponentDemoScene.h" />
     <ClInclude Include="src\scenes\GameplayScene.h" />
     <ClInclude Include="src\scenes\InputDemoScene.h" />
     <ClInclude Include="src\scenes\MenuScene.h" />
     <ClInclude Include="src\scripts\HudController.h" />
     <ClInclude Include="src\scripts\InputEventLogger.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
+    <ClInclude Include="src\scripts\Rotator.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\scripts\ComponentDemoController.cpp" />
+    <ClCompile Include="src\scenes\ComponentDemoScene.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scenes\GameplayScene.cpp" />
     <ClCompile Include="src\scenes\InputDemoScene.cpp" />
@@ -72,6 +77,7 @@
     <ClCompile Include="src\scripts\HudController.cpp" />
     <ClCompile Include="src\scripts\InputEventLogger.cpp" />
     <ClCompile Include="src\scripts\PlayerController.cpp" />
+    <ClCompile Include="src\scripts\Rotator.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>

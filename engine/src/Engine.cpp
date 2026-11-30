@@ -11,6 +11,7 @@
 #include "engine/world/Camera.h"
 #include "facades/AudioFacade.h"
 #include "facades/InputFacade.h"
+#include "facades/JsonFacade.h"
 #include "facades/PhysicsFacade.h"
 #include "facades/RenderFacade.h"
 #include "input/InputActions.h"
@@ -57,6 +58,7 @@ namespace engine
 			m_inputActions = std::make_unique<InputActions>();
 			m_audio = std::make_unique<AudioFacade>();
 			m_physics = std::make_unique<PhysicsFacade>(*m_eventQueue);
+			m_json = std::make_unique<JsonFacade>();
 			m_fpsCounter = std::make_unique<FpsCounter>();
 			m_levelEditor = std::make_unique<LevelEditor>();
 		}
@@ -73,6 +75,7 @@ namespace engine
 		ServiceLocator::Provide<InputActions>(m_inputActions.get());
 		ServiceLocator::Provide<IAudioFacade>(m_audio.get());
 		ServiceLocator::Provide<IPhysicsFacade>(m_physics.get());
+		ServiceLocator::Provide<IJsonFacade>(m_json.get());
 		ServiceLocator::Provide<EventQueue>(m_eventQueue.get());
 		ServiceLocator::Provide<Clock>(&m_clock);
 
@@ -121,6 +124,7 @@ namespace engine
 		// Then unregister services, in reverse order.
 		ServiceLocator::Provide<Clock>(nullptr);
 		ServiceLocator::Provide<EventQueue>(nullptr);
+		ServiceLocator::Provide<IJsonFacade>(nullptr);
 		ServiceLocator::Provide<IPhysicsFacade>(nullptr);
 		ServiceLocator::Provide<IAudioFacade>(nullptr);
 		ServiceLocator::Provide<InputActions>(nullptr);
@@ -129,6 +133,7 @@ namespace engine
 
 		m_levelEditor.reset();
 		m_fpsCounter.reset();
+		m_json.reset();
 		m_physics.reset();
 		m_audio.reset();
 		m_inputActions.reset();

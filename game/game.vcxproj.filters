@@ -27,6 +27,15 @@
     <ClInclude Include="src\scripts\SceneSwitcher.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\Rotator.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scripts\ComponentDemoController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\ComponentDemoScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
     <ClInclude Include="src\scripts\SpeedTestMover.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
@@ -52,6 +61,13 @@
     <ClCompile Include="src\scripts\SceneSwitcher.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
+    <ClCompile Include="src\scripts\Rotator.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\ComponentDemoScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\ComponentDemoController.cpp">
     <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>

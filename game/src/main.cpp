@@ -1,11 +1,10 @@
 // Validation app: demonstrates every engine feature.
-// This code uses the engine exactly as a game developer would:
-// only headers from engine/include, never SFML or Box2D.
 
 #include <engine/Engine.h>
 #include <engine/core/Logger.h>
 #include <engine/input/Input.h>
 
+#include "scenes/ComponentDemoScene.h"
 #include "scenes/GameplayScene.h"
 #include "scenes/InputDemoScene.h"
 #include "scenes/MenuScene.h"
@@ -24,6 +23,7 @@ int main()
 	scenes.RegisterScene<MenuScene>("Menu");
 	scenes.RegisterScene<GameplayScene>("Gameplay");
 	scenes.RegisterScene<InputDemoScene>("InputDemo");
+	scenes.RegisterScene<ComponentDemoScene>("ComponentDemo");
 	scenes.LoadScene("Menu");
 
 	engine.Run(); // runs until the window closes
