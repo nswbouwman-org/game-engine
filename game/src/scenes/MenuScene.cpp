@@ -1,12 +1,14 @@
 #include "scenes/MenuScene.h"
 
 #include <engine/components/Sprite.h>
+#include <engine/core/Logger.h>
 #include <engine/ui/Button.h>
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
 
 #include "scripts/SpeedTestMover.h"
+#include <scripts/SceneSwitcher.h>
 
 void MenuScene::OnLoad()
 {
@@ -27,6 +29,14 @@ void MenuScene::OnLoad()
 	startButton->height = 40.0f;
 	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
 	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
+
+	auto* controls = CreateGameObject("MenuControls");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
+
+	// Tot US08 klaar is, staan de keuzes in de console.
+	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");
 
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");

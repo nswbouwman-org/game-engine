@@ -15,6 +15,9 @@
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h">
       <Filter>src\mocks</Filter>
     </ClInclude>
+    <ClInclude Include="src\mocks\SceneTestAccess.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Clock_tests.cpp">
@@ -28,5 +31,9 @@
     <ClCompile Include="..\engine\src\world\GameObject.cpp" />
     <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
     <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
+    <ClCompile Include="src\GameObject_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
   </ItemGroup>
 </Project>

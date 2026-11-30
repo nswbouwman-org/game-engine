@@ -4,6 +4,7 @@
 
 #include <engine/Engine.h>
 
+#include "scenes/ComponentDemoScene.h"
 #include "scenes/GameplayScene.h"
 #include "scenes/MenuScene.h"
 
@@ -16,6 +17,7 @@ int main()
 	engine::SceneManager& scenes = engine.GetSceneManager();
 	scenes.RegisterScene<MenuScene>("Menu");
 	scenes.RegisterScene<GameplayScene>("Gameplay");
+	scenes.RegisterScene<ComponentDemoScene>("ComponentDemo");
 	scenes.LoadScene("Menu");
 
 	engine.Run(); // runs until the window closes
