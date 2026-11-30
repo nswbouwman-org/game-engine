@@ -118,7 +118,6 @@ game/
 tests/
   src/                      tests, e.g. Clock_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
-  check-game-includes.ps1
   check-public-headers.ps1
 ```
 
@@ -162,16 +161,15 @@ git push -u origin feature/US03-input
 ```
 
 Then open a pull request to `development`. At least one teammate reviews.
-GitHub Actions builds the solution in Release, runs the tests, and checks that `game/src` and `engine/include` include no external libraries.
+GitHub Actions builds the solution in Release, runs the tests, and checks that `engine/include` includes no external libraries.
 
 ---
 
 ## Rules
 
-1. **The game uses the C++ standard library and the engine.** `tools/check-game-includes.ps1` checks `game/src` on every pull request.
-2. **Every header for the game developer lives in `engine/include/engine`.** Those headers do not reference external libraries. `tools/check-public-headers.ps1` checks `engine/include` on every pull request. SFML, Box2D, libtcod, nlohmann-json and Catch2 stay in `engine/src` or in the tests.
-3. **No bare `new` and `delete`.** The scene owns GameObjects, a GameObject owns its components.
-4. **Fetch services in `OnStart`, not in a constructor.**
-5. **New `.cpp` or `.h`? Add them in Visual Studio**, so they end up in `engine.vcxproj`. If not using Visual Studio, pay attention to this manually.
+1. **Every header for the game developer lives in `engine/include/engine`.** Those headers do not reference external libraries. `tools/check-public-headers.ps1` checks `engine/include` on every pull request. The engine includes SFML, Box2D, libtcod and nlohmann-json from `engine/src`. Catch2 stays in the tests. The game is not checked.
+2. **No bare `new` and `delete`.** The scene owns GameObjects, a GameObject owns its components.
+3. **Fetch services in `OnStart`, not in a constructor.**
+4. **New `.cpp` or `.h`? Add them in Visual Studio**, so they end up in `engine.vcxproj`. If not using Visual Studio, pay attention to this manually.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/CONVENTIONS.md](docs/CONVENTIONS.md) and the class diagrams in [docs/uml/](docs/uml/README.md).

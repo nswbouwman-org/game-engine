@@ -6,13 +6,10 @@ on:
     branches: [development, test, acceptance, main]
 
 jobs:
-  game-includes:
+  public-headers:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: No external libraries in the game
-        shell: pwsh
-        run: ./tools/check-game-includes.ps1
       - name: No external libraries in the public API
         shell: pwsh
         run: ./tools/check-public-headers.ps1

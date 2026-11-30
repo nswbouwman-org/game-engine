@@ -1,5 +1,5 @@
 # Public headers (engine/include) do not include an external library.
-# SFML, Box2D, libtcod, nlohmann-json and Catch2 belong in engine/src or in tests.
+# The engine includes SFML, Box2D, libtcod and nlohmann-json from engine/src.
 # Usage: powershell -File tools/check-public-headers.ps1   (also runs in GitHub Actions)
 
 $ErrorActionPreference = 'Stop'

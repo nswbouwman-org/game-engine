@@ -45,7 +45,7 @@ gives warning C4458. Use e.g. `objectName` or `durationSeconds`.
 #include "facades/IRenderFacade.h"      // internal engine headers (only in engine/src)
 ```
 
-In the game: `#include <engine/...>` with angle brackets, `"scripts/..."` for your own files, and C++ standard headers such as `<string>`. No other library.
+In the game: `#include <engine/...>` with angle brackets, `"scripts/..."` for your own files, and C++ standard headers such as `<string>`. External includes are not allowed to implement userstories directly into the frontend without having a proper engine implementation.
 
 ## Memory
 

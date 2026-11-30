@@ -7,24 +7,24 @@ and the others zoom in on one part.
 ## Four layers
 
 ```
- Game (validation app)         game/src            uses only the public API
+ Game (validation app)         game/src            shows functionality of the engine
         |
  Public API                    engine/include/engine   Engine, Scene, GameObject, Component, Input, ...
         |                                          no library types at all
  Internal layer                engine/src          facade interfaces, ServiceLocator, EventQueue
         |
  Implementations               engine/src/facades  RenderFacade (SFML), PhysicsFacade (Box2D), ...
-        |                                          the ONLY place where libraries appear
+        |                                          where the engine includes its libraries
  SFML / Box2D / libtcod / nlohmann-json
 ```
 
-Each layer uses only the layer below it. That way the game developer never sees the libraries,
-and we can replace a library without changing their game.
+Each engine layer uses only the layer below it. The public API does not expose the libraries,
+so game code written against that API does not change when a library is replaced.
+The game project itself may include a library; nothing checks `game/src`.
 
 **How do we enforce that?**
 - The headers in `engine/include/engine` are the public API, and the only engine headers the game and the game developer gets. `game.vcxproj` adds `engine/include` to the include path, so game code writes `<engine/...>`. An `#include "facades/RenderFacade.h"` from the game therefore does not compile.
-- `tools/check-public-headers.ps1` fails if `engine/include` includes SFML, Box2D, libtcod, nlohmann, or Catch2.
-- `tools/check-game-includes.ps1` fails if `game/src` includes anything other than the C++ standard library, `<engine/...>`, or a header of the game itself. Both checks run on every pull request.
+- `tools/check-public-headers.ps1` fails if `engine/include` includes SFML, Box2D, libtcod, nlohmann, or Catch2. It runs on every pull request.
 - `Engine.h` knows the facades only as *forward declarations* (`class RenderFacade;`). The destructor of
   `Engine` lives in `Engine.cpp`, so `std::unique_ptr<RenderFacade>` only needs to be complete there.
 
@@ -44,7 +44,9 @@ and one class that calls the library:
 | `INavigationFacade` | `NavigationFacade` | libtcod |
 | `IJsonFacade` | `JsonFacade` | nlohmann-json |
 
-A component does not render, play audio, or step the physics simulation. `Sprite::OnRender` passes the texture path and the Transform to `IRenderFacade::DrawSprite`, and the facade implementation performs the draw.
+Components know only the interface (Dependency Inversion). For example `Sprite::OnRender` calls
+`IRenderFacade::DrawSprite` with a path and the Transform, and does not know that an `sf::Sprite` exists.
+Using a different library means writing a new implementation of the same interface.
 
 The library include belongs in that implementation, in `engine/src/facades`. `LevelLoader` and `SaveSystem` call `IJsonFacade`; only `JsonFacade` includes nlohmann-json. `KeyCode` is public, so it stays a plain enum and `InputFacade` maps the input library onto it.
 
@@ -136,7 +138,7 @@ otherwise an object could disappear while another script or event still points t
 **New component**
 1. Header in `engine/include/engine/components/`, inherits from `Component`.
 2. `.cpp` in `engine/src/components/`. Add via Visual Studio.
-3. Need a library? Include it from `engine/src`. The public header and the game use the component, not the library.
+3. Need a library? Do not put in in the public API, use a facade that implements the library and find it via `ServiceLocator`
 
 **New event type**
 1. Add a value to `EventType` in `events/Event.h`.
@@ -145,7 +147,7 @@ otherwise an object could disappear while another script or event still points t
 
 **New library**
 1. Add to `vcpkg.json`. On the next build vcpkg installs it for everyone.
-2. Include it from `engine/src`, not from `engine/include` or `game/src`.
+2. Include it from `engine/src`, not from `engine/include`. The game is not checked.
 3. Small interface + implementation in `engine/src/facades/`, register in `Engine::Init`.
 
 ## Why no CMake?
