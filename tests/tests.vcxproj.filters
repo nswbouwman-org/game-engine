@@ -44,8 +44,6 @@
     <ClCompile Include="..\engine\src\input\InputActions.cpp" />
     <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
     <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
-    <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
-    <ClCompile Include="..\engine\src\core\Logger.cpp" />
     <ClCompile Include="src\GameObject_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
