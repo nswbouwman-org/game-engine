@@ -123,6 +123,9 @@
     <ClInclude Include="include\engine\core\DebugDraw.h">
       <Filter>include\engine\core</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\core\IntRect.h">
+      <Filter>include\engine\core</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\core\Logger.h">
       <Filter>include\engine\core</Filter>
     </ClInclude>
@@ -134,6 +137,9 @@
     </ClInclude>
     <ClInclude Include="include\engine\Engine.h">
       <Filter>include\engine</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\events\AnimationEvent.h">
+      <Filter>include\engine\events</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\events\CollisionEvent.h">
       <Filter>include\engine\events</Filter>
@@ -160,6 +166,9 @@
       <Filter>include\engine\input</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\level\LevelLoader.h">
+      <Filter>include\engine\level</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\level\SpawnPoint.h">
       <Filter>include\engine\level</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\save\SaveSystem.h">
@@ -240,6 +249,8 @@
     <ClInclude Include="src\services\ServiceLocator.h">
       <Filter>src\services</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\input\KeyNames.h" />
+    <ClInclude Include="src\input\InputActions.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
@@ -344,5 +355,7 @@
     <ClCompile Include="src\world\SceneManager.cpp">
       <Filter>src\world</Filter>
     </ClCompile>
+    <ClCompile Include="src\input\KeyNames.cpp" />
+    <ClCompile Include="src\input\InputActions.cpp" />
   </ItemGroup>
 </Project>

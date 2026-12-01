@@ -2,8 +2,7 @@
 
 #include <engine/components/BehaviourScript.h>
 
-// Moves the player with arrow keys or WASD.
-// Example of a custom script: inherits from BehaviourScript and overrides OnUpdate.
+// Moves the player from the actions in assets/input.json.
 class PlayerController : public engine::BehaviourScript
 {
 	public:

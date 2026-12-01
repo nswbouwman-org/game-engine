@@ -58,8 +58,10 @@
     <ClInclude Include="src\scripts\ComponentDemoController.h" />
     <ClInclude Include="src\scenes\ComponentDemoScene.h" />
     <ClInclude Include="src\scenes\GameplayScene.h" />
+    <ClInclude Include="src\scenes\InputDemoScene.h" />
     <ClInclude Include="src\scenes\MenuScene.h" />
     <ClInclude Include="src\scripts\HudController.h" />
+    <ClInclude Include="src\scripts\InputEventLogger.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
     <ClInclude Include="src\scripts\Rotator.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
@@ -70,12 +72,36 @@
     <ClCompile Include="src\scenes\ComponentDemoScene.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\scenes\GameplayScene.cpp" />
+    <ClCompile Include="src\scenes\InputDemoScene.cpp" />
     <ClCompile Include="src\scenes\MenuScene.cpp" />
     <ClCompile Include="src\scripts\HudController.cpp" />
+    <ClCompile Include="src\scripts\InputEventLogger.cpp" />
     <ClCompile Include="src\scripts\PlayerController.cpp" />
     <ClCompile Include="src\scripts\Rotator.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\input.json" />
+    <None Include="assets\animations\player.json" />
+    <None Include="assets\audio\.gitkeep" />
+    <None Include="assets\audio\forest.mp3" />
+    <None Include="assets\audio\rocks.ogg" />
+    <None Include="assets\fonts\.gitkeep" />
+    <None Include="assets\fonts\arial.ttf" />
+    <None Include="assets\levels\.gitkeep" />
+    <None Include="assets\levels\forest.json" />
+    <None Include="assets\levels\rocks.json" />
+    <None Include="assets\sprites\bush.bmp" />
+    <None Include="assets\sprites\flower.bmp" />
+    <None Include="assets\sprites\logo.png" />
+    <None Include="assets\sprites\player.bmp" />
+    <None Include="assets\sprites\player.png" />
+    <None Include="assets\sprites\rock.bmp" />
+    <None Include="assets\sprites\rock.png" />
+    <None Include="assets\sprites\soldier_red.png" />
+    <None Include="assets\sprites\stump.bmp" />
+    <None Include="assets\sprites\tree.bmp" />
   </ItemGroup>
   <ItemGroup>
     <!-- Bouwt eerst de engine en linkt engine.lib automatisch. -->

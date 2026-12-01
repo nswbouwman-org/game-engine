@@ -1,6 +1,10 @@
 #include "scripts/PlayerController.h"
 
+#include <cmath>
+
+#include <engine/components/Animator.h>
 #include <engine/input/Input.h>
+#include <engine/world/GameObject.h>
 #include <engine/world/Transform.h>
 
 using engine::Input;
@@ -20,4 +24,14 @@ void PlayerController::OnUpdate(float deltaTime)
 
 	// TODO(US14): via Rigidbody::SetVelocity, so the player cannot walk through walls.
 	GetTransform().position += direction * (speed * deltaTime);
+
+	if (engine::Animator* animator = GetGameObject()->GetComponent<engine::Animator>())
+	{
+		const float moveSpeed = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+		animator->SetBool("moving", moveSpeed > 0.0f);
+
+		if (Input::GetKeyDown(KeyCode::Space))
+			animator->SetBool("attack", true);
+	}
+	// TODO(US09): SubscribeTo(EventType::AnimationFrame) and react to Footstep / Hit from player.json.
 }

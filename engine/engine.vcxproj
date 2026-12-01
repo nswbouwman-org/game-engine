@@ -65,10 +65,12 @@
     <ClInclude Include="include\engine\core\Clock.h" />
     <ClInclude Include="include\engine\core\Color.h" />
     <ClInclude Include="include\engine\core\DebugDraw.h" />
+    <ClInclude Include="include\engine\core\IntRect.h" />
     <ClInclude Include="include\engine\core\Logger.h" />
     <ClInclude Include="include\engine\core\Point.h" />
     <ClInclude Include="include\engine\core\Timer.h" />
     <ClInclude Include="include\engine\Engine.h" />
+    <ClInclude Include="include\engine\events\AnimationEvent.h" />
     <ClInclude Include="include\engine\events\CollisionEvent.h" />
     <ClInclude Include="include\engine\events\Event.h" />
     <ClInclude Include="include\engine\events\IEventListener.h" />
@@ -76,8 +78,10 @@
     <ClInclude Include="include\engine\input\IMouseListener.h" />
     <ClInclude Include="include\engine\input\Input.h" />
     <ClInclude Include="include\engine\input\KeyCode.h" />
+    <ClInclude Include="include\engine\input\KeyNames.h" />
     <ClInclude Include="include\engine\input\MouseButton.h" />
     <ClInclude Include="include\engine\level\LevelLoader.h" />
+    <ClInclude Include="include\engine\level\SpawnPoint.h" />
     <ClInclude Include="include\engine\save\SaveSystem.h" />
     <ClInclude Include="include\engine\ui\Button.h" />
     <ClInclude Include="include\engine\ui\HealthBar.h" />
@@ -102,6 +106,8 @@
     <ClInclude Include="src\facades\NavigationFacade.h" />
     <ClInclude Include="src\facades\PhysicsFacade.h" />
     <ClInclude Include="src\facades\RenderFacade.h" />
+    <ClInclude Include="src\input\InputActions.h" />
+    <ClInclude Include="src\navigation\NavigationSystem.h" />
     <ClInclude Include="src\services\EventQueue.h" />
     <ClInclude Include="src\services\ServiceLocator.h" />
   </ItemGroup>
@@ -130,6 +136,8 @@
     <ClCompile Include="src\facades\PhysicsFacade.cpp" />
     <ClCompile Include="src\facades\RenderFacade.cpp" />
     <ClCompile Include="src\input\Input.cpp" />
+    <ClCompile Include="src\input\InputActions.cpp" />
+    <ClCompile Include="src\input\KeyNames.cpp" />
     <ClCompile Include="src\level\LevelLoader.cpp" />
     <ClCompile Include="src\save\SaveSystem.cpp" />
     <ClCompile Include="src\services\EventQueue.cpp" />

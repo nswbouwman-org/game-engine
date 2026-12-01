@@ -19,7 +19,8 @@ namespace engine
 		// The sprite supplies what to draw. IRenderFacade performs the draw.
 		const GameObject* object = GetGameObject();
 		const Transform& transform = object->GetTransform();
-		renderer->DrawSprite(texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint);
+		renderer->DrawSprite(
+			texturePath, object->GetWorldPosition(), transform.rotation, transform.scale, tint, sourceRect);
 	}
 
 } // namespace engine

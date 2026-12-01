@@ -25,11 +25,11 @@ rectangle API #F1F8F2;line:2E7D32 [
 <b><size:14>Publieke API</size></b>   <color:#555>engine/include/engine — geen externe libraries</color>
 
 <#FFFFFF,#A5D6A7>|= Startup |= World |= Components |= UI |= Input & events |= Level, save & AI |= Tijd & types |
-| Engine | SceneManager | Component | UIObject | Input | LevelLoader | Clock |
+| Engine | SceneManager | Component | UIObject | Input | LevelLoader, SpawnPoint | Clock |
 | EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveSystem | Timer |
 | | GameObject | Sprite | Button | IKeyListener | NavigationAgent | Logger |
 | | Transform | Animator, Tween | HealthBar | IMouseListener | AIStateMachine | DebugDraw |
-| | Camera | AudioSource | | Event, CollisionEvent | | Point, Color |
+| | Camera | AudioSource | | Event, CollisionEvent, AnimationEvent | | Point, Color, IntRect |
 | | | Rigidbody, Colliders | | IEventListener | | |
 | | | ParticleEmitter | | | | |
 ]

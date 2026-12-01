@@ -17,6 +17,7 @@ namespace engine
 	class PhysicsFacade;
 	class JsonFacade;
 	class EventQueue;
+	class InputActions;
 	class FpsCounter;
 	class LevelEditor;
 
@@ -66,6 +67,7 @@ namespace engine
 			std::unique_ptr<PhysicsFacade> m_physics;
 			std::unique_ptr<JsonFacade> m_json;
 			std::unique_ptr<EventQueue> m_eventQueue;
+			std::unique_ptr<InputActions> m_inputActions; // US03
 			std::unique_ptr<FpsCounter> m_fpsCounter;   // US04
 			std::unique_ptr<LevelEditor> m_levelEditor; // US105
 
