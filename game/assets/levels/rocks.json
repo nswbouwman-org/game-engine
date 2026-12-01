@@ -17,8 +17,9 @@
     {
       "name": "Player",
       "tag": "Player",
+      "scale": 3,
       "components": [
-        { "type": "Sprite", "texture": "assets/sprites/player.bmp" },
+        { "type": "Sprite", "texture": "assets/sprites/soldier_red.png" },
         { "type": "BoxCollider", "width": 22, "height": 18, "offset": { "x": 0, "y": 6 } }
       ]
     },

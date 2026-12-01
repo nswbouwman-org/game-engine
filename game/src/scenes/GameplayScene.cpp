@@ -35,7 +35,11 @@ void GameplayScene::OnLoad()
 	{
 		player = FindByTag("Player");
 		if (player != nullptr)
+		{
 			player->AddComponent<PlayerController>()->speed = 220.0f;
+			player->AddComponent<engine::Animator>()->Load("assets/animations/player.json");
+
+		}
 
 		engine::Camera* camera = GetMainCamera();
 		if (camera == nullptr)
