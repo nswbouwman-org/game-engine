@@ -82,7 +82,6 @@
     <ClCompile Include="..\engine\src\core\Clock.cpp" />
     <ClCompile Include="..\engine\src\components\Component.cpp" />
     <ClCompile Include="..\engine\src\components\Animator.cpp" />
-    <ClCompile Include="..\engine\src\components\Sprite.cpp" />
     <ClCompile Include="..\engine\src\world\GameObject.cpp" />
     <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
     <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
