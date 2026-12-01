@@ -57,8 +57,12 @@
     <ClInclude Include="src\scripts\SpeedTestMover.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
-    <ClInclude Include="src\scripts\InputEventLogger.h" />
-    <ClInclude Include="src\scenes\InputDemoScene.h" />
+    <ClInclude Include="src\scripts\InputEventLogger.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\InputDemoScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -91,8 +95,12 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
-    <ClCompile Include="src\scripts\InputEventLogger.cpp" />
-    <ClCompile Include="src\scenes\InputDemoScene.cpp" />
+    <ClCompile Include="src\scripts\InputEventLogger.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\InputDemoScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\input.json">
