@@ -1,5 +1,5 @@
 ' Klassendiagram van de engine in één plaat (de diagrammen 2, 3 en 4 samen).
-' Hulpklassen zoals Point, Color, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
+' Hulpklassen zoals Point, Color, IntRect, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
 ' Groen = publieke API (engine/include/engine), grijs = intern (engine/src), oranje = library.
 @startuml 0-klassendiagram
 left to right direction
@@ -90,6 +90,7 @@ package "Components" <<api>> {
   class Sprite {
     +texturePath : string
     +tint : Color
+    +sourceRect : IntRect
   }
   class AudioSource {
     +clip : string
@@ -110,7 +111,12 @@ package "Components" <<api>> {
   class CircleCollider {
     +radius : float
   }
-  class "Animator (US09)" as Animator
+  class Animator {
+    +Load(path : string) : bool
+    +Play(name : string)
+    +Stop()
+    +SetBool(name : string, value : bool)
+  }
   class "Tween (US10)" as Tween
   class "ParticleEmitter (US101)" as ParticleEmitter
   class "NavigationAgent (US13)" as NavigationAgent
@@ -133,6 +139,11 @@ package "Input en events" <<api>> {
     +a : GameObject*
     +b : GameObject*
     +phase : Phase
+  }
+  class AnimationEvent {
+    +source : GameObject*
+    +name : string
+    +frame : int
   }
 }
 
@@ -161,7 +172,7 @@ package "Intern (engine/src)" <<intern>> {
   interface IRenderFacade <<intern>> {
     +SetWorldView(center, zoom)
     +SetScreenView()
-    +DrawSprite(path, pos, rot, scale, tint)
+    +DrawSprite(path, pos, rot, scale, tint, sourceRect)
   }
   interface IInputFacade <<intern>> {
     +Poll()
@@ -224,9 +235,12 @@ Collider <|-- BoxCollider
 Collider <|-- CircleCollider
 IEventListener <|.. BehaviourScript
 Event <|-- CollisionEvent
+Event <|-- AnimationEvent
+Animator .[norank].> Sprite : wisselt frame
 
 ' --- naar de interne laag: alleen via interfaces ---
 Sprite ..> IRenderFacade
+Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
 Rigidbody ..> IPhysicsFacade

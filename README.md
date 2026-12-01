@@ -104,7 +104,7 @@ For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\
 GameEngine.sln
 vcpkg.json                  which libraries we use (and the pinned version)
 build/Common.props          settings for both projects (C++20, /W4, vcpkg)
-docs/                       architecture, conventions; docs/uml/ = class diagrams
+docs/                       architecture, conventions, animation; docs/uml/ = class diagrams
 engine/
   include/engine/           public API: every header for the game developer, no library references
     Engine.h
@@ -123,7 +123,7 @@ engine/
     ...                     .cpp files, in the same folders as the headers
 game/
   src/                      main.cpp, scenes/ and scripts/ of the validation app
-  assets/                   sprites/, audio/, levels/, fonts/
+  assets/                   sprites/, animations/, audio/, levels/, fonts/
 tests/
   src/                      tests, e.g. Clock_tests.cpp and LevelLoader_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
@@ -147,7 +147,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US06 | Speed | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, scaled and unscaled deltaTime |
 | US07 | Navigate levels | `world/SceneManager` | - |
 | US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | Screen-space UI above the world, anchors, Text/Button/HealthBar, DrawText/DrawRect |
-| US09 | Spritesheet | `components/Animator`, `components/Sprite` | Empty stub |
+| US09 | Spritesheet | `components/Animator`, `components/Sprite`, `events/AnimationEvent`, `game/assets/animations/` | Spritesheet clips + state machine from JSON, `sourceRect`, frame events. Not yet: game listeners for Footstep/Hit |
 | US10 | Tweened animation | `components/Tween` | Empty stub |
 | US11 | Save / load | `save/SaveSystem` | Empty stub |
 | US12 | Audio | `components/AudioSource`, `facades/AudioFacade` | Effects (fire and forget) and music play/pause/stop |

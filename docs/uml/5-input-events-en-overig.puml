@@ -43,11 +43,17 @@ package "Events" <<api>> {
   }
   enum EventType {
     Collision
+    AnimationFrame
   }
   class CollisionEvent {
     +a : GameObject*
     +b : GameObject*
     +phase : Phase
+  }
+  class AnimationEvent {
+    +source : GameObject*
+    +name : string
+    +frame : int
   }
   enum Phase {
     Enter
@@ -96,6 +102,13 @@ package "Tijd, debug en types" <<api>> {
     +b : float
     +a : float
   }
+  class IntRect {
+    +x : int
+    +y : int
+    +width : int
+    +height : int
+    +IsEmpty() : bool
+  }
 }
 
 package "Level, save en AI" <<api>> {
@@ -133,6 +146,7 @@ IKeyListener ..> KeyCode
 IMouseListener ..> MouseButton
 
 Event <|-- CollisionEvent
+Event <|-- AnimationEvent
 Event ..> EventType
 CollisionEvent +-- Phase
 IEventListener <|.. BehaviourScript
@@ -146,6 +160,7 @@ Input -[hidden]down- IKeyListener
 Clock -[hidden]right- Timer
 Logger -[hidden]right- DebugDraw
 Point -[hidden]right- Color
+Color -[hidden]right- IntRect
 Clock -[hidden]down- Logger
 Logger -[hidden]down- Point
 @enduml

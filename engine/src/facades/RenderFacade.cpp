@@ -48,15 +48,24 @@ namespace engine
 		return { static_cast<float>(size.x), static_cast<float>(size.y) };
 	}
 
-	void RenderFacade::DrawSprite(
-		const std::string& texturePath, Point position, float rotation, Point scale, Color tint)
+	void RenderFacade::DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale,
+		Color tint, IntRect sourceRect)
 	{
 		const sf::Texture* texture = GetTexture(texturePath);
 		if (texture == nullptr)
 			return;
 
-		sf::Sprite sprite(*texture);                               // SFML 3: a sprite always has a texture
-		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // rotate about the center
+		sf::Sprite sprite(*texture); // SFML 3: a sprite always has a texture
+
+		sf::Vector2f originSize = sf::Vector2f(texture->getSize());
+		if (!sourceRect.IsEmpty())
+		{
+			const sf::IntRect rect({ sourceRect.x, sourceRect.y }, { sourceRect.width, sourceRect.height });
+			sprite.setTextureRect(rect);
+			originSize = { static_cast<float>(sourceRect.width), static_cast<float>(sourceRect.height) };
+		}
+
+		sprite.setOrigin(originSize / 2.0f); // rotate about the center of the drawn region
 		sprite.setPosition({ position.x, position.y });
 		sprite.setRotation(sf::degrees(rotation));
 		sprite.setScale({ scale.x, scale.y });

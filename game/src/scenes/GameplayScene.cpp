@@ -2,6 +2,8 @@
 
 #include <engine/core/Logger.h>
 #include <engine/level/LevelLoader.h>
+#include <engine/components/Animator.h>
+#include <engine/components/Sprite.h>
 #include <engine/ui/HealthBar.h>
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
