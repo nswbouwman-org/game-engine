@@ -55,10 +55,10 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level1Scene.h" />
-    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level2Scene.h" />
-    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\LevelScene.h" />
-    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scripts\LevelController.h" />
+    <ClInclude Include="src\scenes\Level1Scene.h" />
+    <ClInclude Include="src\scenes\Level2Scene.h" />
+    <ClInclude Include="src\scenes\LevelScene.h" />
+    <ClInclude Include="src\scripts\LevelController.h" />
     <ClInclude Include="src\scripts\ComponentDemoController.h" />
     <ClInclude Include="src\scenes\ComponentDemoScene.h" />
     <ClInclude Include="src\scenes\GameplayScene.h" />
@@ -72,10 +72,10 @@
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level1Scene.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level2Scene.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\LevelScene.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scripts\LevelController.cpp" />
+    <ClCompile Include="src\scenes\Level1Scene.cpp" />
+    <ClCompile Include="src\scenes\Level2Scene.cpp" />
+    <ClCompile Include="src\scenes\LevelScene.cpp" />
+    <ClCompile Include="src\scripts\LevelController.cpp" />
     <ClCompile Include="src\scripts\ComponentDemoController.cpp" />
     <ClCompile Include="src\scenes\ComponentDemoScene.cpp" />
     <ClCompile Include="src\main.cpp" />
@@ -90,8 +90,8 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\..\Downloads\US07-levels\game\assets\levels\level1.json" />
-    <None Include="..\..\..\..\Downloads\US07-levels\game\assets\levels\level2.json" />
+    <None Include="assets\levels\level1.json" />
+    <None Include="assets\levels\level2.json" />
     <None Include="assets\input.json" />
     <None Include="assets\animations\player.json" />
     <None Include="assets\audio\.gitkeep" />
