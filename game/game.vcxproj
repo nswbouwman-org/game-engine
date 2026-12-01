@@ -82,15 +82,26 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\input.json" />
     <None Include="assets\animations\player.json" />
     <None Include="assets\audio\.gitkeep" />
+    <None Include="assets\audio\forest.mp3" />
+    <None Include="assets\audio\rocks.ogg" />
     <None Include="assets\fonts\.gitkeep" />
     <None Include="assets\fonts\arial.ttf" />
     <None Include="assets\levels\.gitkeep" />
+    <None Include="assets\levels\forest.json" />
+    <None Include="assets\levels\rocks.json" />
+    <None Include="assets\sprites\bush.bmp" />
+    <None Include="assets\sprites\flower.bmp" />
     <None Include="assets\sprites\logo.png" />
+    <None Include="assets\sprites\player.bmp" />
     <None Include="assets\sprites\player.png" />
+    <None Include="assets\sprites\rock.bmp" />
     <None Include="assets\sprites\rock.png" />
     <None Include="assets\sprites\soldier_red.png" />
+    <None Include="assets\sprites\stump.bmp" />
+    <None Include="assets\sprites\tree.bmp" />
   </ItemGroup>
   <ItemGroup>
     <!-- Bouwt eerst de engine en linkt engine.lib automatisch. -->
