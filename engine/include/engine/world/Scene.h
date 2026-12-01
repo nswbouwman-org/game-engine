@@ -6,6 +6,8 @@
 #include <type_traits>
 #include <vector>
 
+#include "engine/core/Color.h"
+#include "engine/level/SpawnPoint.h"
 #include "engine/world/GameObject.h"
 
 namespace engine
@@ -55,8 +57,29 @@ namespace engine
 			SceneManager* GetSceneManager() const;
 			std::size_t GetObjectCount() const;
 
+			// Level file data (US01). LevelLoader fills this when a region is loaded or saved.
+			void SetLevelName(const std::string& levelName);
+			const std::string& GetLevelName() const;
+			void SetLevelVersion(int version);
+			int GetLevelVersion() const;
+			void SetBackground(const Color& color);
+			const Color& GetBackground() const;
+			void SetMusic(const std::string& musicPath);
+			const std::string& GetMusic() const;
+			void ClearSpawnPoints();
+			void AddSpawnPoint(SpawnPoint spawn);
+			const SpawnPoint* FindSpawnPoint(const std::string& spawnName) const;
+			const std::vector<SpawnPoint>& GetSpawnPoints() const;
+
+			// Every object in the scene, including children. Skips objects marked for destroy.
+			template <typename Visitor>
+			void ForEachGameObject(Visitor&& visitor);
+
+			template <typename Visitor>
+			void ForEachGameObject(Visitor&& visitor) const;
+
 		private:
-			friend class SceneManager; // only SceneManager loads, updates and renders scenes
+			friend class SceneManager;    // only SceneManager loads, updates and renders scenes
 			friend class SceneTestAccess; // unit tests run a frame without Engine (tests/src/mocks)
 
 			GameObject* AddGameObject(std::unique_ptr<GameObject> object);
@@ -68,6 +91,12 @@ namespace engine
 			SceneManager* m_sceneManager = nullptr;
 			std::vector<std::unique_ptr<GameObject>> m_objects;
 			Camera* m_mainCamera = nullptr;
+
+			int m_levelVersion = 0;
+			Color m_background{ 0.20f, 0.36f, 0.22f, 1.0f };
+			std::string m_levelName;
+			std::string m_music;
+			std::vector<SpawnPoint> m_spawnPoints;
 	};
 
 	template <typename T>
@@ -78,6 +107,26 @@ namespace engine
 		auto object = std::make_unique<T>();
 		object->name = objectName;
 		return static_cast<T*>(AddGameObject(std::move(object)));
+	}
+
+	template <typename Visitor>
+	void Scene::ForEachGameObject(Visitor&& visitor)
+	{
+		for (const auto& object : m_objects)
+		{
+			if (!object->m_isMarkedForDestroy)
+				visitor(*object);
+		}
+	}
+
+	template <typename Visitor>
+	void Scene::ForEachGameObject(Visitor&& visitor) const
+	{
+		for (const auto& object : m_objects)
+		{
+			if (!object->m_isMarkedForDestroy)
+				visitor(static_cast<const GameObject&>(*object));
+		}
 	}
 
 } // namespace engine

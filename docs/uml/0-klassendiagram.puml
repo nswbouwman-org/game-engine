@@ -136,6 +136,17 @@ package "Input en events" <<api>> {
   }
 }
 
+package "Level (US01)" <<api>> {
+  class LevelLoader {
+    +{static} Load(scene : Scene&, path : string) : bool
+    +{static} Save(scene : Scene, path : string) : bool
+  }
+  class SpawnPoint {
+    +name : string
+    +position : Point
+  }
+}
+
 package "Intern (engine/src)" <<intern>> {
   class ServiceLocator <<intern>> {
     +{static} Provide<T>(service : T*)
@@ -168,11 +179,17 @@ package "Intern (engine/src)" <<intern>> {
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
+  interface IJsonFacade <<intern>> {
+    +ReadFile(path) : bool
+    +WriteFile(path) : bool
+  }
+  class JsonFacade <<intern>>
 }
 
 package "Libraries" <<library>> {
   class SFML <<library>>
   class Box2D <<library>>
+  class nlohmann <<library>>
 }
 
 ' --- wereld: ruit = eigenaar ---
@@ -180,6 +197,9 @@ Engine *-- "1" SceneManager
 SceneManager *-- "0..1" Scene : actief
 Scene *-- "0..*" GameObject : eigenaar
 Scene --> "0..1" Camera : mainCamera
+Scene o-- "0..*" SpawnPoint
+LevelLoader ..> Scene : leest en schrijft
+LevelLoader ..> IJsonFacade
 GameObject *-- "1" Transform
 GameObject *-- "0..*" Component
 GameObject --> "0..1" GameObject : parent
@@ -224,4 +244,6 @@ RenderFacade ..> SFML
 InputFacade ..> SFML
 AudioFacade ..> SFML
 PhysicsFacade ..> Box2D
+IJsonFacade <|.. JsonFacade
+JsonFacade ..> nlohmann
 @enduml

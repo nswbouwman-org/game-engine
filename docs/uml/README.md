@@ -16,6 +16,7 @@ In addition there are five smaller images that zoom in on one part, useful for e
 
 Colors: **green** = public API (`engine/include/engine`), **gray** = internal (`engine/src`),
 **blue** = game, **orange** = library. `(USxx)` after a name = still an empty stub for that user story.
+`LevelLoader` and `SpawnPoint` are implemented, so they are not marked as a stub. `SaveSystem` (US11) still is.
 
 ## Editing
 

@@ -133,6 +133,14 @@ otherwise an object could disappear while another script or event still points t
 | Camera | the world position of the camera is placed at the center of the screen |
 | UI | position in screen pixels, does not move with the camera |
 
+## Levels (US01)
+
+A region is one JSON file. `LevelLoader::Load` adds its objects to a scene: name, tag, transform, parent and child, `Sprite`, `BoxCollider` and `Camera`, plus the level name, version, music, background and spawn points. `LevelLoader::Save` writes that scene back in the same format and skips UI objects. Versions 0 and 1 are accepted. A missing or broken file is logged with the path and the reason, and the scene stays as it was.
+
+`LevelLoader` talks to `IJsonFacade`. Only `JsonFacade` includes nlohmann-json. The validation game loads `game/assets/levels/forest.json` from the menu, and `rocks.json` is a second region with no extra C++.
+
+The placeholder character and prop sprites are BMP files, which have no alpha channel. Their empty pixels are pure magenta, `(255, 0, 255)`. `RenderFacade` turns that color transparent while loading the texture. PNG sprites, such as the menu logo, already carry a real alpha channel and are left alone.
+
 ## Extending the engine
 
 **New component**

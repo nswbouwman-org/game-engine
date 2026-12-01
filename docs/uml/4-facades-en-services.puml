@@ -1,6 +1,6 @@
 ' Diagram 4: hoe de engine bij de libraries komt.
 ' Elke library zit achter een facade-interface, zodat de implementatie vervangen kan worden.
-' Sprite, AudioSource, Rigidbody en NavigationAgent gebruiken die interface. Ze roepen de library niet zelf aan.
+' Sprite, AudioSource, Rigidbody, NavigationAgent en LevelLoader gebruiken die interface. Ze roepen de library niet zelf aan.
 @startuml 4-facades-en-services
 !include stijl.iuml
 skinparam linetype polyline
@@ -22,6 +22,10 @@ package "Publieke API (engine/include/engine)" <<api>> {
   class Engine {
     +Init() : bool
     -StepPhysics()
+  }
+  class LevelLoader {
+    +{static} Load(scene, path) : bool
+    +{static} Save(scene, path) : bool
   }
 }
 
@@ -56,6 +60,11 @@ package "Intern (engine/src)" <<intern>> {
   interface IJsonFacade <<intern>> {
     +ReadFile(path) : bool
     +WriteFile(path) : bool
+    +GetRoot() : JsonNode
+    +SetRoot(node)
+    +GetKey(object, key) : JsonNode
+    +SetKey(object, key, value)
+    +CreateObject() : JsonNode
   }
 
   class RenderFacade <<intern>>
@@ -91,6 +100,7 @@ AudioSource ..> IAudioFacade
 Rigidbody ..> IPhysicsFacade
 NavigationAgent ..> INavigationFacade
 BehaviourScript ..> EventQueue : SubscribeTo
+LevelLoader ..> IJsonFacade
 
 ' implementaties
 IRenderFacade <|.. RenderFacade

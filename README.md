@@ -5,7 +5,7 @@ The repository contains three projects in one Visual Studio solution:
 
 - **engine**: the engine itself, as a static library (`engine.lib`).
 - **game**: the validation app. Uses the engine exactly as a game developer would.
-- **tests**: console program with tests (`tests/src/Clock_tests.cpp`, `tests/src/HUD_tests.cpp`).
+- **tests**: console program with tests (`tests/src/Clock_tests.cpp`, `tests/src/HUD_tests.cpp`, `tests/src/LevelLoader_tests.cpp`).
 
 Libraries: SFML 3 (graphics, input, audio), Box2D 3 (physics), libtcod (AI), nlohmann-json (levels and saves) and Catch2 (tests).
 They are fetched automatically by **vcpkg**. CMake is not needed.
@@ -39,7 +39,16 @@ Select **Debug** and **x64** at the top and press **F5**.
 > The first build takes 15 to 20 minutes: vcpkg then compiles SFML, Box2D and libtcod.
 > After that they are cached and it is fast.
 
-You see a menu. **Enter** starts the demo, the arrow keys or **WASD** move the player and **Escape** returns to the menu.
+You see a menu. **Enter** starts the forest region, **Rocks** starts a second region, the arrow keys or **WASD** move the player and **Escape** returns to the menu. Trees, rocks, bushes and stumps block the player.
+
+The forest and rocks sprites are BMP files. A BMP has no alpha channel, so the empty pixels are pure magenta (`255, 0, 255`). The renderer turns that color transparent when it loads the texture, which is why those sprites have no pink rectangle. The menu images are PNGs and already have a real alpha channel.
+
+Both regions loop a CC0 track. Attribution is not required; the authors are listed anyway.
+
+| File | Region | Author | Source |
+| --- | --- | --- | --- |
+| `game/assets/audio/forest.mp3` | forest | TinyWorlds | [Forest Ambience](https://opengameart.org/content/forest-ambience) |
+| `game/assets/audio/rocks.ogg` | rocks | yd | [Desert theme](https://opengameart.org/content/desert-theme) |
 
 **Not working?**
 
@@ -116,7 +125,7 @@ game/
   src/                      main.cpp, scenes/ and scripts/ of the validation app
   assets/                   sprites/, audio/, levels/, fonts/
 tests/
-  src/                      tests, e.g. Clock_tests.cpp. Build then run out/x64/Debug/tests.exe.
+  src/                      tests, e.g. Clock_tests.cpp and LevelLoader_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
   check-public-headers.ps1
 ```
@@ -130,7 +139,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 
 | US | Topic | Files | Already in the setup |
 | --- | --- | --- | --- |
-| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Empty stub. Working version is on the old US01 branch (`feature/48-USERSTORY-01-Level-Regio`). |
+| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Load and save a region as JSON (version 0 and 1). Gameplay loads `forest.json`; the menu also opens `rocks.json`. |
 | US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Register, switch at end of frame, error on unknown scene, `OnLoad`/`OnUnload` |
 | US03 | Input | `input/`, `facades/InputFacade` | Pressed/Held/Released, mouse position. Not yet: listeners, actions, rebinding |
 | US04 | FPS | `debug/FpsCounter`, `Engine::HandleEngineHotkeys` | FPS calculation. Not yet: hotkey, drawing |
@@ -145,7 +154,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US13 | AI | `ai/`, `facades/INavigationFacade`, `facades/NavigationFacade` | Empty stub, libtcod is in vcpkg.json |
 | US14 | Physics | `components/Rigidbody`, `Collider`, `BoxCollider`, `CircleCollider`, `facades/PhysicsFacade`, `events/CollisionEvent` | Box2D world with fixed timestep. Not yet: bodies, events |
 | US101 | Particles | `components/ParticleEmitter` | Empty stub |
-| US105 | Level editor | `src/editor/LevelEditor` | Empty stub |
+| US105 | Level editor | `src/editor/LevelEditor` | `SaveScene` writes the US01 level format. Placing and moving objects is still a stub |
 
 ---
 

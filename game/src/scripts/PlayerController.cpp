@@ -1,5 +1,7 @@
 #include "scripts/PlayerController.h"
 
+#include <cmath>
+
 #include <engine/input/Input.h>
 #include <engine/world/Transform.h>
 
@@ -18,6 +20,14 @@ void PlayerController::OnUpdate(float deltaTime)
 	if (Input::GetAction("MoveDown"))
 		direction.y += 1.0f;
 
-	// TODO(US14): via Rigidbody::SetVelocity, so the player cannot walk through walls.
-	GetTransform().position += direction * (speed * deltaTime);
+	const float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+	if (length > 0.0f)
+	{
+		direction.x /= length;
+		direction.y /= length;
+	}
+
+	engine::Transform& transform = GetTransform();
+	transform.position.x += direction.x * speed * deltaTime;
+	transform.position.y += direction.y * speed * deltaTime;
 }

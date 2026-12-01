@@ -1,6 +1,8 @@
 #include "engine/world/SceneManager.h"
 
 #include "engine/core/Logger.h"
+#include "facades/IAudioFacade.h"
+#include "services/ServiceLocator.h"
 
 namespace engine
 {
@@ -66,6 +68,10 @@ namespace engine
 		m_pendingScene.clear();
 		if (m_activeScene == nullptr)
 			return;
+
+		// A region can start music in LevelLoader. Leaving the scene stops that track.
+		if (IAudioFacade* audio = ServiceLocator::Get<IAudioFacade>())
+			audio->StopMusic();
 
 		m_activeScene->OnUnload();
 		m_activeScene.reset(); // the scene already cleans up its GameObjects

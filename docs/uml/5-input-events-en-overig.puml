@@ -99,8 +99,14 @@ package "Tijd, debug en types" <<api>> {
 }
 
 package "Level, save en AI" <<api>> {
-  class "LevelLoader  (US01)" as LevelLoader {
+  class LevelLoader {
+    +{static} SupportedVersion : int
     +{static} Load(scene : Scene&, path : string) : bool
+    +{static} Save(scene : Scene, path : string) : bool
+  }
+  class SpawnPoint {
+    +name : string
+    +position : Point
   }
   class "SaveSystem  (US11)" as SaveSystem {
     +{static} Save(slot : string) : bool
@@ -132,6 +138,7 @@ CollisionEvent +-- Phase
 IEventListener <|.. BehaviourScript
 IEventListener ..> Event
 
+LevelLoader ..> SpawnPoint
 LevelEditor ..> LevelLoader : zelfde levelformaat
 
 ' plaatsing

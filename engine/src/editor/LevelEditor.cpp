@@ -1,6 +1,6 @@
 #include "editor/LevelEditor.h"
 
-#include "engine/core/Logger.h"
+#include "engine/level/LevelLoader.h"
 #include "engine/world/Scene.h"
 
 namespace engine
@@ -23,11 +23,10 @@ namespace engine
 		return scene.CreateGameObject("NewObject");
 	}
 
-	bool LevelEditor::SaveScene(const Scene& /*scene*/, const std::string& path)
+	bool LevelEditor::SaveScene(const Scene& scene, const std::string& path)
 	{
-		// TODO(US105): save in LevelLoader JSON format (US01).
-		Logger::LogWarning("LevelEditor::SaveScene is not implemented yet: " + path);
-		return false;
+		// US105 still places objects. Saving already uses the US01 level format.
+		return LevelLoader::Save(scene, path);
 	}
 
 } // namespace engine
