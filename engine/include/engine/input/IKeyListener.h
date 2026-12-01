@@ -6,7 +6,7 @@ namespace engine
 {
 
 	// Implement this to receive a callback on a key press (US03 Medium).
-	// TODO(US03): register with the InputFacade.
+	// Register with Input::Add...Listener(this), or in a BehaviourScript with ListenToKeys() / ListenToMouse().
 	class IKeyListener
 	{
 		public:

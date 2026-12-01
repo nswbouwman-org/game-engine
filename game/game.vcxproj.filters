@@ -39,6 +39,8 @@
     <ClInclude Include="src\scripts\SpeedTestMover.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\InputEventLogger.h" />
+    <ClInclude Include="src\scenes\InputDemoScene.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -69,5 +71,7 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
+    <ClCompile Include="src\scripts\InputEventLogger.cpp" />
+    <ClCompile Include="src\scenes\InputDemoScene.cpp" />
   </ItemGroup>
 </Project>

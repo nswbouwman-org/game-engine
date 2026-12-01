@@ -6,7 +6,9 @@
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
+#include <engine/core/Logger.h>
 
+#include "scripts/SceneSwitcher.h"
 #include "scripts/SpeedTestMover.h"
 #include <scripts/SceneSwitcher.h>
 
@@ -30,10 +32,12 @@ void MenuScene::OnLoad()
 	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
 	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
 
+	// Keyboard shortcut to the input demo (US03).
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num3, "InputDemo");
 
 	// Tot US08 klaar is, staan de keuzes in de console.
 	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");

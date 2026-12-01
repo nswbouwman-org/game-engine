@@ -240,6 +240,8 @@
     <ClInclude Include="src\services\ServiceLocator.h">
       <Filter>src\services</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\input\KeyNames.h" />
+    <ClInclude Include="src\input\InputActions.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
@@ -344,5 +346,7 @@
     <ClCompile Include="src\world\SceneManager.cpp">
       <Filter>src\world</Filter>
     </ClCompile>
+    <ClCompile Include="src\input\KeyNames.cpp" />
+    <ClCompile Include="src\input\InputActions.cpp" />
   </ItemGroup>
 </Project>

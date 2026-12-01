@@ -2,6 +2,7 @@
 
 #include <array>
 #include <cstddef>
+#include <vector>
 
 #include <SFML/Graphics.hpp>
 
@@ -31,12 +32,21 @@ namespace engine
 			bool IsMouseButtonReleased(MouseButton button) const override;
 			Point GetMousePosition() const override;
 
+			void AddKeyListener(IKeyListener* listener) override;
+			void RemoveKeyListener(IKeyListener* listener) override;
+			void AddMouseListener(IMouseListener* listener) override;
+			void RemoveMouseListener(IMouseListener* listener) override;
+
 		private:
 			static constexpr std::size_t KeyCount = static_cast<std::size_t>(KeyCode::Count);
 			static constexpr std::size_t ButtonCount = static_cast<std::size_t>(MouseButton::Count);
 
 			static KeyCode ToKeyCode(sf::Keyboard::Key key);
 			static MouseButton ToMouseButton(sf::Mouse::Button button);
+
+			// Store the new state and notify listeners, but only on a real change.
+			void SetKey(KeyCode key, bool isDown);
+			void SetButton(MouseButton button, bool isDown);
 
 			sf::RenderWindow& m_window;
 			bool m_isCloseRequested = false;
@@ -46,6 +56,10 @@ namespace engine
 			std::array<bool, ButtonCount> m_buttons{};
 			std::array<bool, ButtonCount> m_previousButtons{};
 			Point m_mousePosition;
+
+			// Not the owner: listeners register and unregister themselves.
+			std::vector<IKeyListener*> m_keyListeners;
+			std::vector<IMouseListener*> m_mouseListeners;
 	};
 
 } // namespace engine
