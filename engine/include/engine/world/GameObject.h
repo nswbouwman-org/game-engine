@@ -32,6 +32,11 @@ namespace engine
 			std::string tag;
 			bool active = true;
 
+			// Stays alive when the next level starts (US07), like DontDestroyOnLoad in Unity.
+			// Its children go along. Use it for the player:
+			//     player->persistent = true;
+			bool persistent = false;
+
 			// Components. The GameObject owns its components.
 			template <typename T, typename... Args>
 			T* AddComponent(Args&&... args);

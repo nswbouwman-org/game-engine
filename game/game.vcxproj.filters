@@ -63,6 +63,18 @@
     <ClInclude Include="src\scenes\InputDemoScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scripts\LevelController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level1Scene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level2Scene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\LevelScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\main.cpp">
@@ -99,6 +111,18 @@
       <Filter>src\scripts</Filter>
     </ClCompile>
     <ClCompile Include="src\scenes\InputDemoScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scripts\LevelController.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level1Scene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\Level2Scene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\Downloads\US07-levels\game\src\scenes\LevelScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
   </ItemGroup>
@@ -162,6 +186,12 @@
     </None>
     <None Include="assets\sprites\tree.bmp">
       <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="..\..\..\..\Downloads\US07-levels\game\assets\levels\level1.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="..\..\..\..\Downloads\US07-levels\game\assets\levels\level2.json">
+      <Filter>assets\levels</Filter>
     </None>
   </ItemGroup>
 </Project>

@@ -58,6 +58,7 @@
     <ClInclude Include="include\engine\components\CircleCollider.h" />
     <ClInclude Include="include\engine\components\Collider.h" />
     <ClInclude Include="include\engine\components\Component.h" />
+    <ClInclude Include="include\engine\components\LevelTrigger.h" />
     <ClInclude Include="include\engine\components\ParticleEmitter.h" />
     <ClInclude Include="include\engine\components\Rigidbody.h" />
     <ClInclude Include="include\engine\components\Sprite.h" />
@@ -118,6 +119,7 @@
     <ClCompile Include="src\components\AudioSource.cpp" />
     <ClCompile Include="src\components\BehaviourScript.cpp" />
     <ClCompile Include="src\components\Component.cpp" />
+    <ClCompile Include="src\components\LevelTrigger.cpp" />
     <ClCompile Include="src\components\ParticleEmitter.cpp" />
     <ClCompile Include="src\components\Rigidbody.cpp" />
     <ClCompile Include="src\components\Sprite.cpp" />

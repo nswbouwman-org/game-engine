@@ -251,6 +251,7 @@
     </ClInclude>
     <ClInclude Include="include\engine\input\KeyNames.h" />
     <ClInclude Include="src\input\InputActions.h" />
+    <ClInclude Include="include\engine\components\LevelTrigger.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
@@ -357,5 +358,6 @@
     </ClCompile>
     <ClCompile Include="src\input\KeyNames.cpp" />
     <ClCompile Include="src\input\InputActions.cpp" />
+    <ClCompile Include="src\components\LevelTrigger.cpp" />
   </ItemGroup>
 </Project>
