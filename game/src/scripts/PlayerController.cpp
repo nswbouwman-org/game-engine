@@ -8,18 +8,18 @@
 #include <engine/world/Transform.h>
 
 using engine::Input;
+using engine::KeyCode;
 
 void PlayerController::OnUpdate(float deltaTime)
 {
-	// Actions instead of fixed keys: the keys for each action are in assets/input.json (US03).
 	engine::Point direction;
-	if (Input::GetAction("MoveLeft"))
+	if (Input::GetKey(KeyCode::Left) || Input::GetKey(KeyCode::A))
 		direction.x -= 1.0f;
-	if (Input::GetAction("MoveRight"))
+	if (Input::GetKey(KeyCode::Right) || Input::GetKey(KeyCode::D))
 		direction.x += 1.0f;
-	if (Input::GetAction("MoveUp"))
+	if (Input::GetKey(KeyCode::Up) || Input::GetKey(KeyCode::W))
 		direction.y -= 1.0f; // y increases downward
-	if (Input::GetAction("MoveDown"))
+	if (Input::GetKey(KeyCode::Down) || Input::GetKey(KeyCode::S))
 		direction.y += 1.0f;
 
 	// TODO(US14): via Rigidbody::SetVelocity, so the player cannot walk through walls.
