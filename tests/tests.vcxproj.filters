@@ -47,6 +47,13 @@
     <ClCompile Include="src\GameObject_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\LevelLoader_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
+    <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\core\Logger.cpp" />
+    <ClCompile Include="..\engine\src\components\Sprite.cpp" />
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
   </ItemGroup>
 </Project>

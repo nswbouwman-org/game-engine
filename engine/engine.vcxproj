@@ -81,6 +81,7 @@
     <ClInclude Include="include\engine\input\KeyNames.h" />
     <ClInclude Include="include\engine\input\MouseButton.h" />
     <ClInclude Include="include\engine\level\LevelLoader.h" />
+    <ClInclude Include="include\engine\level\SpawnPoint.h" />
     <ClInclude Include="include\engine\save\SaveSystem.h" />
     <ClInclude Include="include\engine\ui\Button.h" />
     <ClInclude Include="include\engine\ui\HealthBar.h" />

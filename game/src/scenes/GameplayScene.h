@@ -1,10 +1,17 @@
 #pragma once
 
+#include <string>
+
 #include <engine/world/Scene.h>
 
-// Playable demo: a player you control with arrow keys or WASD (US02, US05).
+// A region loaded from a JSON level. The menu chooses the file before switching here.
 class GameplayScene : public engine::Scene
 {
 	public:
 		void OnLoad() override;
+
+		static void SetLevelPath(const std::string& path);
+
+	private:
+		static std::string s_levelPath;
 };
