@@ -54,6 +54,8 @@ namespace engine
 			const std::string& GetName() const;
 			SceneManager* GetSceneManager() const;
 			std::size_t GetObjectCount() const;
+			//Objects that are active in the world (own flag and all parents) and not destroyed this frame (US04).
+			std::size_t GetActiveObjectCount() const;
 
 		private:
 			friend class SceneManager; // only SceneManager loads, updates and renders scenes

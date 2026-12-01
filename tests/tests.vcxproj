@@ -62,7 +62,9 @@
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
     <ClCompile Include="src\GameObject_tests.cpp" />
     <ClCompile Include="src\Clock_tests.cpp" />
     <ClCompile Include="src\HUD_tests.cpp" />
