@@ -8,6 +8,7 @@ namespace engine
 	enum class EventType
 	{
 		Collision,
+		AnimationFrame,
 	};
 
 	class Event

@@ -13,6 +13,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.clang-format = .clang-format
 		docs\uml\0-klassendiagram.puml = docs\uml\0-klassendiagram.puml
+		docs\ANIMATION.md = docs\ANIMATION.md
 		docs\ARCHITECTURE.md = docs\ARCHITECTURE.md
 		build\Common.props = build\Common.props
 		docs\CONVENTIONS.md = docs\CONVENTIONS.md

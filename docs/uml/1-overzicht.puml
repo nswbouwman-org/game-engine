@@ -29,7 +29,7 @@ rectangle API #F1F8F2;line:2E7D32 [
 | EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveSystem | Timer |
 | | GameObject | Sprite | Button | IKeyListener | NavigationAgent | Logger |
 | | Transform | Animator, Tween | HealthBar | IMouseListener | AIStateMachine | DebugDraw |
-| | Camera | AudioSource | | Event, CollisionEvent | | Point, Color |
+| | Camera | AudioSource | | Event, CollisionEvent, AnimationEvent | | Point, Color, IntRect |
 | | | Rigidbody, Colliders | | IEventListener | | |
 | | | ParticleEmitter | | | | |
 ]

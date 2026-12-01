@@ -4,6 +4,7 @@
 
 #include "engine/components/Component.h"
 #include "engine/core/Color.h"
+#include "engine/core/IntRect.h"
 
 namespace engine
 {
@@ -14,8 +15,8 @@ namespace engine
 		public:
 			std::string texturePath; // for example "assets/sprites/player.png"
 			Color tint{ 1.0f, 1.0f, 1.0f, 1.0f };
+			IntRect sourceRect{}; // empty = full texture; set by Animator for sheets (US09)
 
-			// TODO(US09): show a region of the texture (textureRect), for spritesheets.
 			// TODO: draw order (sortingOrder) when objects overlap.
 
 			void OnRender() override;

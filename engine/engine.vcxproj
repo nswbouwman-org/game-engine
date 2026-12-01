@@ -65,10 +65,12 @@
     <ClInclude Include="include\engine\core\Clock.h" />
     <ClInclude Include="include\engine\core\Color.h" />
     <ClInclude Include="include\engine\core\DebugDraw.h" />
+    <ClInclude Include="include\engine\core\IntRect.h" />
     <ClInclude Include="include\engine\core\Logger.h" />
     <ClInclude Include="include\engine\core\Point.h" />
     <ClInclude Include="include\engine\core\Timer.h" />
     <ClInclude Include="include\engine\Engine.h" />
+    <ClInclude Include="include\engine\events\AnimationEvent.h" />
     <ClInclude Include="include\engine\events\CollisionEvent.h" />
     <ClInclude Include="include\engine\events\Event.h" />
     <ClInclude Include="include\engine\events\IEventListener.h" />
