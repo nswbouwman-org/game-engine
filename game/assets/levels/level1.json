@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "name": "level1",
+  "settings": {
+    "music": "assets/audio/forest.mp3",
+    "background": {
+      "r": 0.36,
+      "g": 0.58,
+      "b": 0.3,
+      "a": 1
+    },
+    "spawnPoints": [
+      {
+        "name": "player",
+        "x": 200,
+        "y": 360
+      }
+    ]
+  },
+  "objects": [
+    {
+      "name": "Grove",
+      "position": {
+        "x": 600,
+        "y": 200
+      },
+      "children": [
+        {
+          "name": "GroveTreeA",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "components": [
+            {
+              "type": "Sprite",
+              "texture": "assets/sprites/tree.bmp"
+            },
+            {
+              "type": "BoxCollider",
+              "width": 22,
+              "height": 16,
+              "offset": {
+                "x": 0,
+                "y": 20
+              }
+            }
+          ],
+          "tag": "Obstacle"
+        },
+        {
+          "name": "GroveTreeB",
+          "position": {
+            "x": 48,
+            "y": 16
+          },
+          "components": [
+            {
+              "type": "Sprite",
+              "texture": "assets/sprites/tree.bmp"
+            },
+            {
+              "type": "BoxCollider",
+              "width": 22,
+              "height": 16,
+              "offset": {
+                "x": 0,
+                "y": 20
+              }
+            }
+          ],
+          "tag": "Obstacle"
+        },
+        {
+          "name": "GroveTreeC",
+          "position": {
+            "x": 18,
+            "y": 58
+          },
+          "components": [
+            {
+              "type": "Sprite",
+              "texture": "assets/sprites/tree.bmp"
+            },
+            {
+              "type": "BoxCollider",
+              "width": 22,
+              "height": 16,
+              "offset": {
+                "x": 0,
+                "y": 20
+              }
+            }
+          ],
+          "tag": "Obstacle"
+        }
+      ]
+    },
+    {
+      "name": "Tree1",
+      "position": {
+        "x": 420,
+        "y": 140
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/tree.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 22,
+          "height": 16,
+          "offset": {
+            "x": 0,
+            "y": 20
+          }
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Tree2",
+      "position": {
+        "x": 900,
+        "y": 150
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/tree.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 22,
+          "height": 16,
+          "offset": {
+            "x": 0,
+            "y": 20
+          }
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Tree3",
+      "position": {
+        "x": 1100,
+        "y": 520
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/tree.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 22,
+          "height": 16,
+          "offset": {
+            "x": 0,
+            "y": 20
+          }
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Tree4",
+      "position": {
+        "x": 340,
+        "y": 620
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/tree.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 22,
+          "height": 16,
+          "offset": {
+            "x": 0,
+            "y": 20
+          }
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Tree5",
+      "position": {
+        "x": 1250,
+        "y": 180
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/tree.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 22,
+          "height": 16,
+          "offset": {
+            "x": 0,
+            "y": 20
+          }
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Rock1",
+      "position": {
+        "x": 500,
+        "y": 360
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/rock.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 34,
+          "height": 22
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Rock2",
+      "position": {
+        "x": 800,
+        "y": 420
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/rock.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 34,
+          "height": 22
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Bush1",
+      "position": {
+        "x": 700,
+        "y": 560
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/bush.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 28,
+          "height": 18
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Bush2",
+      "position": {
+        "x": 1000,
+        "y": 300
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/bush.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 28,
+          "height": 18
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Stump1",
+      "position": {
+        "x": 300,
+        "y": 240
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/stump.bmp"
+        },
+        {
+          "type": "BoxCollider",
+          "width": 34,
+          "height": 14
+        }
+      ],
+      "tag": "Obstacle"
+    },
+    {
+      "name": "Flower1",
+      "position": {
+        "x": 450,
+        "y": 420
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/flower.bmp"
+        }
+      ]
+    },
+    {
+      "name": "Flower2",
+      "position": {
+        "x": 950,
+        "y": 450
+      },
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/flower.bmp"
+        }
+      ]
+    },
+    {
+      "name": "Goal",
+      "position": {
+        "x": 1400,
+        "y": 360
+      },
+      "scale": 2,
+      "components": [
+        {
+          "type": "Sprite",
+          "texture": "assets/sprites/rock.bmp",
+          "tint": {
+            "r": 0.3,
+            "g": 1.0,
+            "b": 0.4,
+            "a": 1
+          }
+        }
+      ]
+    }
+  ]
+}

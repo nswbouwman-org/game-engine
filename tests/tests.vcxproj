@@ -58,6 +58,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\SceneManagerTestAccess.h" />
     <ClInclude Include="src\mocks\SceneTestAccess.h" />
     <ClInclude Include="src\mocks\MockRenderFacade.h" />
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
@@ -87,7 +88,10 @@
     <ClCompile Include="..\engine\src\world\GameObject.cpp" />
     <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
     <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
+    <ClCompile Include="..\engine\src\world\SceneManager.cpp" />
+    <ClCompile Include="..\engine\src\components\LevelTrigger.cpp" />
     <ClCompile Include="src\Input_tests.cpp" />
+    <ClCompile Include="src\Level_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

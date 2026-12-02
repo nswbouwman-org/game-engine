@@ -114,7 +114,7 @@ namespace engine
 			// TODO(US13/US14): draw DebugDraw last.
 			m_renderer->EndFrame();
 
-			m_sceneManager.EndFrame(); // 7. cleanup and switch scenes
+			m_sceneManager.EndFrame(m_clock.GetUnscaledDeltaTime()); // 7. cleanup and switch scenes
 		}
 	}
 

@@ -20,6 +20,17 @@ namespace engine
 			return dynamic_cast<const UIObject*>(&object) != nullptr;
 		}
 
+		// An object moves on to the next level when it is persistent itself or hangs below a persistent parent.
+		bool IsPersistentInHierarchy(const GameObject& object)
+		{
+			for (const GameObject* current = &object; current != nullptr; current = current->GetParent())
+			{
+				if (current->persistent)
+					return true;
+			}
+			return false;
+		}
+
 	} // namespace
 
 	Scene::~Scene()
@@ -229,6 +240,53 @@ namespace engine
 
 		std::erase_if(
 			m_objects, [](const std::unique_ptr<GameObject>& object) { return object->m_isMarkedForDestroy; });
+	}
+
+	Scene::PersistentObjects Scene::ExtractPersistentObjects()
+	{
+		// A persistent object below a normal parent leaves that parent. Otherwise it would keep pointing
+		// at an object that is about to be removed. It stays at the same place in the world.
+		for (const auto& object : m_objects)
+		{
+			GameObject* parent = object->m_parent;
+			if (object->m_isMarkedForDestroy || !object->persistent || parent == nullptr)
+				continue;
+			if (IsPersistentInHierarchy(*parent))
+				continue;
+
+			object->m_transform.position = object->GetWorldPosition();
+			object->SetParent(nullptr);
+		}
+
+		PersistentObjects carried;
+		std::vector<std::unique_ptr<GameObject>> remaining;
+		for (auto& object : m_objects)
+		{
+			if (!object->m_isMarkedForDestroy && IsPersistentInHierarchy(*object))
+				carried.objects.push_back(std::move(object));
+			else
+				remaining.push_back(std::move(object));
+		}
+		m_objects = std::move(remaining);
+
+		// The camera only goes along when it is one of the persistent objects (often a child of the player).
+		for (const auto& object : carried.objects)
+		{
+			if (m_mainCamera != nullptr && object.get() == m_mainCamera)
+				carried.mainCamera = m_mainCamera;
+		}
+		m_mainCamera = nullptr;
+
+		return carried;
+	}
+
+	void Scene::AdoptPersistentObjects(PersistentObjects carried)
+	{
+		for (auto& object : carried.objects)
+			AddGameObject(std::move(object));
+
+		if (carried.mainCamera != nullptr)
+			m_mainCamera = carried.mainCamera;
 	}
 
 } // namespace engine

@@ -84,10 +84,22 @@ namespace engine
 			friend class SceneManager;    // only SceneManager loads, updates and renders scenes
 			friend class SceneTestAccess; // unit tests run a frame without Engine (tests/src/mocks)
 
+			// The objects that move on to the next level (US07): everything with GameObject::persistent,
+			// plus their children, and the main camera if it is one of them.
+			struct PersistentObjects
+			{
+					std::vector<std::unique_ptr<GameObject>> objects;
+					Camera* mainCamera = nullptr;
+			};
+
 			GameObject* AddGameObject(std::unique_ptr<GameObject> object);
 			void Update(float deltaTime);
 			void Render();
 			void RemoveDestroyedObjects();
+
+			// US07: takes the persistent objects out of this scene, and puts them in the next one.
+			PersistentObjects ExtractPersistentObjects();
+			void AdoptPersistentObjects(PersistentObjects carried);
 
 			std::string m_name;
 			SceneManager* m_sceneManager = nullptr;

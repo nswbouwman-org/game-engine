@@ -19,6 +19,9 @@
     <ClInclude Include="src\mocks\SceneTestAccess.h">
       <Filter>src\mocks</Filter>
     </ClInclude>
+    <ClInclude Include="src\mocks\SceneManagerTestAccess.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Clock_tests.cpp">
@@ -53,6 +56,9 @@
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\Level_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\FpsCounter_tests.cpp" />
     <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
   </ItemGroup>

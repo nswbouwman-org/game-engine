@@ -7,7 +7,6 @@
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
-#include <engine/core/Logger.h>
 
 #include "scripts/SceneSwitcher.h"
 #include "scripts/SpeedTestMover.h"
@@ -50,15 +49,29 @@ void MenuScene::OnLoad()
 		GetSceneManager()->LoadScene("Gameplay");
 	};
 
+	// US07: the levels, with a loading screen between them.
+	auto* levelsButton = CreateGameObject<engine::Button>("LevelsButton");
+	levelsButton->anchor = engine::UIAnchor::TopCenter;
+	levelsButton->text = "Levels";
+	levelsButton->size = 28;
+	levelsButton->width = 120.0f;
+	levelsButton->height = 40.0f;
+	levelsButton->GetTransform().position = { -levelsButton->width * 0.5f, 520.0f };
+	levelsButton->onClick = [this]()
+	{
+		GetSceneManager()->LoadLevel("Level1");
+	};
+
 	// Keyboard shortcut to the input demo (US03).
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num3, "InputDemo");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num4, "Level1", true); // US07
 
 	// Tot US08 klaar is, staan de keuzes in de console.
-	engine::Logger::Log("Menu: Enter/1 = forest, Rocks = rocks, 2 = component-demo (US05)");
+	engine::Logger::Log("Menu: Enter/1 = forest, Rocks = rocks, 2 = component-demo (US05), 4 = levels (US07)");
 
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");

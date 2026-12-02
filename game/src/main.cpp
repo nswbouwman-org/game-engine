@@ -7,6 +7,8 @@
 #include "scenes/ComponentDemoScene.h"
 #include "scenes/GameplayScene.h"
 #include "scenes/InputDemoScene.h"
+#include "scenes/Level1Scene.h"
+#include "scenes/Level2Scene.h"
 #include "scenes/MenuScene.h"
 
 int main()
@@ -24,6 +26,11 @@ int main()
 	scenes.RegisterScene<GameplayScene>("Gameplay");
 	scenes.RegisterScene<InputDemoScene>("InputDemo");
 	scenes.RegisterScene<ComponentDemoScene>("ComponentDemo");
+
+	// US07: the order of registration is the order of the levels.
+	scenes.RegisterLevel<Level1Scene>("Level1");
+	scenes.RegisterLevel<Level2Scene>("Level2");
+
 	scenes.LoadScene("Menu");
 
 	engine.Run(); // runs until the window closes
