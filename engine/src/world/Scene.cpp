@@ -93,6 +93,13 @@ namespace engine
 		return m_objects.size();
 	}
 
+	std::size_t Scene::GetActiveObjectCount() const
+	{
+		return static_cast<std::size_t>(
+			std::count_if(m_objects.begin(), m_objects.end(), [](const std::unique_ptr<GameObject>& object)
+				{ return !object->m_isMarkedForDestroy && object->IsActiveInWorld(); }));
+  }
+
 	void Scene::SetLevelName(const std::string& levelName)
 	{
 		m_levelName = levelName;

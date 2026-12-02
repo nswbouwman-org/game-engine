@@ -56,6 +56,8 @@ namespace engine
 			const std::string& GetName() const;
 			SceneManager* GetSceneManager() const;
 			std::size_t GetObjectCount() const;
+			//Objects that are active in the world (own flag and all parents) and not destroyed this frame (US04).
+			std::size_t GetActiveObjectCount() const;
 
 			// Level file data (US01). LevelLoader fills this when a region is loaded or saved.
 			void SetLevelName(const std::string& levelName);

@@ -53,5 +53,7 @@
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
   </ItemGroup>
 </Project>
