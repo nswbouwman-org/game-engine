@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{C3A91E04-7D2B-4A6E-8F15-0B6D4E2A9C77}</ProjectGuid>
+    <RootNamespace>tests</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\build\Common.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)..\engine\include;$(ProjectDir)..\engine\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+      <AdditionalDependencies>Catch2Maind.lib;Catch2d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <AdditionalDependencies>Catch2Main.lib;Catch2.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\SceneManagerTestAccess.h" />
+    <ClInclude Include="src\mocks\SceneTestAccess.h" />
+    <ClInclude Include="src\mocks\MockRenderFacade.h" />
+    <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
+    <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
+    <ClCompile Include="..\engine\src\core\Logger.cpp" />
+    <ClCompile Include="..\engine\src\input\Input.cpp" />
+    <ClCompile Include="..\engine\src\input\InputActions.cpp" />
+    <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
+    <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
+    <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
+    <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\components\Sprite.cpp" />
+    <ClCompile Include="src\LevelLoader_tests.cpp" />
+    <ClCompile Include="src\GameObject_tests.cpp" />
+    <ClCompile Include="src\Clock_tests.cpp" />
+    <ClCompile Include="src\HUD_tests.cpp" />
+    <ClCompile Include="src\Animator_tests.cpp" />
+    <!-- Alleen losse engine-bronnen: engine.lib trekt SFML en Box2D mee, en die zijn hier niet nodig. -->
+    <ClCompile Include="..\engine\src\core\Clock.cpp" />
+    <ClCompile Include="..\engine\src\components\Component.cpp" />
+    <ClCompile Include="..\engine\src\components\Animator.cpp" />
+    <ClCompile Include="..\engine\src\world\GameObject.cpp" />
+    <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
+    <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
+    <ClCompile Include="..\engine\src\world\SceneManager.cpp" />
+    <ClCompile Include="..\engine\src\components\LevelTrigger.cpp" />
+    <ClCompile Include="src\Input_tests.cpp" />
+    <ClCompile Include="src\Level_tests.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

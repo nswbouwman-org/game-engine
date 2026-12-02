@@ -1,0 +1,85 @@
+' Diagram 3: alle componenten. Eigen gedrag schrijft de gamedeveloper in een BehaviourScript.
+@startuml 3-componenten
+!include stijl.iuml
+left to right direction
+skinparam linetype polyline
+skinparam ranksep 70
+skinparam nodesep 12
+title Componenten
+
+abstract class Component {
+  +OnStart()
+  +OnUpdate(deltaTime : float)
+  +OnRender()
+  +OnDestroy()
+  +GetGameObject() : GameObject*
+  +GetTransform() : Transform&
+  +GetScene() : Scene*
+  +SetActive(active : bool)
+}
+
+class BehaviourScript {
+  +OnEvent(event : const Event&)
+  #SubscribeTo(type : EventType)
+}
+interface IEventListener {
+  +OnEvent(event : const Event&)
+}
+class Sprite {
+  +texturePath : string
+  +tint : Color
+  +sourceRect : IntRect
+}
+class Animator {
+  +Load(path : string) : bool
+  +Play(name : string)
+  +Stop()
+  +SetBool(name : string, value : bool)
+}
+class "Tween  (US10)" as Tween
+class "AudioSource  (US12)" as AudioSource {
+  +clip : string
+  +Play()
+}
+class "Rigidbody  (US14)" as Rigidbody {
+  +bodyType : BodyType
+  +mass : float
+  +SetVelocity(v : Point)
+}
+abstract class "Collider  (US14)" as Collider {
+  +offset : Point
+  +isTrigger : bool
+}
+class BoxCollider {
+  +width : float
+  +height : float
+}
+class CircleCollider {
+  +radius : float
+}
+class "ParticleEmitter  (US101)" as ParticleEmitter {
+  +Play()
+  +Stop()
+  +Emit(count : int)
+}
+class "NavigationAgent  (US13)" as NavigationAgent {
+  +speed : float
+  +SetDestination(p : Point)
+}
+class "AIStateMachine  (US13)" as AIStateMachine
+
+Component <|-- BehaviourScript
+Component <|-- Sprite
+Component <|-- Animator
+Component <|-- Tween
+Component <|-- AudioSource
+Component <|-- Rigidbody
+Component <|-- Collider
+Component <|-- ParticleEmitter
+Component <|-- NavigationAgent
+Component <|-- AIStateMachine
+Collider <|-- BoxCollider
+Collider <|-- CircleCollider
+IEventListener <|.. BehaviourScript
+Animator .[norank].> Sprite : wisselt frame / sourceRect
+@enduml

@@ -1,0 +1,166 @@
+' Diagram 5: input, events en de overige hulpklassen.
+@startuml 5-input-events-en-overig
+!include stijl.iuml
+skinparam linetype polyline
+title Input, events en overige klassen
+
+package "Input (US03)" <<api>> {
+  class Input {
+    +{static} GetKey(key : KeyCode) : bool
+    +{static} GetKeyDown(key : KeyCode) : bool
+    +{static} GetKeyUp(key : KeyCode) : bool
+    +{static} GetMouseButton(b : MouseButton) : bool
+    +{static} GetMouseButtonDown(b : MouseButton) : bool
+    +{static} GetMouseButtonUp(b : MouseButton) : bool
+    +{static} GetMousePosition() : Point
+  }
+  enum KeyCode {
+    A ... Z, Num0 ... Num9
+    Space, Enter, Escape
+    Left, Right, Up, Down
+    PageUp, PageDown, Home
+    F1 ... F12
+  }
+  enum MouseButton {
+    Left
+    Right
+    Middle
+  }
+  interface IKeyListener {
+    +OnKeyPressed(key : KeyCode)
+    +OnKeyReleased(key : KeyCode)
+  }
+  interface IMouseListener {
+    +OnMouseMoved(p : Point)
+    +OnMousePressed(b : MouseButton, p : Point)
+    +OnMouseReleased(b : MouseButton, p : Point)
+  }
+}
+
+package "Events" <<api>> {
+  abstract class Event {
+    +GetType() : EventType
+  }
+  enum EventType {
+    Collision
+    AnimationFrame
+  }
+  class CollisionEvent {
+    +a : GameObject*
+    +b : GameObject*
+    +phase : Phase
+  }
+  class AnimationEvent {
+    +source : GameObject*
+    +name : string
+    +frame : int
+  }
+  enum Phase {
+    Enter
+    Exit
+  }
+  interface IEventListener {
+    +OnEvent(event : const Event&)
+  }
+  class BehaviourScript {
+    #SubscribeTo(type : EventType)
+  }
+}
+
+package "Tijd, debug en types" <<api>> {
+  class Clock {
+    +Tick()
+    +GetTime() : float
+    +GetDeltaTime() : float
+    +GetUnscaledDeltaTime() : float
+    +GetFixedDeltaTime() : float
+    +SetTimeScale(scale : float)
+  }
+  class Timer {
+    +duration : float
+    +elapsed : float
+    +Update(dt : float)
+    +IsFinished() : bool
+    +Reset()
+  }
+  class Logger {
+    +{static} Log(msg)
+    +{static} LogWarning(msg)
+    +{static} LogError(msg)
+  }
+  class DebugDraw {
+    +{static} DrawLine(a, b, color)
+    +{static} DrawRect(pos, w, h, color)
+  }
+  class Point {
+    +x : float
+    +y : float
+  }
+  class Color {
+    +r : float
+    +g : float
+    +b : float
+    +a : float
+  }
+  class IntRect {
+    +x : int
+    +y : int
+    +width : int
+    +height : int
+    +IsEmpty() : bool
+  }
+}
+
+package "Level, save en AI" <<api>> {
+  class LevelLoader {
+    +{static} SupportedVersion : int
+    +{static} Load(scene : Scene&, path : string) : bool
+    +{static} Save(scene : Scene, path : string) : bool
+  }
+  class SpawnPoint {
+    +name : string
+    +position : Point
+  }
+  class "SaveSystem  (US11)" as SaveSystem {
+    +{static} Save(slot : string) : bool
+    +{static} Load(slot : string) : bool
+  }
+}
+
+package "Interne systemen" <<intern>> {
+  class "FpsCounter  (US04)" as FpsCounter <<intern>> {
+    +Toggle()
+    +Update(unscaledDt : float)
+    +Render()
+  }
+  class "LevelEditor  (US105)" as LevelEditor <<intern>> {
+    +Toggle()
+    +CreateObject(scene) : GameObject*
+    +SaveScene(scene, path) : bool
+  }
+}
+
+Input ..> KeyCode
+Input ..> MouseButton
+IKeyListener ..> KeyCode
+IMouseListener ..> MouseButton
+
+Event <|-- CollisionEvent
+Event <|-- AnimationEvent
+Event ..> EventType
+CollisionEvent +-- Phase
+IEventListener <|.. BehaviourScript
+IEventListener ..> Event
+
+LevelLoader ..> SpawnPoint
+LevelEditor ..> LevelLoader : zelfde levelformaat
+
+' plaatsing
+Input -[hidden]down- IKeyListener
+Clock -[hidden]right- Timer
+Logger -[hidden]right- DebugDraw
+Point -[hidden]right- Color
+Color -[hidden]right- IntRect
+Clock -[hidden]down- Logger
+Logger -[hidden]down- Point
+@enduml

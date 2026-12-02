@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{8B1E4C72-0A55-4D6F-9E21-6C4A7D3B1F08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\mocks">
+      <UniqueIdentifier>{A1C3E5F7-2948-4B6D-8E0A-1F3B5D7C9E2A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\mocks\MockRenderFacade.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mocks\ServiceLocatorGuard.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\SceneTestAccess.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mocks\SceneManagerTestAccess.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Clock_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\HUD_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Animator_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\core\Clock.cpp" />
+    <ClCompile Include="..\engine\src\core\Logger.cpp" />
+    <ClCompile Include="..\engine\src\components\Component.cpp" />
+    <ClCompile Include="..\engine\src\components\Animator.cpp" />
+    <ClCompile Include="..\engine\src\components\Sprite.cpp" />
+    <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
+    <ClCompile Include="..\engine\src\world\GameObject.cpp" />
+    <ClCompile Include="..\engine\src\ui\UIObject.cpp" />
+    <ClCompile Include="..\engine\src\ui\HealthBar.cpp" />
+    <ClCompile Include="src\Input_tests.cpp" />
+    <ClCompile Include="..\engine\src\input\Input.cpp" />
+    <ClCompile Include="..\engine\src\input\InputActions.cpp" />
+    <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
+    <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
+    <ClCompile Include="src\GameObject_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\LevelLoader_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
+    <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\Level_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
+  </ItemGroup>
+</Project>
