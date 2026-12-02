@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <utility>
 
 #include "engine/ui/UIObject.h"
 #include "engine/world/Camera.h"
@@ -97,6 +98,71 @@ namespace engine
 		return static_cast<std::size_t>(
 			std::count_if(m_objects.begin(), m_objects.end(), [](const std::unique_ptr<GameObject>& object)
 				{ return !object->m_isMarkedForDestroy && object->IsActiveInWorld(); }));
+  }
+
+	void Scene::SetLevelName(const std::string& levelName)
+	{
+		m_levelName = levelName;
+	}
+
+	const std::string& Scene::GetLevelName() const
+	{
+		return m_levelName;
+	}
+
+	void Scene::SetLevelVersion(int version)
+	{
+		m_levelVersion = version;
+	}
+
+	int Scene::GetLevelVersion() const
+	{
+		return m_levelVersion;
+	}
+
+	void Scene::SetBackground(const Color& color)
+	{
+		m_background = color;
+	}
+
+	const Color& Scene::GetBackground() const
+	{
+		return m_background;
+	}
+
+	void Scene::SetMusic(const std::string& musicPath)
+	{
+		m_music = musicPath;
+	}
+
+	const std::string& Scene::GetMusic() const
+	{
+		return m_music;
+	}
+
+	void Scene::ClearSpawnPoints()
+	{
+		m_spawnPoints.clear();
+	}
+
+	void Scene::AddSpawnPoint(SpawnPoint spawn)
+	{
+		m_spawnPoints.push_back(std::move(spawn));
+	}
+
+	const SpawnPoint* Scene::FindSpawnPoint(const std::string& spawnName) const
+	{
+		for (const SpawnPoint& spawn : m_spawnPoints)
+		{
+			if (spawn.name == spawnName)
+				return &spawn;
+		}
+		return nullptr;
+	}
+
+	const std::vector<SpawnPoint>& Scene::GetSpawnPoints() const
+	{
+		return m_spawnPoints;
 	}
 
 	void Scene::Update(float deltaTime)

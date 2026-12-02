@@ -48,15 +48,24 @@ namespace engine
 		return { static_cast<float>(size.x), static_cast<float>(size.y) };
 	}
 
-	void RenderFacade::DrawSprite(
-		const std::string& texturePath, Point position, float rotation, Point scale, Color tint)
+	void RenderFacade::DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale,
+		Color tint, IntRect sourceRect)
 	{
 		const sf::Texture* texture = GetTexture(texturePath);
 		if (texture == nullptr)
 			return;
 
-		sf::Sprite sprite(*texture);                               // SFML 3: a sprite always has a texture
-		sprite.setOrigin(sf::Vector2f(texture->getSize()) / 2.0f); // rotate about the center
+		sf::Sprite sprite(*texture); // SFML 3: a sprite always has a texture
+
+		sf::Vector2f originSize = sf::Vector2f(texture->getSize());
+		if (!sourceRect.IsEmpty())
+		{
+			const sf::IntRect rect({ sourceRect.x, sourceRect.y }, { sourceRect.width, sourceRect.height });
+			sprite.setTextureRect(rect);
+			originSize = { static_cast<float>(sourceRect.width), static_cast<float>(sourceRect.height) };
+		}
+
+		sprite.setOrigin(originSize / 2.0f); // rotate about the center of the drawn region
 		sprite.setPosition({ position.x, position.y });
 		sprite.setRotation(sf::degrees(rotation));
 		sprite.setScale({ scale.x, scale.y });
@@ -100,6 +109,30 @@ namespace engine
 		return m_window;
 	}
 
+	namespace
+	{
+
+		// BMP has no alpha channel. The placeholder sprites use pure magenta as the empty backdrop.
+		void MakeMagentaTransparent(sf::Image& image)
+		{
+			const sf::Vector2u size = image.getSize();
+			for (unsigned y = 0; y < size.y; ++y)
+			{
+				for (unsigned x = 0; x < size.x; ++x)
+				{
+					const sf::Vector2u coords{ x, y };
+					sf::Color color = image.getPixel(coords);
+					if (color.r == 255 && color.g == 0 && color.b == 255)
+					{
+						color.a = 0;
+						image.setPixel(coords, color);
+					}
+				}
+			}
+		}
+
+	} // namespace
+
 	const sf::Texture* RenderFacade::GetTexture(const std::string& path)
 	{
 		// Each texture is loaded once, then served from the cache.
@@ -109,10 +142,20 @@ namespace engine
 		if (m_missingTextures.contains(path))
 			return nullptr;
 
-		sf::Texture texture;
-		if (!texture.loadFromFile(path))
+		sf::Image image;
+		if (!image.loadFromFile(path))
 		{
 			Logger::LogError("Texture not found: " + path);
+			m_missingTextures.insert(path);
+			return nullptr;
+		}
+
+		MakeMagentaTransparent(image);
+
+		sf::Texture texture;
+		if (!texture.loadFromImage(image))
+		{
+			Logger::LogError("Texture could not be created: " + path);
 			m_missingTextures.insert(path);
 			return nullptr;
 		}

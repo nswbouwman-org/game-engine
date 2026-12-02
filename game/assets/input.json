@@ -1,0 +1,11 @@
+{
+  "actions": {
+    "MoveLeft": [ "Left", "A" ],
+    "MoveRight": [ "Right", "D" ],
+    "MoveUp": [ "Up", "W" ],
+    "MoveDown": [ "Down", "S" ],
+    "Jump": [ "Space" ],
+    "Spawn": [ "MouseLeft" ],
+    "Back": [ "Escape" ]
+  }
+}

@@ -1,5 +1,5 @@
 ' Klassendiagram van de engine in één plaat (de diagrammen 2, 3 en 4 samen).
-' Hulpklassen zoals Point, Color, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
+' Hulpklassen zoals Point, Color, IntRect, Clock, Logger en KeyCode staan in 5-input-events-en-overig.
 ' Groen = publieke API (engine/include/engine), grijs = intern (engine/src), oranje = library.
 @startuml 0-klassendiagram
 left to right direction
@@ -90,6 +90,7 @@ package "Components" <<api>> {
   class Sprite {
     +texturePath : string
     +tint : Color
+    +sourceRect : IntRect
   }
   class AudioSource {
     +clip : string
@@ -110,7 +111,12 @@ package "Components" <<api>> {
   class CircleCollider {
     +radius : float
   }
-  class "Animator (US09)" as Animator
+  class Animator {
+    +Load(path : string) : bool
+    +Play(name : string)
+    +Stop()
+    +SetBool(name : string, value : bool)
+  }
   class "Tween (US10)" as Tween
   class "ParticleEmitter (US101)" as ParticleEmitter
   class "NavigationAgent (US13)" as NavigationAgent
@@ -134,6 +140,22 @@ package "Input en events" <<api>> {
     +b : GameObject*
     +phase : Phase
   }
+  class AnimationEvent {
+    +source : GameObject*
+    +name : string
+    +frame : int
+  }
+}
+
+package "Level (US01)" <<api>> {
+  class LevelLoader {
+    +{static} Load(scene : Scene&, path : string) : bool
+    +{static} Save(scene : Scene, path : string) : bool
+  }
+  class SpawnPoint {
+    +name : string
+    +position : Point
+  }
 }
 
 package "Intern (engine/src)" <<intern>> {
@@ -150,7 +172,7 @@ package "Intern (engine/src)" <<intern>> {
   interface IRenderFacade <<intern>> {
     +SetWorldView(center, zoom)
     +SetScreenView()
-    +DrawSprite(path, pos, rot, scale, tint)
+    +DrawSprite(path, pos, rot, scale, tint, sourceRect)
   }
   interface IInputFacade <<intern>> {
     +Poll()
@@ -168,11 +190,17 @@ package "Intern (engine/src)" <<intern>> {
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
+  interface IJsonFacade <<intern>> {
+    +ReadFile(path) : bool
+    +WriteFile(path) : bool
+  }
+  class JsonFacade <<intern>>
 }
 
 package "Libraries" <<library>> {
   class SFML <<library>>
   class Box2D <<library>>
+  class nlohmann <<library>>
 }
 
 ' --- wereld: ruit = eigenaar ---
@@ -180,6 +208,9 @@ Engine *-- "1" SceneManager
 SceneManager *-- "0..1" Scene : actief
 Scene *-- "0..*" GameObject : eigenaar
 Scene --> "0..1" Camera : mainCamera
+Scene o-- "0..*" SpawnPoint
+LevelLoader ..> Scene : leest en schrijft
+LevelLoader ..> IJsonFacade
 GameObject *-- "1" Transform
 GameObject *-- "0..*" Component
 GameObject --> "0..1" GameObject : parent
@@ -204,9 +235,12 @@ Collider <|-- BoxCollider
 Collider <|-- CircleCollider
 IEventListener <|.. BehaviourScript
 Event <|-- CollisionEvent
+Event <|-- AnimationEvent
+Animator .[norank].> Sprite : wisselt frame
 
 ' --- naar de interne laag: alleen via interfaces ---
 Sprite ..> IRenderFacade
+Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
 Rigidbody ..> IPhysicsFacade
@@ -224,4 +258,6 @@ RenderFacade ..> SFML
 InputFacade ..> SFML
 AudioFacade ..> SFML
 PhysicsFacade ..> Box2D
+IJsonFacade <|.. JsonFacade
+JsonFacade ..> nlohmann
 @enduml

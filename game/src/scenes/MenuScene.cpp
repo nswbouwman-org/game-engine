@@ -1,4 +1,5 @@
 #include "scenes/MenuScene.h"
+#include "scenes/GameplayScene.h"
 
 #include <engine/components/Sprite.h>
 #include <engine/core/Logger.h>
@@ -6,12 +7,15 @@
 #include <engine/ui/Text.h>
 #include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
+#include <engine/core/Logger.h>
 
+#include "scripts/SceneSwitcher.h"
 #include "scripts/SpeedTestMover.h"
-#include <scripts/SceneSwitcher.h>
 
 void MenuScene::OnLoad()
 {
+	GameplayScene::SetLevelPath("assets/levels/forest.json");
+
 	auto* camera = CreateGameObject<engine::Camera>("MainCamera");
 	camera->backgroundColor = { 0.10f, 0.12f, 0.22f, 1.0f };
 	camera->GetTransform().position = { 640.0f, 360.0f }; // center of a 1280x720 window
@@ -28,15 +32,33 @@ void MenuScene::OnLoad()
 	startButton->width = 120.0f;
 	startButton->height = 40.0f;
 	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
-	startButton->onClick = [this]() { GetSceneManager()->LoadScene("Gameplay"); };
+	startButton->onClick = [this]()
+	{
+		GetSceneManager()->LoadScene("Gameplay");
+	};
 
+	auto* rocksButton = CreateGameObject<engine::Button>("RocksButton");
+	rocksButton->anchor = engine::UIAnchor::TopCenter;
+	rocksButton->text = "Rocks";
+	rocksButton->size = 28;
+	rocksButton->width = 120.0f;
+	rocksButton->height = 40.0f;
+	rocksButton->GetTransform().position = { -rocksButton->width * 0.5f, 470.0f };
+	rocksButton->onClick = [this]()
+	{
+		GameplayScene::SetLevelPath("assets/levels/rocks.json");
+		GetSceneManager()->LoadScene("Gameplay");
+	};
+
+	// Keyboard shortcut to the input demo (US03).
 	auto* controls = CreateGameObject("MenuControls");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
 	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
+	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num3, "InputDemo");
 
 	// Tot US08 klaar is, staan de keuzes in de console.
-	engine::Logger::Log("Menu: Enter/1 = gameplay, 2 = component-demo (US05)");
+	engine::Logger::Log("Menu: Enter/1 = forest, Rocks = rocks, 2 = component-demo (US05)");
 
 	// Test object for gameplay speed (US06).
 	auto* mover = CreateGameObject("SpeedTestMover");

@@ -46,6 +46,7 @@ and one class that calls the library:
 
 Components know only the interface (Dependency Inversion). For example `Sprite::OnRender` calls
 `IRenderFacade::DrawSprite` with a path and the Transform, and does not know that an `sf::Sprite` exists.
+Spritesheet animation (`Animator`, JSON clips, frame events) is documented in [ANIMATION.md](ANIMATION.md).
 Using a different library means writing a new implementation of the same interface.
 
 The library include belongs in that implementation, in `engine/src/facades`. `LevelLoader` and `SaveSystem` call `IJsonFacade`; only `JsonFacade` includes nlohmann-json. `KeyCode` is public, so it stays a plain enum and `InputFacade` maps the input library onto it.
@@ -132,6 +133,14 @@ otherwise an object could disappear while another script or event still points t
 | Box2D | meters; 1 meter = 32 pixels. Only `PhysicsFacade` converts this |
 | Camera | the world position of the camera is placed at the center of the screen |
 | UI | position in screen pixels, does not move with the camera |
+
+## Levels (US01)
+
+A region is one JSON file. `LevelLoader::Load` adds its objects to a scene: name, tag, transform, parent and child, `Sprite`, `BoxCollider` and `Camera`, plus the level name, version, music, background and spawn points. `LevelLoader::Save` writes that scene back in the same format and skips UI objects. Versions 0 and 1 are accepted. A missing or broken file is logged with the path and the reason, and the scene stays as it was.
+
+`LevelLoader` talks to `IJsonFacade`. Only `JsonFacade` includes nlohmann-json. The validation game loads `game/assets/levels/forest.json` from the menu, and `rocks.json` is a second region with no extra C++.
+
+The placeholder character and prop sprites are BMP files, which have no alpha channel. Their empty pixels are pure magenta, `(255, 0, 255)`. `RenderFacade` turns that color transparent while loading the texture. PNG sprites, such as the menu logo, already carry a real alpha channel and are left alone.
 
 ## Extending the engine
 

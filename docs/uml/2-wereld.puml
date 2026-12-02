@@ -30,6 +30,16 @@ class Scene {
   +FindByTag(tag : string) : GameObject*
   +SetMainCamera(camera : Camera*)
   +GetMainCamera() : Camera*
+  +GetLevelName() : string
+  +GetLevelVersion() : int
+  +GetBackground() : Color
+  +GetMusic() : string
+  +FindSpawnPoint(name : string) : SpawnPoint*
+  +ForEachGameObject(visitor)
+}
+class SpawnPoint {
+  +name : string
+  +position : Point
 }
 class GameObject {
   +name : string
@@ -83,6 +93,7 @@ Engine *-- "1" SceneManager
 SceneManager *-- "0..1" Scene : actieve scene
 Scene *-- "0..*" GameObject : eigenaar van\nalle objecten
 Scene -right-> "0..1" Camera : mainCamera
+Scene o-- "0..*" SpawnPoint
 GameObject *-- "1" Transform
 GameObject *-- "0..*" Component
 GameObject --> "0..1" GameObject : parent
@@ -98,6 +109,9 @@ note right of Scene
   en vullen zich in OnLoad().
   Destroy() ruimt op aan het
   einde van de frame.
+  LevelLoader (diagram 5) vult
+  levelnaam, muziek, achtergrond
+  en spawn points.
 end note
 note bottom of UIObject
   UI wordt na de wereld getekend,
