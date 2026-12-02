@@ -124,6 +124,13 @@
       <Project>{D9FBA9CD-CE2A-5AB7-9B62-B16031679604}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <!-- Geen consolevenster. main() blijft de ingang. -->
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup>
     <PostBuildEvent>
       <!-- Assets naast game.exe zetten, zodat de exe ook los te starten is. -->

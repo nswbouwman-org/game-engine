@@ -6,7 +6,9 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#include <shlobj.h>
 #undef DrawText
+#pragma comment(lib, "shell32.lib")
 #endif
 
 #include "engine/core/Logger.h"
@@ -18,6 +20,16 @@ namespace engine
 	{
 
 #ifdef _WIN32
+
+		constexpr const wchar_t* AppUserModelId = L"CodedFun.GameEngine.Game";
+
+		// A process started from a terminal inherits the terminal's taskbar icon.
+		// This has to run before the game window is created.
+		sf::VideoMode MakeVideoMode(unsigned width, unsigned height)
+		{
+			SetCurrentProcessExplicitAppUserModelID(AppUserModelId);
+			return sf::VideoMode({ width, height });
+		}
 
 		// Area average. One Windows stretch from the full image smears the picture.
 		std::vector<std::uint8_t> Downscale(const std::uint8_t* source, unsigned sourceWidth, unsigned sourceHeight,
@@ -84,8 +96,10 @@ namespace engine
 			// The big icon is what the taskbar scales down from. A 16px image stretched up is the blur.
 			SendMessageW(window, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(bigIcon));
 			SendMessageW(window, WM_SETICON, ICON_SMALL2, reinterpret_cast<LPARAM>(bigIcon));
-			if (smallIcon != nullptr)
-				SendMessageW(window, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(smallIcon));
+			const HICON captionIcon = smallIcon != nullptr ? smallIcon : bigIcon;
+			SendMessageW(window, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(captionIcon));
+			SetClassLongPtrW(window, GCLP_HICON, reinterpret_cast<LONG_PTR>(bigIcon));
+			SetClassLongPtrW(window, GCLP_HICONSM, reinterpret_cast<LONG_PTR>(captionIcon));
 		}
 
 		// CreateIcon ignores the alpha byte, so transparent corners come out black.
@@ -140,7 +154,11 @@ namespace engine
 	} // namespace
 
 	RenderFacade::RenderFacade(unsigned width, unsigned height, const std::string& title)
+#ifdef _WIN32
+		: m_window(MakeVideoMode(width, height), title)
+#else
 		: m_window(sf::VideoMode({ width, height }), title)
+#endif
 	{
 		m_window.setVerticalSyncEnabled(true);
 	}
@@ -164,24 +182,9 @@ namespace engine
 
 	void RenderFacade::SetIcon(const std::string& path)
 	{
-		if (path.empty())
-			return;
-
-		sf::Image icon;
-		if (!icon.loadFromFile(path))
-		{
-			Logger::LogWarning("Window icon not found: " + path);
-			return;
-		}
-
 #ifdef _WIN32
-		const sf::Vector2u size = icon.getSize();
-		if (size.x == 0 || size.y == 0)
-			return;
-
 		const HWND gameWindow = static_cast<HWND>(m_window.getNativeHandle());
-		const HWND consoleWindow = GetConsoleWindow();
-		UINT dpi = GetDpiForWindow(gameWindow != nullptr ? gameWindow : consoleWindow);
+		UINT dpi = GetDpiForWindow(gameWindow);
 		if (dpi == 0)
 			dpi = 96;
 
@@ -190,6 +193,7 @@ namespace engine
 		const int bigSize = 256;
 		const int smallSize = std::max(32, GetSystemMetricsForDpi(SM_CXSMICON, dpi));
 
+		// The exe already carries the icon. A missing assets file must not skip it.
 		HICON bigIcon = LoadEmbeddedIcon(bigSize);
 		HICON smallIcon = LoadEmbeddedIcon(smallSize);
 		const bool embedded = bigIcon != nullptr && smallIcon != nullptr;
@@ -199,6 +203,17 @@ namespace engine
 				DestroyIcon(bigIcon);
 			if (smallIcon != nullptr)
 				DestroyIcon(smallIcon);
+
+			sf::Image icon;
+			if (path.empty() || !icon.loadFromFile(path))
+			{
+				Logger::LogWarning("Window icon not found: " + path);
+				return;
+			}
+
+			const sf::Vector2u size = icon.getSize();
+			if (size.x == 0 || size.y == 0)
+				return;
 
 			const std::vector<std::uint8_t> bigPixels = Downscale(icon.getPixelsPtr(), size.x, size.y,
 				static_cast<unsigned>(bigSize), static_cast<unsigned>(bigSize));
@@ -222,8 +237,17 @@ namespace engine
 		m_bigIcon = reinterpret_cast<std::uintptr_t>(bigIcon);
 		m_smallIcon = reinterpret_cast<std::uintptr_t>(smallIcon);
 		AssignWindowIcon(gameWindow, bigIcon, smallIcon);
-		AssignWindowIcon(consoleWindow, bigIcon, smallIcon);
 #else
+		if (path.empty())
+			return;
+
+		sf::Image icon;
+		if (!icon.loadFromFile(path))
+		{
+			Logger::LogWarning("Window icon not found: " + path);
+			return;
+		}
+
 		m_window.setIcon(icon);
 #endif
 	}
