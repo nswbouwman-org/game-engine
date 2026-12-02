@@ -27,6 +27,9 @@ namespace engine
 			unsigned windowWidth = 1280;
 			unsigned windowHeight = 720;
 
+			// Optional image used as the window icon. Empty keeps the default icon.
+			std::string iconPath;
+
 			// Limits for gameplay speed (US06).
 			float minTimeScale = 0.25f;
 			float maxTimeScale = 4.0f;

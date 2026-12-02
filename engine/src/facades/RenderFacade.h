@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -16,6 +17,10 @@ namespace engine
 	{
 		public:
 			RenderFacade(unsigned width, unsigned height, const std::string& title);
+			~RenderFacade();
+
+			// Loads a window icon from an image file. A missing file is logged and ignored.
+			void SetIcon(const std::string& path);
 
 			void BeginFrame(Color clearColor) override;
 			void EndFrame() override;
@@ -44,7 +49,12 @@ namespace engine
 			const sf::Font* GetFont(const std::string& path);
 			static sf::Color ToSfml(Color color);
 
+			void DestroyWindowIcons();
+
 			sf::RenderWindow m_window;
+			// Kept alive for the window. Windows does not copy the icon we hand it.
+			std::uintptr_t m_bigIcon = 0;
+			std::uintptr_t m_smallIcon = 0;
 			std::unordered_map<std::string, sf::Texture> m_textures;
 			std::unordered_set<std::string> m_missingTextures; // log each missing texture only once
 			std::unordered_map<std::string, sf::Font> m_fonts;

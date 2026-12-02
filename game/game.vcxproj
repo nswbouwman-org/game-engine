@@ -90,6 +90,11 @@
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="icon.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="icon.ico" />
+    <None Include="assets\icon.png" />
     <None Include="assets\levels\level1.json" />
     <None Include="assets\levels\level2.json" />
     <None Include="assets\input.json" />

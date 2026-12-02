@@ -12,3 +12,6 @@ vcpkg_installed/
 *.VC.db
 *.VC.opendb
 *.aps
+
+# Cursor-regels (lokaal)
+.cursor/rules/
