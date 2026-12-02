@@ -64,13 +64,15 @@
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
+    <ClCompile Include="..\engine\src\world\Scene.cpp" />
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
     <ClCompile Include="..\engine\src\components\BehaviourScript.cpp" />
     <ClCompile Include="..\engine\src\core\Logger.cpp" />
     <ClCompile Include="..\engine\src\input\Input.cpp" />
     <ClCompile Include="..\engine\src\input\InputActions.cpp" />
     <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
     <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
-    <ClCompile Include="..\engine\src\world\Scene.cpp" />
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
     <ClCompile Include="..\engine\src\components\Sprite.cpp" />

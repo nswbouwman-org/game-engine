@@ -59,5 +59,7 @@
     <ClCompile Include="src\Level_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\FpsCounter_tests.cpp" />
+    <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
   </ItemGroup>
 </Project>

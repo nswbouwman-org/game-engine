@@ -34,7 +34,7 @@ namespace engine
 			return text + "x";
 		}
 
-	}
+	} // namespace
 
 	Engine::Engine() = default;
 
@@ -107,7 +107,9 @@ namespace engine
 			m_renderer->BeginFrame(GetClearColor()); // 6. draw
 			m_sceneManager.Render();
 			RenderTimeScale();
-			m_fpsCounter->Update(m_clock.GetUnscaledDeltaTime());
+			const Scene* activeScene = m_sceneManager.GetActiveScene();
+			m_fpsCounter->Update(
+				m_clock.GetUnscaledDeltaTime(), activeScene != nullptr ? activeScene->GetActiveObjectCount() : 0);
 			m_fpsCounter->Render();
 			// TODO(US13/US14): draw DebugDraw last.
 			m_renderer->EndFrame();
@@ -151,7 +153,8 @@ namespace engine
 	void Engine::HandleEngineHotkeys()
 	{
 		// Engine hotkeys, handled before game code sees input.
-		// TODO(US04): F1 toggles the FPS counter.
+		if (m_input->IsKeyPressed(KeyCode::F1))
+			m_fpsCounter->Toggle();
 		if (m_input->IsKeyPressed(KeyCode::PageUp))
 			m_clock.SetTimeScale(m_clock.GetTimeScale() * 2.0f);
 		if (m_input->IsKeyPressed(KeyCode::PageDown))
