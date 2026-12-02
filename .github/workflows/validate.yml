@@ -1,0 +1,65 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [development, test, acceptance, main]
+
+jobs:
+  public-headers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No external libraries in the public API
+        shell: pwsh
+        run: ./tools/check-public-headers.ps1
+
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      # Cache built libraries so each run does not recompile SFML and Box2D.
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}\vcpkg-cache
+          key: vcpkg-${{ hashFiles('vcpkg.json') }}
+
+      - name: Install vcpkg
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          $baseline = (Get-Content vcpkg.json | ConvertFrom-Json).'builtin-baseline'
+          git init C:\vcpkg-src
+          git -C C:\vcpkg-src remote add origin https://github.com/microsoft/vcpkg.git
+          git -C C:\vcpkg-src fetch --depth 1 origin $baseline
+          git -C C:\vcpkg-src checkout FETCH_HEAD
+          & C:\vcpkg-src\bootstrap-vcpkg.bat -disableMetrics
+          & C:\vcpkg-src\vcpkg.exe integrate install
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release
+        run: msbuild GameEngine.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-tests
+          path: out/x64/Release/tests.exe
+          if-no-files-found: error
+          overwrite: true
+
+  test:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-tests
+          path: out/x64/Release
+
+      - name: Tests
+        run: out\x64\Release\tests.exe

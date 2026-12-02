@@ -1,0 +1,14 @@
+# Build-uitvoer
+out/
+x64/
+
+# vcpkg installeert libraries per project hier
+vcpkg_installed/
+
+# Visual Studio (persoonlijke instellingen)
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.aps

@@ -1,0 +1,23 @@
+name: Enforce Promotion Flow
+
+on:
+  pull_request:
+    branches: [main, acceptance, test]
+
+
+jobs:
+  enforce-promotion-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify promotion source branch
+        env:
+          SOURCE: ${{ github.head_ref }}
+          TARGET: ${{ github.base_ref }}
+        run: |
+          case "$TARGET:$SOURCE" in
+            test:development|acceptance:test|main:acceptance) ;;
+            *)
+              echo "Invalid promotion: $SOURCE → $TARGET"
+              exit 1
+              ;;
+          esac

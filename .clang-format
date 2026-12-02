@@ -1,0 +1,41 @@
+# Formatting rules for all C++ files. Visual Studio applies this file automatically
+# with Ctrl+K, Ctrl+D. All files at once: in terminal -> powershell -ExecutionPolicy Bypass -File tools/format.ps1
+BasedOnStyle: Microsoft
+Language: Cpp
+Standard: c++20
+
+UseTab: ForContinuationAndIndentation
+IndentWidth: 4
+TabWidth: 4
+ColumnLimit: 120
+AlignAfterOpenBracket: DontAlign
+ContinuationIndentWidth: 4
+
+BreakBeforeBraces: Allman
+NamespaceIndentation: All
+IndentCaseLabels: false
+IndentAccessModifiers: true
+EmptyLineBeforeAccessModifier: LogicalBlock
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortLambdasOnASingleLine: Inline
+
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
+AlwaysBreakTemplateDeclarations: Yes
+
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve
+FixNamespaceComments: true
+SeparateDefinitionBlocks: Leave
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: true
+SpaceAfterTemplateKeyword: true
+Cpp11BracedListStyle: false
+ReflowComments: false
