@@ -1,5 +1,11 @@
 // Validation app: demonstrates every engine feature.
 
+#if defined(_DEBUG) && defined(_MSC_VER)
+#define _CRTDBG_MAP_ALLOC
+#include <crtdbg.h>
+#include <stdlib.h>
+#endif
+
 #include <engine/Engine.h>
 #include <engine/core/Logger.h>
 #include <engine/input/Input.h>
@@ -13,6 +19,10 @@
 
 int main()
 {
+#if defined(_DEBUG) && defined(_MSC_VER)
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif
+
 	engine::Engine engine;
 	if (!engine.Init({ "Validation app", 1280, 720 }))
 		return 1;
