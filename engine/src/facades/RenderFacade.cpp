@@ -2,13 +2,18 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 #ifdef _WIN32
 #include <windows.h>
 #include <shlobj.h>
+#include <propkey.h>
+#include <propvarutil.h>
 #undef DrawText
 #pragma comment(lib, "shell32.lib")
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "propsys.lib")
 #endif
 
 #include "engine/core/Logger.h"
@@ -29,6 +34,46 @@ namespace engine
 		{
 			SetCurrentProcessExplicitAppUserModelID(AppUserModelId);
 			return sf::VideoMode({ width, height });
+		}
+
+		// An explicit AppUserModelID makes the taskbar ignore the window icon.
+		// It uses the icon named here: index 0 is the icon embedded in the exe.
+		void PublishTaskbarIcon(HWND window)
+		{
+			if (window == nullptr)
+				return;
+
+			const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+
+			IPropertyStore* store = nullptr;
+			if (SUCCEEDED(SHGetPropertyStoreForWindow(window, IID_PPV_ARGS(&store))) && store != nullptr)
+			{
+				wchar_t modulePath[MAX_PATH];
+				const DWORD length = GetModuleFileNameW(nullptr, modulePath, MAX_PATH);
+				if (length > 0 && length < MAX_PATH)
+				{
+					const std::wstring iconResource = std::wstring(modulePath) + L",0";
+					const std::wstring command = L"\"" + std::wstring(modulePath) + L"\"";
+
+					PROPVARIANT value;
+					if (SUCCEEDED(InitPropVariantFromString(iconResource.c_str(), &value)))
+					{
+						store->SetValue(PKEY_AppUserModel_RelaunchIconResource, value);
+						PropVariantClear(&value);
+					}
+					if (SUCCEEDED(InitPropVariantFromString(command.c_str(), &value)))
+					{
+						store->SetValue(PKEY_AppUserModel_RelaunchCommand, value);
+						PropVariantClear(&value);
+					}
+				}
+
+				store->Commit();
+				store->Release();
+			}
+
+			if (SUCCEEDED(com))
+				CoUninitialize();
 		}
 
 		// Area average. One Windows stretch from the full image smears the picture.
@@ -161,6 +206,9 @@ namespace engine
 #endif
 	{
 		m_window.setVerticalSyncEnabled(true);
+#ifdef _WIN32
+		PublishTaskbarIcon(static_cast<HWND>(m_window.getNativeHandle()));
+#endif
 	}
 
 	RenderFacade::~RenderFacade()
