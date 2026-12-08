@@ -169,7 +169,8 @@ namespace engine
 
 	Color Engine::GetClearColor() const
 	{
-		if (const Scene* scene = m_sceneManager.GetActiveScene())
+		// The world under a pause menu still supplies the clear color (US02).
+		if (const Scene* scene = m_sceneManager.GetBaseScene())
 		{
 			if (const Camera* camera = scene->GetMainCamera())
 				return camera->backgroundColor;

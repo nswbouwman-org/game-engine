@@ -39,16 +39,24 @@ Select **Debug** and **x64** at the top and press **F5**.
 > The first build takes 15 to 20 minutes: vcpkg then compiles SFML, Box2D and libtcod.
 > After that they are cached and it is fast.
 
-You see a menu. **Enter** starts the forest region, **Rocks** starts a second region, the arrow keys or **WASD** move the player and **Escape** returns to the menu. Trees, rocks, bushes and stumps block the player.
+The window title is **Dungeon Fawler**. The menu has **Start**, **Load**, **Settings** and **Quit**. **Load** does nothing yet. **Settings** lists the controls, and the same screen opens from the pause menu. **Start** opens level 1 of 10. While a level loads, a loading screen keeps moving and the next level is built in the background. The arrow keys or **WASD** move the player. **Shift** sprints until stamina runs out; a diagonal covers the same distance per second as a straight line. Health and sprint share one frame in the corner, and the level name is at the top. The ground is a flat color, and a few levels are a desert or a stone valley. **Escape** opens a pause menu over the level (Resume, Restart, Levels, Settings and Menu), and **Escape** again closes it. **Menu** returns to the main menu and locks every level except level 1. **Levels** shows doors: stars for a finished level, an arrow for one you can play, a lock for the rest, and a dark circle where a page has no level. **Back** returns to pause and the arrow opens the next page. **N** or the goal opens a win screen with **Again** and **Next**. On level 10 that ending closes the game. Trees, rocks, bushes and the border of the field block the player. A larger window scales the picture instead of showing more of the field.
 
-The forest and rocks sprites are BMP files. A BMP has no alpha channel, so the empty pixels are pure magenta (`255, 0, 255`). The renderer turns that color transparent when it loads the texture, which is why those sprites have no pink rectangle. The menu images are PNGs and already have a real alpha channel.
+The level sprites and the menu buttons are PNGs with a real alpha channel. The player, trees, bushes, flowers, stumps and rocks come from the new sprite pack and replace the old BMP set.
 
-Both regions loop a CC0 track. Attribution is not required; the authors are listed anyway.
+The menu, the footsteps, the sword, the victory sting and the ending are short sounds generated for this project. Each level loops its own CC0 track. Attribution is not required; the authors are listed anyway.
 
-| File | Region | Author | Source |
+| File | Level | Author | Source |
 | --- | --- | --- | --- |
-| `game/assets/audio/forest.mp3` | forest | TinyWorlds | [Forest Ambience](https://opengameart.org/content/forest-ambience) |
-| `game/assets/audio/rocks.ogg` | rocks | yd | [Desert theme](https://opengameart.org/content/desert-theme) |
+| `game/assets/audio/forest.mp3` | 1 meadow | TinyWorlds | [Forest Ambience](https://opengameart.org/content/forest-ambience) |
+| `game/assets/audio/grove.ogg` | 2 moss | burabotti | [Happy Beat](https://opengameart.org/content/happy-beat) |
+| `game/assets/audio/adventure.mp3` | 3 orchard | TinyWorlds | [Happy Adventure](https://opengameart.org/content/happy-adventure-loop) |
+| `game/assets/audio/calm.mp3` | 4 autumn | wipics | [Calm Loop](https://opengameart.org/content/calm-loop) |
+| `game/assets/audio/upbeat.ogg` | 5 garden | beardalaxy | [Upbeat Title Theme](https://opengameart.org/content/upbeat-title-theme-loop) |
+| `game/assets/audio/rocks.ogg` | 6 canyon | yd | [Desert theme](https://opengameart.org/content/desert-theme) |
+| `game/assets/audio/cave.ogg` | 7 burned | beardalaxy | [Mysterious Cave](https://opengameart.org/content/mysterious-cave-theme-loop) |
+| `game/assets/audio/snow.ogg` | 8 snow | Chris Murphy | [Village of Snow](https://opengameart.org/content/village-of-snow) |
+| `game/assets/audio/bright.ogg` | 9 beach | Fupi | [Elevate](https://opengameart.org/content/elevate-instrument-tracks) |
+| `game/assets/audio/cave-theme.ogg` | 10 finale | Brandon75689 | [Cave Theme](https://opengameart.org/content/cave-theme) |
 
 **Not working?**
 
@@ -80,7 +88,7 @@ msbuild GameEngine.sln /m /p:Configuration=Debug /p:Platform=x64
 
 ```powershell
 cd game
-..\out\x64\Debug\game.exe
+..\out\x64\Debug\"Dungeon Fawler.exe"
 cd ..
 ```
 
@@ -92,9 +100,9 @@ out\x64\Debug\tests.exe
 
 **One project.** Building the game also builds the engine. The engine is a static library (`out\x64\Debug\engine.lib`) and has no program to start.
 
-For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\game.exe`, and the tests are `out\x64\Release\tests.exe`. Release does not open a terminal.
+For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\Dungeon Fawler.exe`, and the tests are `out\x64\Release\tests.exe`. Release does not open a terminal.
 
-**Distributable zip.** Build Release, then pack `game.exe`, its libraries, and `assets\` with `tools/package-release.ps1`. The zip is `game-release.zip` in the repository root. Unzip it and run `game.exe`.
+**Distributable zip.** Build Release, then pack `Dungeon Fawler.exe`, its libraries, and `assets\` with `tools/package-release.ps1`. The zip is `game-release.zip` in the repository root. Unzip it and run `Dungeon Fawler.exe`.
 
 ```powershell
 msbuild GameEngine.sln /m /p:Configuration=Release /p:Platform=x64
@@ -137,7 +145,7 @@ tests/
   src/                      tests, e.g. Clock_tests.cpp and LevelLoader_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
   check-public-headers.ps1
-  package-release.ps1       Release game.exe, libraries, and assets into game-release.zip
+  package-release.ps1       Release Dungeon Fawler.exe, libraries, and assets into game-release.zip
 ```
 
 ---
@@ -149,8 +157,8 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 
 | US | Topic | Files | Already in the setup |
 | --- | --- | --- | --- |
-| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Load and save a region as JSON (version 0 and 1). Gameplay loads `forest.json`; the menu also opens `rocks.json`. |
-| US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Register, switch at end of frame, error on unknown scene, `OnLoad`/`OnUnload` |
+| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Load and save a region as JSON (version 0 and 1). The menu starts `level1.json`; there are ten levels. |
+| US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Register, switch at end of frame, error on unknown scene, lifecycle `OnLoad`/`OnStart`/`OnUpdate`/`OnUnload`, scene stack (pause), background load behind a moving loading screen |
 | US03 | Input | `input/`, `facades/InputFacade` | Pressed/Held/Released, mouse position. Not yet: listeners, actions, rebinding |
 | US04 | FPS | `debug/FpsCounter`, `Engine::HandleEngineHotkeys` | FPS calculation. Not yet: hotkey, drawing |
 | US05 | GameObject | `world/GameObject`, `components/Component`, `world/Transform` | Add/Get/RemoveComponent, lifecycle, cleanup at end of frame, parent-child (position only) |

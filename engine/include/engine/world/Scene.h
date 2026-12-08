@@ -35,8 +35,12 @@ namespace engine
 			Scene(const Scene&) = delete;
 			Scene& operator=(const Scene&) = delete;
 
-			// Lifecycle (US02). OnLoad fills the scene, OnUnload cleans up your own resources.
+			// Lifecycle (US02), in this order:
+			// OnLoad fills the scene, OnStart runs once before the first frame,
+			// OnUpdate runs every frame while this scene is on top, OnUnload cleans up your own resources.
 			virtual void OnLoad() {}
+			virtual void OnStart() {}
+			virtual void OnUpdate(float /*deltaTime*/) {}
 			virtual void OnUnload() {}
 
 			// Creates a GameObject (or a subclass such as Camera) in this scene.
@@ -103,6 +107,7 @@ namespace engine
 
 			std::string m_name;
 			SceneManager* m_sceneManager = nullptr;
+			bool m_hasStarted = false;
 			std::vector<std::unique_ptr<GameObject>> m_objects;
 			Camera* m_mainCamera = nullptr;
 

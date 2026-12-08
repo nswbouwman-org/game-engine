@@ -12,7 +12,7 @@ namespace engine
 	{
 
 		// One table for both directions (name -> key and key -> name).
-		constexpr std::array<std::pair<KeyCode, std::string_view>, 66> KeyNameTable = { {
+		constexpr std::array<std::pair<KeyCode, std::string_view>, 67> KeyNameTable = { {
 			{ KeyCode::A, "A" },
 			{ KeyCode::B, "B" },
 			{ KeyCode::C, "C" },
@@ -60,6 +60,7 @@ namespace engine
 			{ KeyCode::Up, "Up" },
 			{ KeyCode::Down, "Down" },
 			{ KeyCode::LShift, "LShift" },
+			{ KeyCode::RShift, "RShift" },
 			{ KeyCode::LControl, "LControl" },
 			{ KeyCode::LAlt, "LAlt" },
 			{ KeyCode::PageUp, "PageUp" },

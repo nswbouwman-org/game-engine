@@ -180,6 +180,9 @@
     <ClInclude Include="include\engine\ui\Button.h">
       <Filter>include\engine\ui</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\ui\Image.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\ui\HealthBar.h">
       <Filter>include\engine\ui</Filter>
     </ClInclude>
@@ -255,9 +258,15 @@
     <ClInclude Include="src\services\ServiceLocator.h">
       <Filter>src\services</Filter>
     </ClInclude>
-    <ClInclude Include="include\engine\input\KeyNames.h" />
-    <ClInclude Include="src\input\InputActions.h" />
-    <ClInclude Include="include\engine\components\LevelTrigger.h" />
+    <ClInclude Include="include\engine\input\KeyNames.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input\InputActions.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\LevelTrigger.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
@@ -347,6 +356,9 @@
     <ClCompile Include="src\ui\Button.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
+    <ClCompile Include="src\ui\Image.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui\HealthBar.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
@@ -365,8 +377,14 @@
     <ClCompile Include="src\world\SceneManager.cpp">
       <Filter>src\world</Filter>
     </ClCompile>
-    <ClCompile Include="src\input\KeyNames.cpp" />
-    <ClCompile Include="src\input\InputActions.cpp" />
-    <ClCompile Include="src\components\LevelTrigger.cpp" />
+    <ClCompile Include="src\input\KeyNames.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\InputActions.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\LevelTrigger.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

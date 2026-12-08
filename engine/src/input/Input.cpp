@@ -100,6 +100,12 @@ namespace engine
 		return input != nullptr ? input->GetMousePosition() : Point{};
 	}
 
+	void Input::RequestQuit()
+	{
+		if (IInputFacade* input = ServiceLocator::Get<IInputFacade>())
+			input->RequestClose();
+	}
+
 	bool Input::LoadActions(const std::string& path)
 	{
 		InputActions* actions = ServiceLocator::Get<InputActions>();

@@ -1,5 +1,9 @@
 #include "facades/RenderFacade.h"
 
+#include "facades/LogicalScreen.h"
+
+#include <algorithm>
+#include <cstdint>
 #include <string>
 
 #include "engine/core/Logger.h"
@@ -35,7 +39,10 @@ namespace engine
 
 	void RenderFacade::BeginFrame(Color clearColor)
 	{
-		m_window.clear(ToSfml(clearColor));
+		// Black outside the 16:9 picture. The logical screen is then filled with the scene color.
+		m_window.clear(sf::Color::Black);
+		SetScreenView();
+		DrawRect({ 0.0f, 0.0f }, { LogicalWidth, LogicalHeight }, clearColor);
 	}
 
 	void RenderFacade::EndFrame()
@@ -48,23 +55,36 @@ namespace engine
 		return m_window.isOpen();
 	}
 
+	sf::FloatRect RenderFacade::LogicalViewportRect() const
+	{
+		const sf::Vector2u window = m_window.getSize();
+		float x = 0.0f;
+		float y = 0.0f;
+		float width = 1.0f;
+		float height = 1.0f;
+		LogicalViewport(static_cast<float>(window.x), static_cast<float>(window.y), x, y, width, height);
+		return sf::FloatRect({ x, y }, { width, height });
+	}
+
 	void RenderFacade::SetWorldView(Point center, float zoom)
 	{
 		const float safeZoom = zoom > 0.0f ? zoom : 1.0f;
-		const sf::Vector2f size = sf::Vector2f(m_window.getSize()) / safeZoom;
-		m_window.setView(sf::View({ center.x, center.y }, size));
+		const sf::Vector2f size{ LogicalWidth / safeZoom, LogicalHeight / safeZoom };
+		sf::View view({ center.x, center.y }, size);
+		view.setViewport(LogicalViewportRect());
+		m_window.setView(view);
 	}
 
 	void RenderFacade::SetScreenView()
 	{
-		const sf::Vector2u size = m_window.getSize();
-		m_window.setView(sf::View(sf::FloatRect({ 0.0f, 0.0f }, { static_cast<float>(size.x), static_cast<float>(size.y) })));
+		sf::View view(sf::FloatRect({ 0.0f, 0.0f }, { LogicalWidth, LogicalHeight }));
+		view.setViewport(LogicalViewportRect());
+		m_window.setView(view);
 	}
 
 	Point RenderFacade::GetWindowSize() const
 	{
-		const sf::Vector2u size = m_window.getSize();
-		return { static_cast<float>(size.x), static_cast<float>(size.y) };
+		return { LogicalWidth, LogicalHeight };
 	}
 
 	void RenderFacade::DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale,

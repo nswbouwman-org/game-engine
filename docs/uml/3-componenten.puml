@@ -29,6 +29,7 @@ class Sprite {
   +texturePath : string
   +tint : Color
   +sourceRect : IntRect
+  +sortingOrder : int
 }
 class Animator {
   +Load(path : string) : bool

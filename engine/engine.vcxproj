@@ -85,6 +85,7 @@
     <ClInclude Include="include\engine\level\SpawnPoint.h" />
     <ClInclude Include="include\engine\save\SaveSystem.h" />
     <ClInclude Include="include\engine\ui\Button.h" />
+    <ClInclude Include="include\engine\ui\Image.h" />
     <ClInclude Include="include\engine\ui\HealthBar.h" />
     <ClInclude Include="include\engine\ui\Text.h" />
     <ClInclude Include="include\engine\ui\UIObject.h" />
@@ -146,6 +147,7 @@
     <ClCompile Include="src\save\SaveSystem.cpp" />
     <ClCompile Include="src\services\EventQueue.cpp" />
     <ClCompile Include="src\ui\Button.cpp" />
+    <ClCompile Include="src\ui\Image.cpp" />
     <ClCompile Include="src\ui\HealthBar.cpp" />
     <ClCompile Include="src\ui\Text.cpp" />
     <ClCompile Include="src\ui\UIObject.cpp" />

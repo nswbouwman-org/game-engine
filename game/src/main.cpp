@@ -6,16 +6,20 @@
 #include <stdlib.h>
 #endif
 
+#include <memory>
+#include <string>
+
 #include <engine/Engine.h>
 #include <engine/core/Logger.h>
 #include <engine/input/Input.h>
 
-#include "scenes/ComponentDemoScene.h"
-#include "scenes/GameplayScene.h"
-#include "scenes/InputDemoScene.h"
-#include "scenes/Level1Scene.h"
-#include "scenes/Level2Scene.h"
+#include "scenes/CampaignLevelScene.h"
+#include "scenes/JumpscareScene.h"
+#include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
+#include "scenes/PauseScene.h"
+#include "scenes/SettingsScene.h"
+#include "scenes/WinScene.h"
 
 int main()
 {
@@ -25,7 +29,7 @@ int main()
 
 	engine::Engine engine;
 	engine::EngineSettings settings;
-	settings.windowTitle = "Validation app";
+	settings.windowTitle = "Dungeon Fawler";
 	settings.iconPath = "assets/icon.png";
 	if (!engine.Init(settings))
 		return 1;
@@ -36,14 +40,22 @@ int main()
 
 	engine::SceneManager& scenes = engine.GetSceneManager();
 	scenes.RegisterScene<MenuScene>("Menu");
-	scenes.RegisterScene<GameplayScene>("Gameplay");
-	scenes.RegisterScene<InputDemoScene>("InputDemo");
-	scenes.RegisterScene<ComponentDemoScene>("ComponentDemo");
+	scenes.RegisterScene<PauseScene>("Pause");
+	scenes.RegisterScene<WinScene>("Win");
+	scenes.RegisterScene<LevelSelectScene>("Levels");
+	scenes.RegisterScene<SettingsScene>("Settings");
+	scenes.RegisterScene<JumpscareScene>("Jumpscare");
 
-	// US07: the order of registration is the order of the levels.
-	scenes.RegisterLevel<Level1Scene>("Level1");
-	scenes.RegisterLevel<Level2Scene>("Level2");
+	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.
+	constexpr int levelCount = 10;
+	for (int number = 1; number <= levelCount; ++number)
+	{
+		scenes.RegisterLevel(
+			"Level" + std::to_string(number), [number] { return std::make_unique<CampaignLevelScene>(number); });
+	}
 
+	// Long enough to see the loading screen move while the next level is built.
+	scenes.SetLoadingScreenDuration(0.4f);
 	scenes.LoadScene("Menu");
 
 	engine.Run(); // runs until the window closes

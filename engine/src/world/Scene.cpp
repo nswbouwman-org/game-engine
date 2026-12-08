@@ -3,7 +3,9 @@
 #include <algorithm>
 #include <cstddef>
 #include <utility>
+#include <vector>
 
+#include "engine/components/Sprite.h"
 #include "engine/ui/UIObject.h"
 #include "engine/world/Camera.h"
 #include "facades/IRenderFacade.h"
@@ -18,6 +20,13 @@ namespace engine
 		bool IsUI(const GameObject& object)
 		{
 			return dynamic_cast<const UIObject*>(&object) != nullptr;
+		}
+
+		int SpriteOrder(const GameObject& object)
+		{
+			if (const Sprite* sprite = object.GetComponent<Sprite>())
+				return sprite->sortingOrder;
+			return 0;
 		}
 
 		// An object moves on to the next level when it is persistent itself or hangs below a persistent parent.
@@ -178,6 +187,13 @@ namespace engine
 
 	void Scene::Update(float deltaTime)
 	{
+		// OnStart once, after OnLoad and before the first object update (US02).
+		if (!m_hasStarted)
+		{
+			m_hasStarted = true;
+			OnStart();
+		}
+
 		// Fixed count: objects created during this frame start updating next frame.
 		const std::size_t count = m_objects.size();
 		for (std::size_t i = 0; i < count; ++i)
@@ -185,6 +201,8 @@ namespace engine
 			if (!m_objects[i]->m_isMarkedForDestroy)
 				m_objects[i]->Update(deltaTime);
 		}
+
+		OnUpdate(deltaTime);
 	}
 
 	void Scene::Render()
@@ -199,11 +217,22 @@ namespace engine
 		else
 			renderer->SetScreenView();
 
+		std::vector<GameObject*> world;
+		world.reserve(m_objects.size());
 		for (const auto& object : m_objects)
 		{
 			if (!IsUI(*object))
-				object->Render();
+				world.push_back(object.get());
 		}
+		std::stable_sort(world.begin(), world.end(), [](const GameObject* first, const GameObject* second)
+			{
+				const int order = SpriteOrder(*first) - SpriteOrder(*second);
+				if (order != 0)
+					return order < 0;
+				return first->GetWorldPosition().y < second->GetWorldPosition().y;
+			});
+		for (GameObject* object : world)
+			object->Render();
 
 		// 2. UI in screen pixels, always above the world (US08).
 		renderer->SetScreenView();

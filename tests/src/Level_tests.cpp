@@ -755,8 +755,10 @@ TEST_CASE("a loading screen is visible while a level loads", "[US07][Medium]")
 	SceneManagerTestAccess::RunFrame(scenes, 0.1f);
 
 	REQUIRE_FALSE(renderer.rects.empty());
-	REQUIRE(renderer.texts.size() == 1);
-	REQUIRE(renderer.texts[0].find("Loading") != std::string::npos);
+	REQUIRE(renderer.texts.empty());
+	// "Loading Second" is the white pixel font: 13 letters, and the space is not a glyph.
+	REQUIRE(renderer.sprites.size() == 13);
+	REQUIRE(renderer.sprites[0].find("font_white") != std::string::npos);
 }
 
 // UT07.24

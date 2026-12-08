@@ -44,7 +44,8 @@ namespace test
 			}
 
 			void Poll() override { NextFrame(); }
-			bool IsCloseRequested() const override { return false; }
+			bool IsCloseRequested() const override { return closeRequested; }
+			void RequestClose() override { closeRequested = true; }
 
 			bool IsKeyHeld(engine::KeyCode key) const override { return m_keys.contains(key); }
 			bool IsKeyPressed(engine::KeyCode key) const override
@@ -75,6 +76,7 @@ namespace test
 				std::erase(mouseListeners, listener);
 			}
 
+			bool closeRequested = false;
 			engine::Point mousePosition;
 			std::vector<engine::IKeyListener*> keyListeners;
 			std::vector<engine::IMouseListener*> mouseListeners;

@@ -20,10 +20,15 @@ package "World" <<api>> {
   class SceneManager {
     +RegisterScene<T>(name : string)
     +LoadScene(name : string) : bool
+    +PushScene(name : string) : bool
+    +PopScene() : bool
     +GetActiveScene() : Scene*
+    +GetBaseScene() : Scene*
   }
   class Scene {
     +OnLoad()
+    +OnStart()
+    +OnUpdate(deltaTime : float)
     +OnUnload()
     +CreateGameObject<T>(name : string) : T*
     +Destroy(object : GameObject*)
@@ -67,6 +72,13 @@ package "UI (US08)" <<api>> {
   }
   class Button {
     +onClick : function
+    +texturePath : string
+    +hoverTexture : string
+    +textColor : Color
+  }
+  class Image {
+    +texturePath : string
+    +coverWindow : bool
   }
   class HealthBar {
     +health : float
@@ -91,6 +103,7 @@ package "Components" <<api>> {
     +texturePath : string
     +tint : Color
     +sourceRect : IntRect
+    +sortingOrder : int
   }
   class AudioSource {
     +clip : string
@@ -212,7 +225,7 @@ package "Libraries" <<library>> {
 
 ' --- wereld: ruit = eigenaar ---
 Engine *-- "1" SceneManager
-SceneManager *-- "0..1" Scene : actief
+SceneManager *-- "0..*" Scene : stack
 Scene *-- "0..*" GameObject : eigenaar
 Scene --> "0..1" Camera : mainCamera
 Scene o-- "0..*" SpawnPoint
@@ -224,6 +237,7 @@ GameObject --> "0..1" GameObject : parent
 GameObject <|-- Camera
 GameObject <|-- UIObject
 UIObject <|-- Text
+UIObject <|-- Image
 UIObject <|-- HealthBar
 Text <|-- Button
 

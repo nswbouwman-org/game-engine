@@ -1,81 +1,59 @@
 #include "scenes/MenuScene.h"
-#include "scenes/GameplayScene.h"
 
-#include <engine/components/Sprite.h>
-#include <engine/core/Logger.h>
-#include <engine/ui/Button.h>
-#include <engine/ui/Text.h>
-#include <engine/world/Camera.h>
+#include <engine/core/Color.h>
+#include <engine/input/Input.h>
+#include <engine/ui/Image.h>
 #include <engine/world/SceneManager.h>
 
-#include "scripts/SceneSwitcher.h"
-#include "scripts/SpeedTestMover.h"
+#include "ui/PixelText.h"
+#include "ui/Widgets.h"
 
 void MenuScene::OnLoad()
 {
-	GameplayScene::SetLevelPath("assets/levels/forest.json");
+	SetBackground({ 0.16f, 0.28f, 0.18f, 1.0f });
+	SetMusic("assets/audio/menu.wav");
 
-	auto* camera = CreateGameObject<engine::Camera>("MainCamera");
-	camera->backgroundColor = { 0.10f, 0.12f, 0.22f, 1.0f };
-	camera->GetTransform().position = { 640.0f, 360.0f }; // center of a 1280x720 window
-	SetMainCamera(camera);
+	auto* background = CreateGameObject<engine::Image>("MenuBackground");
+	background->texturePath = "assets/sprites/ui/menu_background.png";
+	background->textureSize = { 1750.0f, 899.0f };
+	background->coverWindow = true;
 
-	auto* logo = CreateGameObject("Logo");
-	logo->GetTransform().position = { 640.0f, 320.0f };
-	logo->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/logo.png";
+	auto* hero = CreateGameObject<engine::Image>("MenuHero");
+	hero->texturePath = "assets/sprites/player/idle.png";
+	hero->sourceRect = { 0, 0, 64, 64 };
+	hero->textureSize = { 64.0f, 64.0f };
+	hero->width = 320.0f;
+	hero->height = 320.0f;
+	hero->anchor = engine::UIAnchor::Center;
+	hero->GetTransform().position = { -160.0f, -320.0f };
 
-	auto* startButton = CreateGameObject<engine::Button>("StartButton");
-	startButton->anchor = engine::UIAnchor::TopCenter;
-	startButton->text = "Start";
-	startButton->size = 28;
-	startButton->width = 120.0f;
-	startButton->height = 40.0f;
-	startButton->GetTransform().position = { -startButton->width * 0.5f, 420.0f };
-	startButton->onClick = [this]()
-	{
-		GetSceneManager()->LoadScene("Gameplay");
-	};
+	const engine::Color keepSheet{ 1.0f, 1.0f, 1.0f, 1.0f };
+	DrawPixelText(*this, "GameTitle", "DUNGEON FAWLER", 0.0f, -300.0f, 12.0f, keepSheet, engine::UIAnchor::Center,
+		nullptr, PixelFont::Title);
 
-	auto* rocksButton = CreateGameObject<engine::Button>("RocksButton");
-	rocksButton->anchor = engine::UIAnchor::TopCenter;
-	rocksButton->text = "Rocks";
-	rocksButton->size = 28;
-	rocksButton->width = 120.0f;
-	rocksButton->height = 40.0f;
-	rocksButton->GetTransform().position = { -rocksButton->width * 0.5f, 470.0f };
-	rocksButton->onClick = [this]()
-	{
-		GameplayScene::SetLevelPath("assets/levels/rocks.json");
-		GetSceneManager()->LoadScene("Gameplay");
-	};
+	MakePanel(*this, "assets/sprites/ui/panel_empty.png", 98, 101, 0.0f, 70.0f, 3.2f);
+	DrawPixelText(*this, "MenuLabel", "MENU", 0.0f, -69.0f, 4.0f, keepSheet, engine::UIAnchor::Center, nullptr,
+		PixelFont::Heading);
 
-	// US07: the levels, with a loading screen between them.
-	auto* levelsButton = CreateGameObject<engine::Button>("LevelsButton");
-	levelsButton->anchor = engine::UIAnchor::TopCenter;
-	levelsButton->text = "Levels";
-	levelsButton->size = 28;
-	levelsButton->width = 120.0f;
-	levelsButton->height = 40.0f;
-	levelsButton->GetTransform().position = { -levelsButton->width * 0.5f, 520.0f };
-	levelsButton->onClick = [this]()
+	auto* start = MakeButton(*this, "StartButton", "assets/sprites/ui/button_start.png", 56, 12, 0.0f, -10.0f, 224.0f, 48.0f);
+	start->onClick = [this]()
 	{
 		GetSceneManager()->LoadLevel("Level1");
 	};
 
-	// Keyboard shortcut to the input demo (US03).
-	auto* controls = CreateGameObject("MenuControls");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Enter, "Gameplay");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num1, "Gameplay");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num2, "ComponentDemo");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num3, "InputDemo");
-	controls->AddComponent<SceneSwitcher>(engine::KeyCode::Num4, "Level1", true); // US07
+	// Load is on the menu so the flow is there. It does not open a save yet.
+	MakeButton(*this, "LoadButton", "assets/sprites/ui/button_load.png", 56, 12, 0.0f, 54.0f, 224.0f, 48.0f);
 
-	// Tot US08 klaar is, staan de keuzes in de console.
-	engine::Logger::Log("Menu: Enter/1 = forest, Rocks = rocks, 2 = component-demo (US05), 4 = levels (US07)");
+	auto* settings = MakeButton(*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 118.0f,
+		224.0f, 48.0f);
+	settings->onClick = [this]()
+	{
+		GetSceneManager()->PushScene("Settings");
+	};
 
-	// Test object for gameplay speed (US06).
-	auto* mover = CreateGameObject("SpeedTestMover");
-	mover->GetTransform().position = { 640.0f, 580.0f };
-	mover->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/rock.png";
-	mover->AddComponent<SpeedTestMover>();
+	auto* quit = MakeButton(*this, "QuitButton", "assets/sprites/ui/button_quit.png", 56, 12, 0.0f, 182.0f, 224.0f, 48.0f);
+	quit->onClick = []()
+	{
+		engine::Input::RequestQuit();
+	};
 }

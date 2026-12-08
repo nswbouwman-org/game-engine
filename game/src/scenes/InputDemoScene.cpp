@@ -18,7 +18,10 @@ void InputDemoScene::OnLoad()
 	// Moves with the actions MoveLeft/MoveRight/MoveUp/MoveDown.
 	auto* player = CreateGameObject("Player");
 	player->GetTransform().position = { 640.0f, 360.0f };
-	player->AddComponent<engine::Sprite>()->texturePath = "assets/sprites/player.png";
+	player->GetTransform().scale = { 2.5f, 2.5f };
+	auto* sprite = player->AddComponent<engine::Sprite>();
+	sprite->texturePath = "assets/sprites/player/idle.png";
+	sprite->sourceRect = { 0, 0, 64, 64 };
 	player->AddComponent<PlayerController>();
 
 	auto* controls = CreateGameObject("DemoControls");

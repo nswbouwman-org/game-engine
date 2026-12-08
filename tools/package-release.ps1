@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $OutputDir = (Resolve-Path $OutputDir).Path
-$gameExe = Join-Path $OutputDir "game.exe"
+$gameExe = Join-Path $OutputDir "Dungeon Fawler.exe"
 if (-not (Test-Path $gameExe)) {
     throw "Release game not found: $gameExe"
 }
