@@ -68,7 +68,14 @@ package "Intern (engine/src)" <<intern>> {
     +CreateObject() : JsonNode
   }
 
-  class RenderFacade <<intern>>
+  class RenderFacade <<intern>> {
+    +SetIcon(path : string)
+  }
+  class WindowIcon <<intern>> {
+    +{static} PrepareProcess()
+    +{static} PublishTaskbar(handle)
+    +Apply(handle, path)
+  }
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
@@ -111,11 +118,13 @@ IAudioFacade <|.. AudioFacade
 IPhysicsFacade <|.. PhysicsFacade
 INavigationFacade <|.. NavigationFacade
 IJsonFacade <|.. JsonFacade
+RenderFacade *-- WindowIcon : venstericoon
 InputFacade -left-> RenderFacade : venster
 PhysicsFacade .right.> EventQueue : CollisionEvent
 ServiceLocator -[hidden]down- EventQueue
 
 RenderFacade .down.> SFML
+WindowIcon .down.> SFML : Image (fallback)
 InputFacade .down.> SFML
 AudioFacade .down.> SFML
 PhysicsFacade .down.> Box2D

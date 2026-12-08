@@ -15,6 +15,7 @@ class EngineSettings {
   +windowTitle : string
   +windowWidth : unsigned
   +windowHeight : unsigned
+  +iconPath : string
 }
 class SceneManager {
   +RegisterScene<T>(name : string)
