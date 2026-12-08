@@ -61,6 +61,9 @@
     <Filter Include="src\level">
       <UniqueIdentifier>{D55BD4A4-D6B3-5BEB-9B65-B108F842CDAD}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\platform">
+      <UniqueIdentifier>{B1C2D3E4-F5A6-7890-B123-4567890ABCDE}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\save">
       <UniqueIdentifier>{FC039D7F-C176-56F7-9D67-9FEFD042DD2D}</UniqueIdentifier>
     </Filter>
@@ -243,6 +246,9 @@
     <ClInclude Include="src\facades\RenderFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
+    <ClInclude Include="src\platform\WindowIcon.h">
+      <Filter>src\platform</Filter>
+    </ClInclude>
     <ClInclude Include="src\services\EventQueue.h">
       <Filter>src\services</Filter>
     </ClInclude>
@@ -328,6 +334,9 @@
     </ClCompile>
     <ClCompile Include="src\level\LevelLoader.cpp">
       <Filter>src\level</Filter>
+    </ClCompile>
+    <ClCompile Include="src\platform\WindowIcon.cpp">
+      <Filter>src\platform</Filter>
     </ClCompile>
     <ClCompile Include="src\save\SaveSystem.cpp">
       <Filter>src\save</Filter>

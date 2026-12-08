@@ -109,6 +109,7 @@
     <ClInclude Include="src\facades\RenderFacade.h" />
     <ClInclude Include="src\input\InputActions.h" />
     <ClInclude Include="src\navigation\NavigationSystem.h" />
+    <ClInclude Include="src\platform\WindowIcon.h" />
     <ClInclude Include="src\services\EventQueue.h" />
     <ClInclude Include="src\services\ServiceLocator.h" />
   </ItemGroup>
@@ -141,6 +142,7 @@
     <ClCompile Include="src\input\InputActions.cpp" />
     <ClCompile Include="src\input\KeyNames.cpp" />
     <ClCompile Include="src\level\LevelLoader.cpp" />
+    <ClCompile Include="src\platform\WindowIcon.cpp" />
     <ClCompile Include="src\save\SaveSystem.cpp" />
     <ClCompile Include="src\services\EventQueue.cpp" />
     <ClCompile Include="src\ui\Button.cpp" />
