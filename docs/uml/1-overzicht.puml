@@ -40,7 +40,7 @@ rectangle INT #FAFAFA;line:757575 [
 <#FFFFFF,#BDBDBD>|= Facades: interface |= Facades: implementatie |= Services |= Systemen |
 | IRenderFacade | RenderFacade | ServiceLocator | FpsCounter |
 | IInputFacade | InputFacade | EventQueue | LevelEditor |
-| IAudioFacade | AudioFacade | | |
+| IAudioFacade | AudioFacade | | WindowIcon |
 | IPhysicsFacade | PhysicsFacade | | |
 | INavigationFacade | NavigationFacade | | |
 | IJsonFacade | JsonFacade | | |

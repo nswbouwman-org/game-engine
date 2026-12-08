@@ -92,7 +92,16 @@ out\x64\Debug\tests.exe
 
 **One project.** Building the game also builds the engine. The engine is a static library (`out\x64\Debug\engine.lib`) and has no program to start.
 
-For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\game.exe`, and the tests are `out\x64\Release\tests.exe`.
+For **Release**, use `Configuration=Release`. The game is then `out\x64\Release\game.exe`, and the tests are `out\x64\Release\tests.exe`. Release does not open a terminal.
+
+**Distributable zip.** Build Release, then pack `game.exe`, its libraries, and `assets\` with `tools/package-release.ps1`. The zip is `game-release.zip` in the repository root. Unzip it and run `game.exe`.
+
+```powershell
+msbuild GameEngine.sln /m /p:Configuration=Release /p:Platform=x64
+powershell -ExecutionPolicy Bypass -File tools/package-release.ps1
+```
+
+A pull request into `test`, `acceptance`, or `main` uploads the same zip as `game-release-<branch>`.
 
 ---
 
@@ -128,6 +137,7 @@ tests/
   src/                      tests, e.g. Clock_tests.cpp and LevelLoader_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
   check-public-headers.ps1
+  package-release.ps1       Release game.exe, libraries, and assets into game-release.zip
 ```
 
 ---

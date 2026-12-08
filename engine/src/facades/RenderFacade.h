@@ -7,6 +7,7 @@
 #include <SFML/Graphics.hpp>
 
 #include "facades/IRenderFacade.h"
+#include "platform/WindowIcon.h"
 
 namespace engine
 {
@@ -16,6 +17,10 @@ namespace engine
 	{
 		public:
 			RenderFacade(unsigned width, unsigned height, const std::string& title);
+			~RenderFacade() = default;
+
+			// Loads a window icon from an image file. A missing file is logged and ignored.
+			void SetIcon(const std::string& path);
 
 			void BeginFrame(Color clearColor) override;
 			void EndFrame() override;
@@ -45,6 +50,7 @@ namespace engine
 			static sf::Color ToSfml(Color color);
 
 			sf::RenderWindow m_window;
+			WindowIcon m_windowIcon;
 			std::unordered_map<std::string, sf::Texture> m_textures;
 			std::unordered_set<std::string> m_missingTextures; // log each missing texture only once
 			std::unordered_map<std::string, sf::Font> m_fonts;

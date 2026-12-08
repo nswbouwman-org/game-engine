@@ -28,6 +28,9 @@
     <Filter Include="assets\sprites">
       <UniqueIdentifier>{F6A7B8C9-D0E1-2345-F012-456789012345}</UniqueIdentifier>
     </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{A7B8C9D0-E1F2-3456-0123-567890123456}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\scenes\GameplayScene.h">
@@ -127,6 +130,17 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ResourceCompile Include="icon.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="icon.ico">
+      <Filter>resources</Filter>
+    </None>
+    <None Include="assets\icon.png">
+      <Filter>assets</Filter>
+    </None>
     <None Include="assets\input.json">
       <Filter>assets</Filter>
     </None>

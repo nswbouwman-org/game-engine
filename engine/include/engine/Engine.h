@@ -27,6 +27,10 @@ namespace engine
 			unsigned windowWidth = 1280;
 			unsigned windowHeight = 720;
 
+			// Optional image used as the window icon. On Windows the embedded exe icon wins when present;
+			// this path is the fallback (and the main source on other platforms). Empty skips the file.
+			std::string iconPath;
+
 			// Limits for gameplay speed (US06).
 			float minTimeScale = 0.25f;
 			float maxTimeScale = 4.0f;

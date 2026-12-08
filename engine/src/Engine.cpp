@@ -54,6 +54,7 @@ namespace engine
 			m_eventQueue = std::make_unique<EventQueue>();
 			m_renderer =
 				std::make_unique<RenderFacade>(settings.windowWidth, settings.windowHeight, settings.windowTitle);
+			m_renderer->SetIcon(settings.iconPath);
 			m_input = std::make_unique<InputFacade>(m_renderer->GetWindow());
 			m_inputActions = std::make_unique<InputActions>();
 			m_audio = std::make_unique<AudioFacade>();

@@ -24,7 +24,10 @@ int main()
 #endif
 
 	engine::Engine engine;
-	if (!engine.Init({ "Validation app", 1280, 720 }))
+	engine::EngineSettings settings;
+	settings.windowTitle = "Validation app";
+	settings.iconPath = "assets/icon.png";
+	if (!engine.Init(settings))
 		return 1;
 
 	// Mapping action -> keys (US03). If it fails, the reason is in the console and actions do not react.

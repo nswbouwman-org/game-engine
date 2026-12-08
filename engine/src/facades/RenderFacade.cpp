@@ -1,7 +1,6 @@
 #include "facades/RenderFacade.h"
 
-#include <algorithm>
-#include <cstdint>
+#include <string>
 
 #include "engine/core/Logger.h"
 
@@ -9,9 +8,29 @@ namespace engine
 {
 
 	RenderFacade::RenderFacade(unsigned width, unsigned height, const std::string& title)
-		: m_window(sf::VideoMode({ width, height }), title)
+		: m_window((WindowIcon::PrepareProcess(), sf::VideoMode({ width, height })), title)
 	{
 		m_window.setVerticalSyncEnabled(true);
+		WindowIcon::PublishTaskbar(m_window.getNativeHandle());
+	}
+
+	void RenderFacade::SetIcon(const std::string& path)
+	{
+#ifdef _WIN32
+		m_windowIcon.Apply(m_window.getNativeHandle(), path);
+#else
+		if (path.empty())
+			return;
+
+		sf::Image icon;
+		if (!icon.loadFromFile(path))
+		{
+			Logger::LogWarning("Window icon not found: " + path);
+			return;
+		}
+
+		m_window.setIcon(icon);
+#endif
 	}
 
 	void RenderFacade::BeginFrame(Color clearColor)

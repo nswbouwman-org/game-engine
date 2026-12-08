@@ -186,7 +186,14 @@ package "Intern (engine/src)" <<intern>> {
   interface IPhysicsFacade <<intern>> {
     +Step(fixedDeltaTime : float)
   }
-  class RenderFacade <<intern>>
+  class RenderFacade <<intern>> {
+    +SetIcon(path : string)
+  }
+  class WindowIcon <<intern>> {
+    +{static} PrepareProcess()
+    +{static} PublishTaskbar(handle)
+    +Apply(handle, path)
+  }
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
@@ -251,10 +258,12 @@ IRenderFacade <|.. RenderFacade
 IInputFacade <|.. InputFacade
 IAudioFacade <|.. AudioFacade
 IPhysicsFacade <|.. PhysicsFacade
+RenderFacade *-- WindowIcon : venstericoon
 PhysicsFacade ..> EventQueue : CollisionEvent
 EventQueue --> "0..*" IEventListener
 
 RenderFacade ..> SFML
+WindowIcon ..> SFML : Image (fallback)
 InputFacade ..> SFML
 AudioFacade ..> SFML
 PhysicsFacade ..> Box2D
