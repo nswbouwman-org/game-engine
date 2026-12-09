@@ -47,7 +47,7 @@ void Level1Scene::OnLoad()
 
 ## Validation app
 
-**Start** on the menu opens Level 1. **Load** is present and does nothing yet. **Settings** lists the controls; pause has the same screen. There are ten levels, `game/assets/levels/level1.json` through `level10.json`.
+**Start** on the menu opens Level 1. **Load** stays in the menu but is hidden until `ShowSaveLoadButtons` in `game/src/ui/Widgets.h` is turned on. **Settings** lists the controls; pause has the same screen. There are ten levels, `game/assets/levels/level1.json` through `level10.json`. Levels 6 through 10 are off in `CampaignProgress::Enabled`, so the level list does not show them.
 In a level: `Shift` sprints, `R` restarts, `N` opens a win screen over the level, `Esc` opens a pause menu (the level stays loaded) and `Esc` again closes it. Health and sprint share the two slots of one frame in the corner. The ground is the scene background color. Levels 6 and 7 are stone valleys, level 9 is a desert.
 Pause has Resume, Restart, Levels, Settings and Menu. The level list is pages of doors. A finished level has stars, an open level has an arrow, a locked level has a lock, and a circle with no level is dark. Level 1 is always open. Finishing a level opens the next one.
-The win screen has Again (restart this level) and Next (the following level). Reaching the goal opens that same screen. On level 10, the goal and `N` end the game instead. Pause **Menu** returns to the main menu and locks every level except level 1. A larger window scales the 1280×720 picture. The program is `Dungeon Fawler.exe`.
+The win screen has Again (restart this level) and Next (back to the main menu). Reaching the goal opens that same screen. Close and `Esc` on the win screen also return to the main menu. Pause **Menu** returns to the main menu and locks every level except level 1. A larger window scales the 1280×720 picture. The program is `Dungeon Fawler.exe`.

@@ -39,17 +39,13 @@ void WinScene::OnLoad()
 	auto* next = HitBox(*this, "NextButton", 46.0f, 46.0f, 40.0f, 16.0f);
 	next->onClick = [this]()
 	{
-		engine::SceneManager* scenes = GetSceneManager();
-		if (scenes->GetCurrentLevelName() == "Level10")
-			scenes->LoadScene("Jumpscare");
-		else
-			scenes->LoadNextLevel();
+		GetSceneManager()->LoadScene("Menu");
 	};
 
 	auto* close = HitBox(*this, "CloseButton", 74.0f, 2.0f, 14.0f, 12.0f);
 	close->onClick = [this]()
 	{
-		GetSceneManager()->PopScene();
+		GetSceneManager()->LoadScene("Menu");
 	};
 }
 
@@ -69,5 +65,5 @@ void WinScene::OnUpdate(float /*deltaTime*/)
 	}
 
 	if (engine::Input::GetKeyDown(engine::KeyCode::Escape))
-		GetSceneManager()->PopScene();
+		GetSceneManager()->LoadScene("Menu");
 }

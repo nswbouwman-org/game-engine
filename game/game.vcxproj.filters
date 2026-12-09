@@ -225,6 +225,9 @@
     <None Include="assets\audio\menu.wav">
       <Filter>assets\audio</Filter>
     </None>
+    <None Include="assets\audio\menu-theme.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
     <None Include="assets\audio\footstep.wav">
       <Filter>assets\audio</Filter>
     </None>

@@ -653,7 +653,7 @@ namespace engine
 		if (scene.GetMusic().empty())
 			audio->StopMusic();
 		else
-			audio->PlayMusic(scene.GetMusic());
+			audio->PlayMusic(scene.GetMusic(), scene.GetMusicVolume());
 	}
 
 	void SceneManager::RenderLoadingScreen() const

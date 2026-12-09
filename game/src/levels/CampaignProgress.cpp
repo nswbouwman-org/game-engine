@@ -13,6 +13,38 @@ namespace
 
 } // namespace
 
+int CampaignProgress::NumberFromName(const std::string& levelName)
+{
+	if (levelName.rfind("Level", 0) != 0)
+		return 0;
+
+	int number = 0;
+	for (std::size_t index = 5; index < levelName.size(); ++index)
+	{
+		const char digit = levelName[index];
+		if (digit < '0' || digit > '9')
+			return 0;
+		number = number * 10 + (digit - '0');
+	}
+	return number;
+}
+
+bool CampaignProgress::IsEnabled(int number)
+{
+	return InRange(number) && Enabled[number];
+}
+
+int CampaignProgress::LastListed()
+{
+	int last = 0;
+	for (int number = 1; number <= Count; ++number)
+	{
+		if (Enabled[number])
+			last = number;
+	}
+	return last;
+}
+
 void CampaignProgress::Visit(int number)
 {
 	if (InRange(number))
@@ -46,7 +78,7 @@ bool CampaignProgress::IsCompleted(int number)
 
 bool CampaignProgress::IsUnlocked(int number)
 {
-	if (!InRange(number))
+	if (!IsEnabled(number))
 		return false;
 	if (number == 1)
 		return true;

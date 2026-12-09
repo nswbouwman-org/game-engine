@@ -11,7 +11,9 @@
 void MenuScene::OnLoad()
 {
 	SetBackground({ 0.16f, 0.28f, 0.18f, 1.0f });
-	SetMusic("assets/audio/menu.wav");
+	// menu.wav stays in assets and is not played. The menu uses the title loop instead.
+	SetMusic("assets/audio/menu-theme.ogg");
+	SetMusicVolume(0.5f);
 
 	auto* background = CreateGameObject<engine::Image>("MenuBackground");
 	background->texturePath = "assets/sprites/ui/menu_background.png";
@@ -41,8 +43,9 @@ void MenuScene::OnLoad()
 		GetSceneManager()->LoadLevel("Level1");
 	};
 
-	// Load is on the menu so the flow is there. It does not open a save yet.
-	MakeButton(*this, "LoadButton", "assets/sprites/ui/button_load.png", 56, 12, 0.0f, 54.0f, 224.0f, 48.0f);
+	// Load does not open a save yet. It stays in this slot so the gap remains while it is hidden.
+	auto* load = MakeButton(*this, "LoadButton", "assets/sprites/ui/button_load.png", 56, 12, 0.0f, 54.0f, 224.0f, 48.0f);
+	load->active = ShowSaveLoadButtons;
 
 	auto* settings = MakeButton(*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 118.0f,
 		224.0f, 48.0f);

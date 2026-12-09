@@ -98,7 +98,8 @@ void LevelSelectScene::ShowPage(int page)
 {
 	m_page = page;
 
-	const int pageCount = (CampaignProgress::Count + SlotsPerPage - 1) / SlotsPerPage;
+	const int listed = CampaignProgress::LastListed();
+	const int pageCount = listed <= 0 ? 1 : (listed + SlotsPerPage - 1) / SlotsPerPage;
 	const bool canGoBack = page > 0;
 	const bool canGoForward = page + 1 < pageCount;
 	const engine::Color steady{ 1.0f, 1.0f, 1.0f, 1.0f };
@@ -130,7 +131,7 @@ void LevelSelectScene::ShowPage(int page)
 	for (int slot = 0; slot < SlotsPerPage; ++slot)
 	{
 		const int number = page * SlotsPerPage + slot + 1;
-		const bool exists = number <= CampaignProgress::Count;
+		const bool exists = CampaignProgress::IsEnabled(number);
 		const bool unlocked = exists && CampaignProgress::IsUnlocked(number);
 		const bool completed = exists && CampaignProgress::IsCompleted(number);
 		Slot& entry = m_slots[slot];

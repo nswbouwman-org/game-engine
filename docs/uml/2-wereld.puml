@@ -41,6 +41,7 @@ class Scene {
   +GetLevelVersion() : int
   +GetBackground() : Color
   +GetMusic() : string
+  +GetMusicVolume() : float
   +FindSpawnPoint(name : string) : SpawnPoint*
   +ForEachGameObject(visitor)
 }

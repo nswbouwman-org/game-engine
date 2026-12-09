@@ -18,16 +18,13 @@ void CampaignLevelScene::OnLoad()
 	LoadLevelFile("assets/levels/level" + std::to_string(m_number) + ".json");
 	OrderSprites();
 
-	// Reaching the goal opens the win screen. The last level ends the game instead.
+	// Reaching the goal opens the win screen, which returns to the main menu.
 	if (engine::LevelTrigger* goal = MakeGoal())
 	{
 		goal->onReached = [this]()
 		{
 			CampaignProgress::Complete(m_number);
-			if (m_number == 10)
-				GetSceneManager()->LoadScene("Jumpscare");
-			else
-				GetSceneManager()->PushScene("Win");
+			GetSceneManager()->PushScene("Win");
 		};
 	}
 

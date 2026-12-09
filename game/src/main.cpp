@@ -14,7 +14,6 @@
 #include <engine/input/Input.h>
 
 #include "scenes/CampaignLevelScene.h"
-#include "scenes/JumpscareScene.h"
 #include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
 #include "scenes/PauseScene.h"
@@ -44,7 +43,6 @@ int main()
 	scenes.RegisterScene<WinScene>("Win");
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
-	scenes.RegisterScene<JumpscareScene>("Jumpscare");
 
 	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.
 	constexpr int levelCount = 10;

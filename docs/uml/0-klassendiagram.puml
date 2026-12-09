@@ -193,7 +193,7 @@ package "Intern (engine/src)" <<intern>> {
   }
   interface IAudioFacade <<intern>> {
     +PlayEffect(path)
-    +PlayMusic(path)
+    +PlayMusic(path, volume)
     +StopMusic()
   }
   interface IPhysicsFacade <<intern>> {

@@ -411,7 +411,7 @@ namespace engine
 			if (scene.GetMusic().empty())
 				audio->StopMusic();
 			else
-				audio->PlayMusic(scene.GetMusic());
+				audio->PlayMusic(scene.GetMusic(), scene.GetMusicVolume());
 		}
 
 		bool NearlyEqual(float left, float right)

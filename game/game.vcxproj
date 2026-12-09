@@ -118,6 +118,7 @@
     <None Include="assets\audio\cave-theme.ogg" />
     <None Include="assets\audio\forest.mp3" />
     <None Include="assets\audio\menu.wav" />
+    <None Include="assets\audio\menu-theme.ogg" />
     <None Include="assets\audio\footstep.wav" />
     <None Include="assets\audio\slash.wav" />
     <None Include="assets\audio\victory.wav" />

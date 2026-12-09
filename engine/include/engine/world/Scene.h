@@ -72,6 +72,9 @@ namespace engine
 			const Color& GetBackground() const;
 			void SetMusic(const std::string& musicPath);
 			const std::string& GetMusic() const;
+			// 0 is silent, 1 is full. The menu uses this; levels stay at 1.
+			void SetMusicVolume(float volume);
+			float GetMusicVolume() const;
 			void ClearSpawnPoints();
 			void AddSpawnPoint(SpawnPoint spawn);
 			const SpawnPoint* FindSpawnPoint(const std::string& spawnName) const;
@@ -115,6 +118,7 @@ namespace engine
 			Color m_background{ 0.20f, 0.36f, 0.22f, 1.0f };
 			std::string m_levelName;
 			std::string m_music;
+			float m_musicVolume = 1.0f;
 			std::vector<SpawnPoint> m_spawnPoints;
 	};
 

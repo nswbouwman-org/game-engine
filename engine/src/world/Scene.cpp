@@ -160,6 +160,16 @@ namespace engine
 		return m_music;
 	}
 
+	void Scene::SetMusicVolume(float volume)
+	{
+		m_musicVolume = volume < 0.0f ? 0.0f : (volume > 1.0f ? 1.0f : volume);
+	}
+
+	float Scene::GetMusicVolume() const
+	{
+		return m_musicVolume;
+	}
+
 	void Scene::ClearSpawnPoints()
 	{
 		m_spawnPoints.clear();
