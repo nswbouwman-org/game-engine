@@ -131,7 +131,13 @@ package "Components" <<api>> {
     +SetBool(name : string, value : bool)
   }
   class "Tween (US10)" as Tween
-  class "ParticleEmitter (US101)" as ParticleEmitter
+  class ParticleEmitter {
+    +SetPreset(preset : ParticlePreset)
+    +Play()
+    +Stop()
+    +Emit(count : int)
+    +GetParticleCount() : int
+  }
   class "NavigationAgent (US13)" as NavigationAgent
   class "AIStateMachine (US13)" as AIStateMachine
 }
@@ -261,6 +267,7 @@ Animator .[norank].> Sprite : wisselt frame
 
 ' --- naar de interne laag: alleen via interfaces ---
 Sprite ..> IRenderFacade
+ParticleEmitter ..> IRenderFacade
 Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade

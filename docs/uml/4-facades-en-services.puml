@@ -1,6 +1,6 @@
 ' Diagram 4: hoe de engine bij de libraries komt.
 ' Elke library zit achter een facade-interface, zodat de implementatie vervangen kan worden.
-' Sprite, AudioSource, Rigidbody, NavigationAgent en LevelLoader gebruiken die interface. Ze roepen de library niet zelf aan.
+' Sprite, ParticleEmitter, AudioSource, Rigidbody, NavigationAgent en LevelLoader gebruiken die interface. Ze roepen de library niet zelf aan.
 @startuml 4-facades-en-services
 !include stijl.iuml
 skinparam linetype polyline
@@ -9,6 +9,7 @@ title Facades, ServiceLocator en EventQueue
 
 package "Publieke API (engine/include/engine)" <<api>> {
   class Sprite
+  class ParticleEmitter
   class Animator
   class Input {
     +{static} GetKey(key) : bool
@@ -103,6 +104,7 @@ package "Libraries" <<library>> {
 
 ' componenten gebruiken alleen interfaces
 Sprite ..> IRenderFacade
+ParticleEmitter ..> IRenderFacade : DrawRect
 Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade

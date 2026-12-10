@@ -47,6 +47,7 @@ and one class that calls the library:
 Components know only the interface (Dependency Inversion). For example `Sprite::OnRender` calls
 `IRenderFacade::DrawSprite` with a path and the Transform, and does not know that an `sf::Sprite` exists.
 Spritesheet animation (`Animator`, JSON clips, frame events) is documented in [ANIMATION.md](ANIMATION.md).
+Particle effects (`ParticleEmitter`: smoke, fire, explosion, rain, or your own settings) are documented in [PARTICLES.md](PARTICLES.md).
 Using a different library means writing a new implementation of the same interface.
 
 The library include belongs in that implementation, in `engine/src/facades`. `LevelLoader` and `SaveSystem` call `IJsonFacade`; only `JsonFacade` includes nlohmann-json. `KeyCode` is public, so it stays a plain enum and `InputFacade` maps the input library onto it.

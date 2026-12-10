@@ -2,9 +2,61 @@
 
 #include <string>
 
+#include <engine/components/ParticleEmitter.h>
+#include <engine/components/Sprite.h>
+#include <engine/world/Camera.h>
 #include <engine/world/SceneManager.h>
 
 #include "levels/CampaignProgress.h"
+#include "levels/LevelBounds.h"
+#include "scripts/ScreenTopFollow.h"
+
+namespace
+{
+
+	// Fire and smoke just to the right of wherever this level spawns the player.
+	void AddCampfire(engine::Scene& scene, engine::Point spawn)
+	{
+		auto* campfire = scene.CreateGameObject("Campfire");
+		campfire->GetTransform().position = { spawn.x + 180.0f, spawn.y + 30.0f };
+		// No picture. The sprite only pulls this object behind the player (sorting order 0).
+		campfire->AddComponent<engine::Sprite>()->sortingOrder = -1;
+
+		auto* fire = campfire->AddComponent<engine::ParticleEmitter>();
+		fire->SetPreset(engine::ParticlePreset::Fire);
+		fire->playOnStart = true;
+
+		auto* smoke = campfire->AddComponent<engine::ParticleEmitter>();
+		smoke->SetPreset(engine::ParticlePreset::Smoke);
+		smoke->playOnStart = true;
+	}
+
+	// Rain stuck to the top of the view. Local particles follow this object as it tracks the camera.
+	void AddStartRain(engine::Scene& scene, engine::Camera* camera)
+	{
+		auto* rain = scene.CreateGameObject("StartRain");
+		// Drawn after the world, so the streaks sit on top of the field and the player.
+		rain->AddComponent<engine::Sprite>()->sortingOrder = 50;
+		rain->AddComponent<ScreenTopFollow>();
+
+		auto* drops = rain->AddComponent<engine::ParticleEmitter>();
+		drops->SetPreset(engine::ParticlePreset::Rain);
+		drops->worldSpace = false;
+		// Long enough to cross the screen from the top edge. The preset dies halfway.
+		drops->lifetime = 2.6f;
+		drops->lifetimeVariance = 0.0f;
+		drops->maxParticles = 260;
+		drops->playOnStart = true;
+
+		if (camera != nullptr && camera->zoom > 0.0f)
+		{
+			const engine::Point center = camera->GetWorldPosition();
+			rain->GetTransform().position = { center.x, center.y - LevelBounds::ViewHalfY };
+			drops->shapeWidth = LevelBounds::ViewHalfX * 2.0f + 48.0f;
+		}
+	}
+
+} // namespace
 
 CampaignLevelScene::CampaignLevelScene(int number)
 	: m_number(number)
@@ -14,9 +66,17 @@ CampaignLevelScene::CampaignLevelScene(int number)
 void CampaignLevelScene::OnLoad()
 {
 	CampaignProgress::Visit(m_number);
-	SpawnPlayer();
+	engine::GameObject* player = SpawnPlayer();
 	LoadLevelFile("assets/levels/level" + std::to_string(m_number) + ".json");
 	OrderSprites();
+
+	// The level file has just moved the player to its spawn point.
+	if (player != nullptr)
+	{
+		AddCampfire(*this, player->GetWorldPosition());
+		if (m_number == 1)
+			AddStartRain(*this, GetMainCamera());
+	}
 
 	// Reaching the goal opens the win screen, which returns to the main menu.
 	if (engine::LevelTrigger* goal = MakeGoal())

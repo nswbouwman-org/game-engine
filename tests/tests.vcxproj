@@ -81,6 +81,8 @@
     <ClCompile Include="src\Clock_tests.cpp" />
     <ClCompile Include="src\HUD_tests.cpp" />
     <ClCompile Include="src\Animator_tests.cpp" />
+    <ClCompile Include="src\ParticleEmitter_tests.cpp" />
+    <ClCompile Include="..\engine\src\components\ParticleEmitter.cpp" />
     <!-- Alleen losse engine-bronnen: engine.lib trekt SFML en Box2D mee, en die zijn hier niet nodig. -->
     <ClCompile Include="..\engine\src\core\Clock.cpp" />
     <ClCompile Include="..\engine\src\components\Component.cpp" />
