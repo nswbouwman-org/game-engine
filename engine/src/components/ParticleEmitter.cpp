@@ -1,7 +1,7 @@
 #include "engine/components/ParticleEmitter.h"
 
-#include <algorithm>
 #include <cmath>
+#include <numbers>
 
 #include "engine/world/GameObject.h"
 #include "facades/IRenderFacade.h"
@@ -13,7 +13,7 @@ namespace engine
 	namespace
 	{
 
-		constexpr float Pi = 3.14159265f;
+		constexpr float Pi = static_cast<float>(std::numbers::pi);
 		constexpr float TwoPi = Pi * 2.0f;
 		constexpr float DegToRad = Pi / 180.0f;
 
