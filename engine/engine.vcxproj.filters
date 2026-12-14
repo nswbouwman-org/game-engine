@@ -270,6 +270,9 @@
     <ClInclude Include="include\engine\input\KeyNames.h">
       <Filter>include\engine\input</Filter>
     </ClInclude>
+    <ClInclude Include="src\input\ClickClaim.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
     <ClInclude Include="src\input\InputActions.h">
       <Filter>src\input</Filter>
     </ClInclude>

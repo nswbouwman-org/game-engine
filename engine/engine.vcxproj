@@ -111,6 +111,7 @@
     <ClInclude Include="src\facades\NavigationFacade.h" />
     <ClInclude Include="src\facades\PhysicsFacade.h" />
     <ClInclude Include="src\facades\RenderFacade.h" />
+    <ClInclude Include="src\input\ClickClaim.h" />
     <ClInclude Include="src\input\InputActions.h" />
     <ClInclude Include="src\navigation\NavigationSystem.h" />
     <ClInclude Include="src\platform\WindowIcon.h" />

@@ -11,6 +11,7 @@
 #include "engine/core/Point.h"
 #include "facades/IAudioFacade.h"
 #include "facades/IRenderFacade.h"
+#include "input/ClickClaim.h"
 #include "level/LevelLoadScope.h"
 #include "services/ServiceLocator.h"
 
@@ -368,6 +369,7 @@ namespace engine
 		}
 
 		// A scene that arrives this frame still gets its first OnStart and OnUpdate before the frame ends.
+		// The click already read this frame stays with the scene that was active during Update.
 		// A level installed behind the loading screen does not: its first update is the next frame (US07).
 		bool startTopScene = false;
 
@@ -452,6 +454,7 @@ namespace engine
 		if (startTopScene && !m_stack.empty())
 		{
 			m_catchingUp = true;
+			const ClickClaim claim;
 			m_stack.back()->Update(unscaledDeltaTime);
 			m_catchingUp = false;
 		}
