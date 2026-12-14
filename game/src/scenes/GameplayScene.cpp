@@ -12,7 +12,7 @@
 #include "scripts/PlayerController.h"
 #include "scripts/SceneSwitcher.h"
 
-std::string GameplayScene::s_levelPath = "assets/levels/forest.json";
+std::string GameplayScene::s_levelPath = "assets/levels/level1.json";
 
 void GameplayScene::SetLevelPath(const std::string& path)
 {

@@ -59,7 +59,14 @@
     <ClCompile Include="src\Level_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\FpsCounter_tests.cpp" />
+    <ClCompile Include="src\FpsCounter_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Scene_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
+    <ClCompile Include="..\engine\src\world\SceneManager.cpp" />
+    <ClCompile Include="..\engine\src\components\LevelTrigger.cpp" />
   </ItemGroup>
 </Project>

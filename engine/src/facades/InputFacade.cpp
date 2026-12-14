@@ -1,5 +1,7 @@
 #include "facades/InputFacade.h"
 
+#include "facades/LogicalScreen.h"
+
 #include <algorithm>
 #include <optional>
 
@@ -64,9 +66,10 @@ namespace engine
 				m_mousePosition = { static_cast<float>(moved->position.x), static_cast<float>(moved->position.y) };
 
 				// Copy: a listener may unregister itself while being notified.
+				const Point logical = GetMousePosition();
 				const std::vector<IMouseListener*> listeners = m_mouseListeners;
 				for (IMouseListener* listener : listeners)
-					listener->OnMouseMoved(m_mousePosition);
+					listener->OnMouseMoved(logical);
 			}
 			else if (event->is<sf::Event::FocusLost>())
 			{
@@ -80,6 +83,11 @@ namespace engine
 	bool InputFacade::IsCloseRequested() const
 	{
 		return m_isCloseRequested;
+	}
+
+	void InputFacade::RequestClose()
+	{
+		m_isCloseRequested = true;
 	}
 
 	bool InputFacade::IsKeyHeld(KeyCode key) const
@@ -114,7 +122,8 @@ namespace engine
 
 	Point InputFacade::GetMousePosition() const
 	{
-		return m_mousePosition;
+		const sf::Vector2u size = m_window.getSize();
+		return WindowToLogical(m_mousePosition, static_cast<float>(size.x), static_cast<float>(size.y));
 	}
 
 	void InputFacade::SetKey(KeyCode key, bool isDown)
@@ -209,6 +218,7 @@ namespace engine
 		case Key::Up: return KeyCode::Up;
 		case Key::Down: return KeyCode::Down;
 		case Key::LShift: return KeyCode::LShift;
+		case Key::RShift: return KeyCode::RShift;
 		case Key::LControl: return KeyCode::LControl;
 		case Key::LAlt: return KeyCode::LAlt;
 		case Key::PageUp: return KeyCode::PageUp;

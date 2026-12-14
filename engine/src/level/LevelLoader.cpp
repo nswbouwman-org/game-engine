@@ -1,5 +1,7 @@
 #include "engine/level/LevelLoader.h"
 
+#include "level/LevelLoadScope.h"
+
 #include <cmath>
 #include <exception>
 #include <filesystem>
@@ -398,6 +400,10 @@ namespace engine
 
 		void PlayLevelMusic(const Scene& scene)
 		{
+			// A background load (US02) must not touch SFML audio. SceneManager plays the track afterwards.
+			if (g_deferLevelMusic)
+				return;
+
 			IAudioFacade* audio = ServiceLocator::Get<IAudioFacade>();
 			if (audio == nullptr)
 				return;
@@ -405,7 +411,7 @@ namespace engine
 			if (scene.GetMusic().empty())
 				audio->StopMusic();
 			else
-				audio->PlayMusic(scene.GetMusic());
+				audio->PlayMusic(scene.GetMusic(), scene.GetMusicVolume());
 		}
 
 		bool NearlyEqual(float left, float right)

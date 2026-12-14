@@ -3,6 +3,8 @@
 #include <engine/input/Input.h>
 #include <engine/world/SceneManager.h>
 
+#include "levels/CampaignProgress.h"
+
 void LevelController::OnUpdate(float /*deltaTime*/)
 {
 	engine::SceneManager* scenes = GetScene()->GetSceneManager();
@@ -11,5 +13,12 @@ void LevelController::OnUpdate(float /*deltaTime*/)
 		scenes->ReloadLevel();
 
 	if (engine::Input::GetKeyDown(engine::KeyCode::N))
-		scenes->LoadNextLevel();
+	{
+		const int number = CampaignProgress::NumberFromName(scenes->GetCurrentLevelName());
+		CampaignProgress::Complete(number);
+		scenes->PushScene("Win");
+	}
+
+	if (engine::Input::GetKeyDown(engine::KeyCode::Escape))
+		scenes->PushScene("Pause");
 }

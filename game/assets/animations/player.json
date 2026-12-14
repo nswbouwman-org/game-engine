@@ -1,34 +1,42 @@
 {
   "sheet": {
-    "texture": "assets/sprites/soldier_red.png",
-    "frameWidth": 32,
-    "frameHeight": 32,
-    "columns": 24,
+    "texture": "assets/sprites/player/idle.png",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "columns": 12,
     "row": 0
   },
   "animations": {
     "Idle": {
       "startFrame": 0,
-      "frameCount": 1,
-      "fps": 1,
+      "frameCount": 4,
+      "fps": 6,
       "loop": true
     },
     "Walk": {
-      "startFrame": 1,
-      "frameCount": 4,
+      "texture": "assets/sprites/player/walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 6,
+      "startFrame": 0,
+      "frameCount": 6,
       "fps": 10,
       "loop": true,
       "events": [
-        { "frame": 2, "name": "Footstep" }
+        { "frame": 3, "name": "Footstep" }
       ]
     },
     "Attack": {
-      "startFrame": 5,
-      "frameCount": 4,
+      "texture": "assets/sprites/player/attack.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 8,
+      "startFrame": 0,
+      "frameCount": 6,
       "fps": 12,
       "loop": false,
       "events": [
-        { "frame": 3, "name": "Hit" }
+        { "frame": 4, "name": "Hit" }
       ]
     }
   },

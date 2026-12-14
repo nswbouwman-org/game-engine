@@ -15,7 +15,7 @@ namespace engine
 	{
 		public:
 			void PlayEffect(const std::string& path) override;
-			void PlayMusic(const std::string& path) override;
+			void PlayMusic(const std::string& path, float volume = 1.0f) override;
 			void PauseMusic() override;
 			void ResumeMusic() override;
 			void StopMusic() override;

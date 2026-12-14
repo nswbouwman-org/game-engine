@@ -22,6 +22,7 @@ namespace engine
 
 			void Poll() override;
 			bool IsCloseRequested() const override;
+			void RequestClose() override;
 
 			bool IsKeyHeld(KeyCode key) const override;
 			bool IsKeyPressed(KeyCode key) const override;

@@ -1,5 +1,7 @@
 #include "facades/AudioFacade.h"
 
+#include <algorithm>
+
 #include "engine/core/Logger.h"
 
 namespace engine
@@ -17,7 +19,7 @@ namespace engine
 		m_sounds.emplace_back(*buffer).play();
 	}
 
-	void AudioFacade::PlayMusic(const std::string& path)
+	void AudioFacade::PlayMusic(const std::string& path, float volume)
 	{
 		m_music.stop();
 		if (!m_music.openFromFile(path))
@@ -25,6 +27,7 @@ namespace engine
 			Logger::LogError("Music not found: " + path);
 			return;
 		}
+		m_music.setVolume(std::clamp(volume, 0.0f, 1.0f) * 100.0f);
 		m_music.setLooping(true);
 		m_music.play();
 	}

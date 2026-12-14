@@ -47,6 +47,7 @@
     <!-- F5 start in game/, zodat assets/... direct uit game/assets wordt gelezen.
          Een levelbestand aanpassen werkt dan zonder opnieuw te bouwen. -->
     <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+    <TargetName>Dungeon Fawler</TargetName>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemDefinitionGroup>
@@ -55,9 +56,17 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="src\scenes\Level1Scene.h" />
-    <ClInclude Include="src\scenes\Level2Scene.h" />
+    <ClInclude Include="src\levels\CampaignProgress.h" />
+    <ClInclude Include="src\levels\LevelBounds.h" />
+    <ClInclude Include="src\scenes\CampaignLevelScene.h" />
+    <ClInclude Include="src\scenes\LevelSelectScene.h" />
+    <ClInclude Include="src\scenes\WinScene.h" />
+    <ClInclude Include="src\scenes\JumpscareScene.h" />
+    <ClInclude Include="src\ui\Widgets.h" />
     <ClInclude Include="src\scenes\LevelScene.h" />
+    <ClInclude Include="src\scenes\PauseScene.h" />
+    <ClInclude Include="src\scenes\SettingsScene.h" />
+    <ClInclude Include="src\ui\PixelText.h" />
     <ClInclude Include="src\scripts\LevelController.h" />
     <ClInclude Include="src\scripts\ComponentDemoController.h" />
     <ClInclude Include="src\scenes\ComponentDemoScene.h" />
@@ -67,14 +76,20 @@
     <ClInclude Include="src\scripts\HudController.h" />
     <ClInclude Include="src\scripts\InputEventLogger.h" />
     <ClInclude Include="src\scripts\PlayerController.h" />
+    <ClInclude Include="src\scripts\VitalHud.h" />
     <ClInclude Include="src\scripts\Rotator.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\scenes\Level1Scene.cpp" />
-    <ClCompile Include="src\scenes\Level2Scene.cpp" />
+    <ClCompile Include="src\levels\CampaignProgress.cpp" />
+    <ClCompile Include="src\scenes\CampaignLevelScene.cpp" />
+    <ClCompile Include="src\scenes\LevelSelectScene.cpp" />
+    <ClCompile Include="src\scenes\WinScene.cpp" />
+    <ClCompile Include="src\scenes\JumpscareScene.cpp" />
     <ClCompile Include="src\scenes\LevelScene.cpp" />
+    <ClCompile Include="src\scenes\PauseScene.cpp" />
+    <ClCompile Include="src\scenes\SettingsScene.cpp" />
     <ClCompile Include="src\scripts\LevelController.cpp" />
     <ClCompile Include="src\scripts\ComponentDemoController.cpp" />
     <ClCompile Include="src\scenes\ComponentDemoScene.cpp" />
@@ -85,6 +100,7 @@
     <ClCompile Include="src\scripts\HudController.cpp" />
     <ClCompile Include="src\scripts\InputEventLogger.cpp" />
     <ClCompile Include="src\scripts\PlayerController.cpp" />
+    <ClCompile Include="src\scripts\VitalHud.cpp" />
     <ClCompile Include="src\scripts\Rotator.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
@@ -93,30 +109,125 @@
     <ResourceCompile Include="icon.rc" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="icon.ico" />
-    <None Include="assets\icon.png" />
-    <None Include="assets\levels\level1.json" />
-    <None Include="assets\levels\level2.json" />
-    <None Include="assets\input.json" />
     <None Include="assets\animations\player.json" />
     <None Include="assets\audio\.gitkeep" />
+    <None Include="assets\audio\adventure.mp3" />
+    <None Include="assets\audio\bright.ogg" />
+    <None Include="assets\audio\calm.mp3" />
+    <None Include="assets\audio\cave.ogg" />
+    <None Include="assets\audio\cave-theme.ogg" />
     <None Include="assets\audio\forest.mp3" />
+    <None Include="assets\audio\menu.wav" />
+    <None Include="assets\audio\menu-theme.ogg" />
+    <None Include="assets\audio\footstep.wav" />
+    <None Include="assets\audio\slash.wav" />
+    <None Include="assets\audio\victory.wav" />
+    <None Include="assets\audio\jumpscare.wav" />
+    <None Include="assets\audio\grove.ogg" />
     <None Include="assets\audio\rocks.ogg" />
+    <None Include="assets\audio\snow.ogg" />
+    <None Include="assets\audio\upbeat.ogg" />
     <None Include="assets\fonts\.gitkeep" />
     <None Include="assets\fonts\arial.ttf" />
+    <None Include="assets\icon.png" />
+    <None Include="assets\input.json" />
     <None Include="assets\levels\.gitkeep" />
-    <None Include="assets\levels\forest.json" />
-    <None Include="assets\levels\rocks.json" />
-    <None Include="assets\sprites\bush.bmp" />
-    <None Include="assets\sprites\flower.bmp" />
+    <None Include="assets\levels\level1.json" />
+    <None Include="assets\levels\level10.json" />
+    <None Include="assets\levels\level2.json" />
+    <None Include="assets\levels\level3.json" />
+    <None Include="assets\levels\level4.json" />
+    <None Include="assets\levels\level5.json" />
+    <None Include="assets\levels\level6.json" />
+    <None Include="assets\levels\level7.json" />
+    <None Include="assets\levels\level8.json" />
+    <None Include="assets\levels\level9.json" />
+    <None Include="assets\sprites\bush.png" />
+    <None Include="assets\sprites\bush_blue.png" />
+    <None Include="assets\sprites\details\detail_1.png" />
+    <None Include="assets\sprites\details\detail_2.png" />
+    <None Include="assets\sprites\details\detail_3.png" />
+    <None Include="assets\sprites\details\detail_4.png" />
+    <None Include="assets\sprites\details\detail_5.png" />
+    <None Include="assets\sprites\details\detail_6.png" />
+    <None Include="assets\sprites\details\detail_7.png" />
+    <None Include="assets\sprites\details\detail_8.png" />
+    <None Include="assets\sprites\flower.png" />
     <None Include="assets\sprites\logo.png" />
-    <None Include="assets\sprites\player.bmp" />
-    <None Include="assets\sprites\player.png" />
-    <None Include="assets\sprites\rock.bmp" />
+    <None Include="assets\sprites\player\attack.png" />
+    <None Include="assets\sprites\player\idle.png" />
+    <None Include="assets\sprites\player\walk.png" />
     <None Include="assets\sprites\rock.png" />
-    <None Include="assets\sprites\soldier_red.png" />
-    <None Include="assets\sprites\stump.bmp" />
-    <None Include="assets\sprites\tree.bmp" />
+    <None Include="assets\sprites\rock_dark.png" />
+    <None Include="assets\sprites\rock_flat.png" />
+    <None Include="assets\sprites\cactus_1.png" />
+    <None Include="assets\sprites\cactus_2.png" />
+    <None Include="assets\sprites\cactus_3.png" />
+    <None Include="assets\sprites\sand_ruin.png" />
+    <None Include="assets\sprites\stump.png" />
+    <None Include="assets\sprites\tiles\dirt.png" />
+    <None Include="assets\sprites\tiles\grass.png" />
+    <None Include="assets\sprites\tiles\grass_dark.png" />
+    <None Include="assets\sprites\tiles\grass_field.png" />
+    <None Include="assets\sprites\tree.png" />
+    <None Include="assets\sprites\tree_autumn.png" />
+    <None Include="assets\sprites\tree_burned.png" />
+    <None Include="assets\sprites\tree_flower.png" />
+    <None Include="assets\sprites\tree_fruit.png" />
+    <None Include="assets\sprites\tree_moss.png" />
+    <None Include="assets\sprites\tree_palm.png" />
+    <None Include="assets\sprites\tree_snow.png" />
+    <None Include="assets\sprites\ui\button_blank.png" />
+    <None Include="assets\sprites\ui\button_wide.png" />
+    <None Include="assets\sprites\ui\button_levels.png" />
+    <None Include="assets\sprites\ui\button_quit.png" />
+    <None Include="assets\sprites\ui\button_menu.png" />
+    <None Include="assets\sprites\ui\button_back.png" />
+    <None Include="assets\sprites\ui\level_panel.png" />
+    <None Include="assets\sprites\ui\stats.png" />
+    <None Include="assets\sprites\ui\font_plain.png" />
+    <None Include="assets\sprites\ui\font_heading.png" />
+    <None Include="assets\sprites\ui\font_title.png" />
+    <None Include="assets\sprites\ui\font_soft.png" />
+    <None Include="assets\sprites\ui\font_white.png" />
+    <None Include="assets\sprites\ui\font_body.png" />
+    <None Include="assets\sprites\ui\arrow_prev.png" />
+    <None Include="assets\sprites\ui\arrow_prev_disabled.png" />
+    <None Include="assets\sprites\ui\arrow_next_disabled.png" />
+    <None Include="assets\sprites\ui\button_settings.png" />
+    <None Include="assets\sprites\ui\door.png" />
+    <None Include="assets\sprites\ui\door_locked.png" />
+    <None Include="assets\sprites\ui\door_stars.png" />
+    <None Include="assets\sprites\ui\door_arrow.png" />
+    <None Include="assets\sprites\ui\door_lock.png" />
+    <None Include="assets\sprites\ui\circle_dark.png" />
+    <None Include="assets\sprites\ui\arrow_next.png" />
+    <None Include="assets\sprites\ui\level_menu.png" />
+    <None Include="assets\sprites\ui\jumpscare_1.png" />
+    <None Include="assets\sprites\ui\jumpscare_2.png" />
+    <None Include="assets\sprites\ui\jumpscare_3.png" />
+    <None Include="assets\sprites\ui\button_start.png" />
+    <None Include="assets\sprites\ui\button_start_pressed.png" />
+    <None Include="assets\sprites\ui\button_load.png" />
+    <None Include="assets\sprites\ui\button_load_pressed.png" />
+    <None Include="assets\sprites\ui\character_panel.png" />
+    <None Include="assets\sprites\ui\menu_background.png" />
+    <None Include="assets\sprites\ui\button_restart.png" />
+    <None Include="assets\sprites\ui\button_resume.png" />
+    <None Include="assets\sprites\ui\number_1.png" />
+    <None Include="assets\sprites\ui\number_10.png" />
+    <None Include="assets\sprites\ui\number_2.png" />
+    <None Include="assets\sprites\ui\number_3.png" />
+    <None Include="assets\sprites\ui\number_4.png" />
+    <None Include="assets\sprites\ui\number_5.png" />
+    <None Include="assets\sprites\ui\number_6.png" />
+    <None Include="assets\sprites\ui\number_7.png" />
+    <None Include="assets\sprites\ui\number_8.png" />
+    <None Include="assets\sprites\ui\number_9.png" />
+    <None Include="assets\sprites\ui\panel.png" />
+    <None Include="assets\sprites\ui\panel_empty.png" />
+    <None Include="assets\sprites\ui\win.png" />
+    <None Include="icon.ico" />
   </ItemGroup>
   <ItemGroup>
     <!-- Bouwt eerst de engine en linkt engine.lib automatisch. -->
@@ -133,7 +244,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup>
     <PostBuildEvent>
-      <!-- Assets naast game.exe zetten, zodat de exe ook los te starten is. -->
+      <!-- Assets naast de exe zetten, zodat die ook los te starten is. -->
       <Command>xcopy "$(ProjectDir)assets" "$(OutDir)assets\" /E /I /Y /D /Q &gt; nul</Command>
       <Message>Assets kopiëren naar $(OutDir)assets</Message>
     </PostBuildEvent>

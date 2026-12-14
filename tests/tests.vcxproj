@@ -92,6 +92,7 @@
     <ClCompile Include="..\engine\src\components\LevelTrigger.cpp" />
     <ClCompile Include="src\Input_tests.cpp" />
     <ClCompile Include="src\Level_tests.cpp" />
+    <ClCompile Include="src\Scene_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

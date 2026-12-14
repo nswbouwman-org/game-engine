@@ -47,7 +47,7 @@ package "Intern (engine/src)" <<intern>> {
   }
   interface IAudioFacade <<intern>> {
     +PlayEffect(path : string)
-    +PlayMusic(path : string)
+    +PlayMusic(path : string, volume : float)
     +PauseMusic()
     +ResumeMusic()
     +StopMusic()

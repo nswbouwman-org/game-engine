@@ -49,6 +49,8 @@ namespace engine
 			const sf::Font* GetFont(const std::string& path);
 			static sf::Color ToSfml(Color color);
 
+			sf::FloatRect LogicalViewportRect() const;
+
 			sf::RenderWindow m_window;
 			WindowIcon m_windowIcon;
 			std::unordered_map<std::string, sf::Texture> m_textures;

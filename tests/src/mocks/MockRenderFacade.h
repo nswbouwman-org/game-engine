@@ -25,6 +25,7 @@ namespace test
 			engine::Point windowSize{ 1280.0f, 720.0f };
 			std::vector<DrawnRect> rects;
 			std::vector<std::string> texts;
+			std::vector<std::string> sprites;
 
 			void BeginFrame(engine::Color /*clearColor*/) override {}
 			void EndFrame() override {}
@@ -34,9 +35,10 @@ namespace test
 
 			engine::Point GetWindowSize() const override { return windowSize; }
 
-			void DrawSprite(const std::string& /*texturePath*/, engine::Point /*position*/, float /*rotation*/,
+			void DrawSprite(const std::string& texturePath, engine::Point /*position*/, float /*rotation*/,
 				engine::Point /*scale*/, engine::Color /*tint*/, engine::IntRect /*sourceRect*/) override
 			{
+				sprites.push_back(texturePath);
 			}
 
 			void DrawText(const std::string& text, const std::string& /*fontPath*/, unsigned /*size*/,

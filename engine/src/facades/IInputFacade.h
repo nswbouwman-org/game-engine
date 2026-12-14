@@ -17,6 +17,7 @@ namespace engine
 			// Reads all window events. Engine calls this once per frame.
 			virtual void Poll() = 0;
 			virtual bool IsCloseRequested() const = 0;
+			virtual void RequestClose() = 0;
 
 			virtual bool IsKeyHeld(KeyCode key) const = 0;
 			virtual bool IsKeyPressed(KeyCode key) const = 0;  // pressed this frame

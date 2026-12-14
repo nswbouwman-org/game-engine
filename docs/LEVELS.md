@@ -33,7 +33,7 @@ void Level1Scene::OnLoad()
 | --- | --- |
 | Next level at the goal | `LevelTrigger` on the goal object. The target (tag `Player`) inside its area starts `LoadNextLevel()`, or `nextLevel`, or runs `onReached` |
 | Designated objects persist | `GameObject::persistent = true`. The object and its children (and the main camera if it is a child) move to the next level and do not get `OnStart` again |
-| Loading screen | `SceneManager::Render` draws a loading screen while a level is pending. The old level stands still behind it and stays at least `SetLoadingScreenDuration` seconds (0.5 by default, real time) |
+| Loading screen | `SceneManager::Render` draws a loading screen while a level is pending. The old level stands still behind it and the screen stays at least `SetLoadingScreenDuration` seconds (0.5 by default, real time). The next level is built on a background thread while the screen keeps moving (US02) |
 
 ## Good to know
 
@@ -47,6 +47,7 @@ void Level1Scene::OnLoad()
 
 ## Validation app
 
-The menu button "Levels" (or key `4`) starts Level1. The levels are the files `game/assets/levels/level1.json` and
-`level2.json` (US01): objects, hierarchy, background, music and the spawn point of the player. In a level: `R` restarts, `N` skips to the next level (cheat for the demo), `Esc` goes to the menu,
-walking to the green stone starts the next level. In Level2 the stone goes back to the menu.
+**Start** on the menu opens Level 1. **Load** stays in the menu but is hidden until `ShowSaveLoadButtons` in `game/src/ui/Widgets.h` is turned on. **Settings** lists the controls; pause has the same screen. There are ten levels, `game/assets/levels/level1.json` through `level10.json`. Levels 6 through 10 are off in `CampaignProgress::Enabled`, so the level list does not show them.
+In a level: `Shift` sprints, `R` restarts, `N` opens a win screen over the level, `Esc` opens a pause menu (the level stays loaded) and `Esc` again closes it. Health and sprint share the two slots of one frame in the corner. The ground is the scene background color. Levels 6 and 7 are stone valleys, level 9 is a desert.
+Pause has Resume, Restart, Levels, Settings and Menu. The level list is pages of doors. A finished level has stars, an open level has an arrow, a locked level has a lock, and a circle with no level is dark. Level 1 is always open. Finishing a level opens the next one.
+The win screen has Again (restart this level) and Next (back to the main menu). Reaching the goal opens that same screen. Close and `Esc` on the win screen also return to the main menu. Pause **Menu** returns to the main menu and locks every level except level 1. A larger window scales the 1280×720 picture. The program is `Dungeon Fawler.exe`.
