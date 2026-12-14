@@ -15,44 +15,42 @@ void PauseScene::OnLoad()
 		engine::UIAnchor::Center, nullptr, PixelFont::Heading);
 
 	auto* resume =
-		MakeButton(*this, "ResumeButton", "assets/sprites/ui/button_resume.png", 56, 12, 0.0f, -136.0f, 200.0f, 36.0f);
+		MakeButton(*this, "ResumeButton", "assets/sprites/ui/button_resume.png", 56, 12, 0.0f, -106.0f, 200.0f, 36.0f);
 	resume->onClick = [this]()
 	{
 		GetSceneManager()->PopScene();
 	};
 
 	auto* restart =
-		MakeButton(*this, "RestartButton", "assets/sprites/ui/button_restart.png", 56, 12, 0.0f, -84.0f, 200.0f, 36.0f);
+		MakeButton(*this, "RestartButton", "assets/sprites/ui/button_restart.png", 56, 12, 0.0f, -54.0f, 200.0f, 36.0f);
 	restart->onClick = [this]()
 	{
 		GetSceneManager()->ReloadLevel();
 	};
 
 	auto* save =
-		MakeButton(*this, "SaveButton", "assets/sprites/ui/button_wide.png", 128, 12, 0.0f, -32.0f, 200.0f, 36.0f);
-	DrawPixelText(*this, "SaveButtonText", "SAVE", 0.0f, -32.0f, 3.0f, { 1.0f, 1.0f, 1.0f, 1.0f },
-		engine::UIAnchor::Center, nullptr, PixelFont::White);
+		MakeButton(*this, "SaveButton", "assets/sprites/ui/button_save.png", 56, 12, 0.0f, -2.0f, 200.0f, 36.0f);
 	save->onClick = [this]()
 	{
 		SaveSlotScene::Open(*GetSceneManager(), SaveSlotMode::SaveGame);
 	};
 
 	auto* levels =
-		MakeButton(*this, "LevelsButton", "assets/sprites/ui/button_levels.png", 56, 12, 0.0f, 20.0f, 200.0f, 36.0f);
+		MakeButton(*this, "LevelsButton", "assets/sprites/ui/button_levels.png", 56, 12, 0.0f, 50.0f, 200.0f, 36.0f);
 	levels->onClick = [this]()
 	{
 		GetSceneManager()->PushScene("Levels");
 	};
 
 	auto* settings = MakeButton(
-		*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 72.0f, 200.0f, 36.0f);
+		*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 102.0f, 200.0f, 36.0f);
 	settings->onClick = [this]()
 	{
 		GetSceneManager()->PushScene("Settings");
 	};
 
 	auto* quit =
-		MakeButton(*this, "MenuButton", "assets/sprites/ui/button_menu.png", 56, 12, 0.0f, 124.0f, 200.0f, 36.0f);
+		MakeButton(*this, "MenuButton", "assets/sprites/ui/button_menu.png", 56, 12, 0.0f, 154.0f, 200.0f, 36.0f);
 	quit->onClick = [this]()
 	{
 		GetSceneManager()->LoadScene("Menu");

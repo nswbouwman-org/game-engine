@@ -432,6 +432,18 @@
     <None Include="assets\sprites\ui\button_back.png">
       <Filter>assets\sprites\ui</Filter>
     </None>
+    <None Include="assets\sprites\ui\button_save.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_replace.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\percent.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\pixel.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
     <None Include="assets\sprites\ui\level_panel.png">
       <Filter>assets\sprites\ui</Filter>
     </None>
@@ -504,13 +516,7 @@
     <None Include="assets\sprites\ui\button_start.png">
       <Filter>assets\sprites\ui</Filter>
     </None>
-    <None Include="assets\sprites\ui\button_start_pressed.png">
-      <Filter>assets\sprites\ui</Filter>
-    </None>
     <None Include="assets\sprites\ui\button_load.png">
-      <Filter>assets\sprites\ui</Filter>
-    </None>
-    <None Include="assets\sprites\ui\button_load_pressed.png">
       <Filter>assets\sprites\ui</Filter>
     </None>
     <None Include="assets\sprites\ui\character_panel.png">
