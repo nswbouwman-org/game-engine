@@ -13,6 +13,9 @@ namespace engine
 			// Step 3 of the game loop: OnStart (first time) and OnUpdate on every component.
 			static void Update(Scene& scene, float deltaTime = 0.016f) { scene.Update(deltaTime); }
 
+			// Step 6 of the game loop: draw the scene through the render facade.
+			static void Render(Scene& scene) { scene.Render(); }
+
 			// Step 7 of the game loop: clean up what was removed or destroyed during the frame.
 			static void EndFrame(Scene& scene) { scene.RemoveDestroyedObjects(); }
 	};

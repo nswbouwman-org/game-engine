@@ -33,6 +33,10 @@
     <ClCompile Include="src\Animator_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\ParticleEmitter_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\engine\src\components\ParticleEmitter.cpp" />
     <ClCompile Include="..\engine\src\core\Clock.cpp" />
     <ClCompile Include="..\engine\src\core\Logger.cpp" />
     <ClCompile Include="..\engine\src\components\Component.cpp" />
