@@ -65,6 +65,7 @@
     <ClInclude Include="src\ui\Widgets.h" />
     <ClInclude Include="src\scenes\LevelScene.h" />
     <ClInclude Include="src\scenes\PauseScene.h" />
+    <ClInclude Include="src\scenes\SaveSlotScene.h" />
     <ClInclude Include="src\scenes\SettingsScene.h" />
     <ClInclude Include="src\ui\PixelText.h" />
     <ClInclude Include="src\scripts\LevelController.h" />
@@ -90,6 +91,7 @@
     <ClCompile Include="src\scenes\JumpscareScene.cpp" />
     <ClCompile Include="src\scenes\LevelScene.cpp" />
     <ClCompile Include="src\scenes\PauseScene.cpp" />
+    <ClCompile Include="src\scenes\SaveSlotScene.cpp" />
     <ClCompile Include="src\scenes\SettingsScene.cpp" />
     <ClCompile Include="src\scripts\LevelController.cpp" />
     <ClCompile Include="src\scripts\ComponentDemoController.cpp" />

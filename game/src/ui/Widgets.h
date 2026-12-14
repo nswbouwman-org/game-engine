@@ -6,10 +6,6 @@
 #include <engine/ui/Image.h>
 #include <engine/world/Scene.h>
 
-// Unfinished save and load. Set this to true to show those buttons again.
-// Leave their positions alone, so the menu keeps the empty gap.
-inline constexpr bool ShowSaveLoadButtons = false;
-
 // Screen-space widgets. offsetX and offsetY are the center of the widget relative to the
 // window center, so the group stays in the middle when the window changes size.
 inline engine::Button* MakeButton(engine::Scene& scene, const std::string& name, const std::string& texture,

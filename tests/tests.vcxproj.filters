@@ -59,6 +59,12 @@
     </ClCompile>
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveData.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveDocument.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveSystem.cpp" />
+    <ClCompile Include="src\SaveSystem_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
     <ClCompile Include="src\Level_tests.cpp">
       <Filter>src</Filter>

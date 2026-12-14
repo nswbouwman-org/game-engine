@@ -5,6 +5,7 @@
 #include <engine/ui/Image.h>
 #include <engine/world/SceneManager.h>
 
+#include "scenes/SaveSlotScene.h"
 #include "ui/PixelText.h"
 #include "ui/Widgets.h"
 
@@ -37,24 +38,29 @@ void MenuScene::OnLoad()
 	DrawPixelText(*this, "MenuLabel", "MENU", 0.0f, -69.0f, 4.0f, keepSheet, engine::UIAnchor::Center, nullptr,
 		PixelFont::Heading);
 
-	auto* start = MakeButton(*this, "StartButton", "assets/sprites/ui/button_start.png", 56, 12, 0.0f, -10.0f, 224.0f, 48.0f);
+	auto* start =
+		MakeButton(*this, "StartButton", "assets/sprites/ui/button_start.png", 56, 12, 0.0f, -10.0f, 224.0f, 48.0f);
 	start->onClick = [this]()
 	{
-		GetSceneManager()->LoadLevel("Level1");
+		SaveSlotScene::Open(*GetSceneManager(), SaveSlotMode::NewGame);
 	};
 
-	// Load does not open a save yet. It stays in this slot so the gap remains while it is hidden.
-	auto* load = MakeButton(*this, "LoadButton", "assets/sprites/ui/button_load.png", 56, 12, 0.0f, 54.0f, 224.0f, 48.0f);
-	load->active = ShowSaveLoadButtons;
+	auto* load =
+		MakeButton(*this, "LoadButton", "assets/sprites/ui/button_load.png", 56, 12, 0.0f, 54.0f, 224.0f, 48.0f);
+	load->onClick = [this]()
+	{
+		SaveSlotScene::Open(*GetSceneManager(), SaveSlotMode::LoadGame);
+	};
 
-	auto* settings = MakeButton(*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 118.0f,
-		224.0f, 48.0f);
+	auto* settings = MakeButton(
+		*this, "SettingsButton", "assets/sprites/ui/button_settings.png", 56, 12, 0.0f, 118.0f, 224.0f, 48.0f);
 	settings->onClick = [this]()
 	{
 		GetSceneManager()->PushScene("Settings");
 	};
 
-	auto* quit = MakeButton(*this, "QuitButton", "assets/sprites/ui/button_quit.png", 56, 12, 0.0f, 182.0f, 224.0f, 48.0f);
+	auto* quit =
+		MakeButton(*this, "QuitButton", "assets/sprites/ui/button_quit.png", 56, 12, 0.0f, 182.0f, 224.0f, 48.0f);
 	quit->onClick = []()
 	{
 		engine::Input::RequestQuit();

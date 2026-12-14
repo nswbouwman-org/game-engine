@@ -120,6 +120,9 @@
     <ClInclude Include="src\scenes\PauseScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
+    <ClInclude Include="src\scenes\SaveSlotScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
     <ClInclude Include="src\scenes\SettingsScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
@@ -186,6 +189,9 @@
       <Filter>src\scenes</Filter>
     </ClCompile>
     <ClCompile Include="src\scenes\CampaignLevelScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\SaveSlotScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
     <ClCompile Include="src\scenes\SettingsScene.cpp">
