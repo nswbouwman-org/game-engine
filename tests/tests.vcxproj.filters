@@ -9,6 +9,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\mocks\MockNavigationFacade.h">
+      <Filter>src\mocks</Filter>
+    </ClInclude>
     <ClInclude Include="src\mocks\MockRenderFacade.h">
       <Filter>src\mocks</Filter>
     </ClInclude>
@@ -24,6 +27,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\AI_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\Clock_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>

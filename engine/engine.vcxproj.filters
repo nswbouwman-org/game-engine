@@ -81,6 +81,9 @@
     <ClInclude Include="include\engine\ai\AIStateMachine.h">
       <Filter>include\engine\ai</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\ai\Navigation.h">
+      <Filter>include\engine\ai</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\ai\NavigationAgent.h">
       <Filter>include\engine\ai</Filter>
     </ClInclude>
@@ -270,6 +273,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
+      <Filter>src\ai</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ai\Navigation.cpp">
       <Filter>src\ai</Filter>
     </ClCompile>
     <ClCompile Include="src\ai\NavigationAgent.cpp">

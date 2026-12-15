@@ -58,6 +58,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\MockNavigationFacade.h" />
     <ClInclude Include="src\mocks\SceneManagerTestAccess.h" />
     <ClInclude Include="src\mocks\SceneTestAccess.h" />
     <ClInclude Include="src\mocks\MockRenderFacade.h" />
@@ -95,6 +96,11 @@
     <ClCompile Include="src\Input_tests.cpp" />
     <ClCompile Include="src\Level_tests.cpp" />
     <ClCompile Include="src\Scene_tests.cpp" />
+    <ClCompile Include="..\engine\src\ai\AIStateMachine.cpp" />
+    <ClCompile Include="..\engine\src\ai\Navigation.cpp" />
+    <ClCompile Include="..\engine\src\ai\NavigationAgent.cpp" />
+    <ClCompile Include="..\engine\src\core\DebugDraw.cpp" />
+    <ClCompile Include="src\AI_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

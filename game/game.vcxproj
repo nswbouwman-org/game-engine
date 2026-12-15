@@ -58,6 +58,7 @@
   <ItemGroup>
     <ClInclude Include="src\levels\CampaignProgress.h" />
     <ClInclude Include="src\levels\LevelBounds.h" />
+    <ClInclude Include="src\scenes\AiTestScene.h" />
     <ClInclude Include="src\scenes\CampaignLevelScene.h" />
     <ClInclude Include="src\scenes\LevelSelectScene.h" />
     <ClInclude Include="src\scenes\WinScene.h" />
@@ -78,12 +79,14 @@
     <ClInclude Include="src\scripts\PlayerController.h" />
     <ClInclude Include="src\scripts\VitalHud.h" />
     <ClInclude Include="src\scripts\Rotator.h" />
+    <ClInclude Include="src\scripts\GuardController.h" />
     <ClInclude Include="src\scripts\ScreenTopFollow.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\levels\CampaignProgress.cpp" />
+    <ClCompile Include="src\scenes\AiTestScene.cpp" />
     <ClCompile Include="src\scenes\CampaignLevelScene.cpp" />
     <ClCompile Include="src\scenes\LevelSelectScene.cpp" />
     <ClCompile Include="src\scenes\WinScene.cpp" />
@@ -103,6 +106,7 @@
     <ClCompile Include="src\scripts\PlayerController.cpp" />
     <ClCompile Include="src\scripts\VitalHud.cpp" />
     <ClCompile Include="src\scripts\Rotator.cpp" />
+    <ClCompile Include="src\scripts\GuardController.cpp" />
     <ClCompile Include="src\scripts\ScreenTopFollow.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
@@ -111,6 +115,7 @@
     <ResourceCompile Include="icon.rc" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\ai\guard.json" />
     <None Include="assets\animations\player.json" />
     <None Include="assets\audio\.gitkeep" />
     <None Include="assets\audio\adventure.mp3" />

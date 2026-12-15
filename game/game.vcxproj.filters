@@ -19,6 +19,9 @@
     <Filter Include="assets">
       <UniqueIdentifier>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</UniqueIdentifier>
     </Filter>
+    <Filter Include="assets\ai">
+      <UniqueIdentifier>{5D8E2B4F-9A61-4C37-8F2E-1B6D3A9C7E50}</UniqueIdentifier>
+    </Filter>
     <Filter Include="assets\animations">
       <UniqueIdentifier>{B2C3D4E5-F6A7-8901-BCDE-F12345678901}</UniqueIdentifier>
     </Filter>
@@ -72,6 +75,9 @@
     <ClInclude Include="src\scripts\Rotator.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\GuardController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
     <ClInclude Include="src\scripts\ScreenTopFollow.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
@@ -114,6 +120,9 @@
     <ClInclude Include="src\scenes\JumpscareScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
+    <ClInclude Include="src\scenes\AiTestScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
     <ClInclude Include="src\scenes\CampaignLevelScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
@@ -152,6 +161,9 @@
     <ClCompile Include="src\scripts\Rotator.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
+    <ClCompile Include="src\scripts\GuardController.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
     <ClCompile Include="src\scripts\ScreenTopFollow.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
@@ -185,6 +197,9 @@
     <ClCompile Include="src\scenes\JumpscareScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
+    <ClCompile Include="src\scenes\AiTestScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
     <ClCompile Include="src\scenes\CampaignLevelScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
@@ -204,6 +219,9 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\ai\guard.json">
+      <Filter>assets\ai</Filter>
+    </None>
     <None Include="assets\animations\player.json">
       <Filter>assets\animations</Filter>
     </None>
