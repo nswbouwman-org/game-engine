@@ -183,6 +183,9 @@
     <ClInclude Include="include\engine\level\SpawnPoint.h">
       <Filter>include\engine\level</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\save\SaveData.h">
+      <Filter>include\engine\save</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\save\SaveSystem.h">
       <Filter>include\engine\save</Filter>
     </ClInclude>
@@ -234,6 +237,12 @@
     <ClInclude Include="src\facades\IJsonFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
+    <ClInclude Include="src\save\SaveDocument.h">
+      <Filter>src\save</Filter>
+    </ClInclude>
+    <ClInclude Include="src\save\SaveRecords.h">
+      <Filter>src\save</Filter>
+    </ClInclude>
     <ClInclude Include="src\facades\INavigationFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
@@ -269,6 +278,9 @@
     </ClInclude>
     <ClInclude Include="include\engine\input\KeyNames.h">
       <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input\ClickClaim.h">
+      <Filter>src\input</Filter>
     </ClInclude>
     <ClInclude Include="src\input\InputActions.h">
       <Filter>src\input</Filter>
@@ -358,6 +370,12 @@
     </ClCompile>
     <ClCompile Include="src\platform\WindowIcon.cpp">
       <Filter>src\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="src\save\SaveData.cpp">
+      <Filter>src\save</Filter>
+    </ClCompile>
+    <ClCompile Include="src\save\SaveDocument.cpp">
+      <Filter>src\save</Filter>
     </ClCompile>
     <ClCompile Include="src\save\SaveSystem.cpp">
       <Filter>src\save</Filter>

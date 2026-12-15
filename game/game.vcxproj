@@ -65,6 +65,7 @@
     <ClInclude Include="src\ui\Widgets.h" />
     <ClInclude Include="src\scenes\LevelScene.h" />
     <ClInclude Include="src\scenes\PauseScene.h" />
+    <ClInclude Include="src\scenes\SaveSlotScene.h" />
     <ClInclude Include="src\scenes\SettingsScene.h" />
     <ClInclude Include="src\ui\PixelText.h" />
     <ClInclude Include="src\scripts\LevelController.h" />
@@ -90,6 +91,7 @@
     <ClCompile Include="src\scenes\JumpscareScene.cpp" />
     <ClCompile Include="src\scenes\LevelScene.cpp" />
     <ClCompile Include="src\scenes\PauseScene.cpp" />
+    <ClCompile Include="src\scenes\SaveSlotScene.cpp" />
     <ClCompile Include="src\scenes\SettingsScene.cpp" />
     <ClCompile Include="src\scripts\LevelController.cpp" />
     <ClCompile Include="src\scripts\ComponentDemoController.cpp" />
@@ -185,6 +187,10 @@
     <None Include="assets\sprites\ui\button_quit.png" />
     <None Include="assets\sprites\ui\button_menu.png" />
     <None Include="assets\sprites\ui\button_back.png" />
+    <None Include="assets\sprites\ui\button_save.png" />
+    <None Include="assets\sprites\ui\button_replace.png" />
+    <None Include="assets\sprites\ui\percent.png" />
+    <None Include="assets\sprites\ui\pixel.png" />
     <None Include="assets\sprites\ui\level_panel.png" />
     <None Include="assets\sprites\ui\stats.png" />
     <None Include="assets\sprites\ui\font_plain.png" />
@@ -209,9 +215,7 @@
     <None Include="assets\sprites\ui\jumpscare_2.png" />
     <None Include="assets\sprites\ui\jumpscare_3.png" />
     <None Include="assets\sprites\ui\button_start.png" />
-    <None Include="assets\sprites\ui\button_start_pressed.png" />
     <None Include="assets\sprites\ui\button_load.png" />
-    <None Include="assets\sprites\ui\button_load_pressed.png" />
     <None Include="assets\sprites\ui\character_panel.png" />
     <None Include="assets\sprites\ui\menu_background.png" />
     <None Include="assets\sprites\ui\button_restart.png" />

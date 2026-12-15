@@ -17,6 +17,7 @@
 #include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
 #include "scenes/PauseScene.h"
+#include "scenes/SaveSlotScene.h"
 #include "scenes/SettingsScene.h"
 #include "scenes/WinScene.h"
 
@@ -44,6 +45,7 @@ int main()
 	scenes.RegisterScene<WinScene>("Win");
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
+	scenes.RegisterScene<SaveSlotScene>("Saves");
 
 	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.
 	constexpr int levelCount = 10;

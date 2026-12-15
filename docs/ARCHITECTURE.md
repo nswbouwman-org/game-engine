@@ -143,6 +143,27 @@ A region is one JSON file. `LevelLoader::Load` adds its objects to a scene: name
 
 The placeholder character and prop sprites are BMP files, which have no alpha channel. Their empty pixels are pure magenta, `(255, 0, 255)`. `RenderFacade` turns that color transparent while loading the texture. PNG sprites, such as the menu logo, already carry a real alpha channel and are left alone.
 
+## Saves (US11)
+
+A save is a named slot for progress, statistics, unlocks and achievements. `SaveData` holds the values. `SaveSystem` only reads and writes a slot file into a `SaveData` you pass in, so two slots can be open at the same time. A getter returns its fallback when the key is missing or holds another type, so an integer and a fractional number stay distinct.
+
+A missing file is a new empty `SaveData` and `Load` returns true. It does not create the file. A broken file, an unknown version or a value that does not match its type is logged with the path and the reason, and that `SaveData` stays as it was.
+
+The directory defaults to `saves`. `SetDirectory` points tests and tools somewhere else. A slot name is 1 to 64 letters, digits, `_` or `-`, so a slot cannot leave that directory. The file is `<directory>/<slot>.json`.
+
+Version 1 stores an `entries` list. Each entry has a `key`, a `type` (`int`, `number`, `string`, `bool`, `intList`, `numberList` or `stringList`) and a `value`. An empty list keeps its type. The internal `SaveDocument` helper reads and writes that schema through `IJsonFacade`. Only `JsonFacade` includes nlohmann-json.
+
+The validation game has three slots, `saves/slot1.json` through `slot3.json`. **Start** picks a slot and begins level 1. **Load** continues a filled slot. **Save** on the pause screen writes the current progress into one of the three. **Menu** leaves those files on disk.
+
+```cpp
+SaveData progress;
+SaveSystem::Load("slot1", progress);
+progress.SetInt("level", 3);
+progress.SetStringList("achievements", { "firstSteps" });
+if (!SaveSystem::Save("slot1", progress))
+    Logger::LogError("the save failed");
+```
+
 ## Extending the engine
 
 **New component**

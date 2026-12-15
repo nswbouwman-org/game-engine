@@ -1,6 +1,6 @@
 ' Diagram 4: hoe de engine bij de libraries komt.
 ' Elke library zit achter een facade-interface, zodat de implementatie vervangen kan worden.
-' Sprite, ParticleEmitter, AudioSource, Rigidbody, NavigationAgent en LevelLoader gebruiken die interface. Ze roepen de library niet zelf aan.
+' Sprite, ParticleEmitter, AudioSource, Rigidbody, NavigationAgent, LevelLoader en SaveSystem gebruiken die interface. Ze roepen de library niet zelf aan.
 @startuml 4-facades-en-services
 !include stijl.iuml
 skinparam linetype polyline
@@ -28,6 +28,16 @@ package "Publieke API (engine/include/engine)" <<api>> {
   class LevelLoader {
     +{static} Load(scene, path) : bool
     +{static} Save(scene, path) : bool
+  }
+  class SaveData {
+    +SetInt(key : string, value : int)
+    +SetString(key : string, value : string)
+    +GetInt(key : string) : int
+    +GetString(key : string) : string
+  }
+  class SaveSystem {
+    +{static} Load(slot : string, data : SaveData) : bool
+    +{static} Save(slot : string, data : SaveData) : bool
   }
 }
 
@@ -82,6 +92,10 @@ package "Intern (engine/src)" <<intern>> {
   class PhysicsFacade <<intern>>
   class NavigationFacade <<intern>>
   class JsonFacade <<intern>>
+  class SaveDocument <<intern>> {
+    +Read(json, records) : bool
+    +Write(json, records)
+  }
 
   class ServiceLocator <<intern>> {
     +{static} Provide<T>(service : T*)
@@ -112,6 +126,9 @@ Rigidbody ..> IPhysicsFacade
 NavigationAgent ..> INavigationFacade
 BehaviourScript ..> EventQueue : SubscribeTo
 LevelLoader ..> IJsonFacade
+SaveSystem ..> SaveData
+SaveSystem ..> SaveDocument
+SaveDocument ..> IJsonFacade
 
 ' implementaties
 IRenderFacade <|.. RenderFacade

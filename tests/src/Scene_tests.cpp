@@ -12,10 +12,14 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <engine/input/Input.h>
 #include <engine/world/Scene.h>
 #include <engine/world/SceneManager.h>
 
+#include "facades/IInputFacade.h"
+#include "mocks/MockInputFacade.h"
 #include "mocks/SceneManagerTestAccess.h"
+#include "mocks/ServiceLocatorGuard.h"
 
 #pragma comment(lib, "psapi.lib")
 
@@ -280,4 +284,112 @@ TEST_CASE("the next scene loads in the background while the loading screen stays
 	REQUIRE_FALSE(scenes.IsLoadingScreenVisible());
 	REQUIRE(scenes.GetCurrentLevelName() == "Second");
 	REQUIRE(scenes.GetActiveScene()->FindByName("Loaded") != nullptr);
+}
+
+namespace
+{
+
+	// Counts a new left click. Buttons use the same query.
+	class ClickScene : public engine::Scene
+	{
+		public:
+			explicit ClickScene(int& clicks)
+				: m_clicks(clicks)
+			{
+			}
+
+			void OnUpdate(float /*deltaTime*/) override
+			{
+				if (engine::Input::GetMouseButtonDown(engine::MouseButton::Left))
+					++m_clicks;
+			}
+
+		private:
+			int& m_clicks;
+	};
+
+	class SwitchOnClickScene : public ClickScene
+	{
+		public:
+			using ClickScene::ClickScene;
+
+			void OnUpdate(float deltaTime) override
+			{
+				if (engine::Input::GetMouseButtonDown(engine::MouseButton::Left))
+					GetSceneManager()->LoadScene("Arrived");
+				ClickScene::OnUpdate(deltaTime);
+			}
+	};
+
+	class PopOnClickScene : public ClickScene
+	{
+		public:
+			using ClickScene::ClickScene;
+
+			void OnUpdate(float deltaTime) override
+			{
+				if (engine::Input::GetMouseButtonDown(engine::MouseButton::Left))
+					GetSceneManager()->PopScene();
+				ClickScene::OnUpdate(deltaTime);
+			}
+	};
+
+} // namespace
+
+TEST_CASE("the scene a click switches to does not run that same click", "[US02]")
+{
+	test::MockInputFacade input;
+	test::ServiceLocatorGuard<engine::IInputFacade> guard(&input);
+
+	int menuClicks = 0;
+	int quitClicks = 0;
+	engine::SceneManager scenes;
+	scenes.RegisterScene("Menu", [&menuClicks] { return std::make_unique<SwitchOnClickScene>(menuClicks); });
+	scenes.RegisterScene("Arrived", [&quitClicks] { return std::make_unique<ClickScene>(quitClicks); });
+
+	REQUIRE(scenes.LoadScene("Menu"));
+	input.Press(engine::MouseButton::Left);
+	SceneManagerTestAccess::RunFrame(scenes);
+
+	REQUIRE(menuClicks == 1);
+	REQUIRE(quitClicks == 0);
+	REQUIRE(scenes.GetActiveScene()->GetName() == "Arrived");
+
+	// Still held: that is the same press, not a new one.
+	input.NextFrame();
+	SceneManagerTestAccess::RunFrame(scenes);
+	REQUIRE(quitClicks == 0);
+
+	input.Release(engine::MouseButton::Left);
+	input.NextFrame();
+	input.Press(engine::MouseButton::Left);
+	SceneManagerTestAccess::RunFrame(scenes);
+	REQUIRE(quitClicks == 1);
+}
+
+TEST_CASE("popping a scene does not give the click to the scene underneath", "[US02]")
+{
+	test::MockInputFacade input;
+	test::ServiceLocatorGuard<engine::IInputFacade> guard(&input);
+
+	int levelClicks = 0;
+	int pauseClicks = 0;
+	engine::SceneManager scenes;
+	scenes.RegisterScene("Level", [&levelClicks] { return std::make_unique<ClickScene>(levelClicks); });
+	scenes.RegisterScene("Pause", [&pauseClicks] { return std::make_unique<PopOnClickScene>(pauseClicks); });
+
+	REQUIRE(scenes.LoadScene("Level"));
+	SceneManagerTestAccess::RunFrame(scenes);
+	REQUIRE(scenes.PushScene("Pause"));
+	SceneManagerTestAccess::RunFrame(scenes);
+	REQUIRE(levelClicks == 0);
+	REQUIRE(pauseClicks == 0);
+
+	input.Press(engine::MouseButton::Left);
+	SceneManagerTestAccess::RunFrame(scenes);
+
+	REQUIRE(pauseClicks == 1);
+	REQUIRE(levelClicks == 0);
+	REQUIRE(scenes.GetSceneCount() == 1);
+	REQUIRE(scenes.GetActiveScene()->GetName() == "Level");
 }
