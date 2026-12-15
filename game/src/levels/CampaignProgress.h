@@ -4,29 +4,14 @@
 
 // Which levels are open, and which of those have been finished.
 // Level 1 is always open. The next level opens when the one before it is finished,
-// and a level stays open once the player has been inside it.
-// Enabled turns a level off the door list.
+// and a level stays open once the player has been inside it. Reset clears the current slot.
+// Call SetLevelCount from the level manifest size (levels.json) after load / editor CRUD.
 // The validation game keeps three slots, slot1 through slot3, under saves/.
 class CampaignProgress
 {
 	public:
-		static constexpr int Count = 10;
 		static constexpr int SlotCount = 3;
-
-		// Index 0 is unused. false keeps that level off the level list.
-		static constexpr bool Enabled[Count + 1] = {
-			false,
-			true,
-			true,
-			true,
-			true,
-			true,
-			false,
-			false,
-			false,
-			false,
-			false,
-		};
+		static constexpr const char IdPrefix[] = "Level";
 
 		struct SlotPreview
 		{
@@ -35,6 +20,9 @@ class CampaignProgress
 				int continueLevel = 1;
 				int cleared = 0;
 		};
+
+		static void SetLevelCount(int count);
+		static int Count();
 
 		static std::string SlotName(int index);
 
@@ -52,9 +40,7 @@ class CampaignProgress
 
 		static int ContinueLevel();
 
-		static bool IsEnabled(int number);
-		static int LastListed();
-
+		static std::string NameFromNumber(int number);
 		static int NumberFromName(const std::string& levelName);
 
 		static void Visit(int number);

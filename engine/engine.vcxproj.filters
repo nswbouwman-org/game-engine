@@ -171,6 +171,9 @@
     <ClInclude Include="include\engine\level\LevelLoader.h">
       <Filter>include\engine\level</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\level\LevelRegistry.h">
+      <Filter>include\engine\level</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\level\SpawnPoint.h">
       <Filter>include\engine\level</Filter>
     </ClInclude>
@@ -212,6 +215,21 @@
     </ClInclude>
     <ClInclude Include="src\debug\FpsCounter.h">
       <Filter>src\debug</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorCommand.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorLevelCrud.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorMath.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorPalette.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorUi.h">
+      <Filter>src\editor</Filter>
     </ClInclude>
     <ClInclude Include="src\editor\LevelEditor.h">
       <Filter>src\editor</Filter>
@@ -326,7 +344,22 @@
     <ClCompile Include="src\debug\FpsCounter.cpp">
       <Filter>src\debug</Filter>
     </ClCompile>
+    <ClCompile Include="src\editor\EditorCommand.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorLevelCrud.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorPalette.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorUi.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
     <ClCompile Include="src\editor\LevelEditor.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\LevelRegistry.cpp">
       <Filter>src\editor</Filter>
     </ClCompile>
     <ClCompile Include="src\Engine.cpp">

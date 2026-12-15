@@ -45,13 +45,9 @@ void WinScene::OnLoad()
 	{
 		engine::SceneManager* scenes = GetSceneManager();
 		const int current = CampaignProgress::NumberFromName(scenes->GetCurrentLevelName());
-		int nextNumber = current + 1;
-		while (nextNumber <= CampaignProgress::Count && !CampaignProgress::IsEnabled(nextNumber))
-			++nextNumber;
-
-		// Skip levels that are turned off. When none remain, Next returns to the menu.
-		if (current >= 1 && nextNumber <= CampaignProgress::Count)
-			scenes->LoadLevel("Level" + std::to_string(nextNumber));
+		const int nextNumber = current + 1;
+		if (current >= 1 && nextNumber <= CampaignProgress::Count())
+			scenes->LoadLevel(CampaignProgress::NameFromNumber(nextNumber));
 		else
 			scenes->LoadScene("Menu");
 	};

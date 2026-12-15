@@ -98,7 +98,7 @@ void LevelSelectScene::ShowPage(int page)
 {
 	m_page = page;
 
-	const int listed = CampaignProgress::LastListed();
+	const int listed = CampaignProgress::Count();
 	const int pageCount = listed <= 0 ? 1 : (listed + SlotsPerPage - 1) / SlotsPerPage;
 	const bool canGoBack = page > 0;
 	const bool canGoForward = page + 1 < pageCount;
@@ -131,7 +131,7 @@ void LevelSelectScene::ShowPage(int page)
 	for (int slot = 0; slot < SlotsPerPage; ++slot)
 	{
 		const int number = page * SlotsPerPage + slot + 1;
-		const bool exists = CampaignProgress::IsEnabled(number);
+		const bool exists = number <= listed;
 		const bool unlocked = exists && CampaignProgress::IsUnlocked(number);
 		const bool completed = exists && CampaignProgress::IsCompleted(number);
 		Slot& entry = m_slots[slot];
@@ -151,7 +151,7 @@ void LevelSelectScene::ShowPage(int page)
 		{
 			entry.hit->onClick = [this, number]()
 			{
-				GetSceneManager()->LoadLevel("Level" + std::to_string(number));
+				GetSceneManager()->LoadLevel(CampaignProgress::NameFromNumber(number));
 			};
 		}
 

@@ -1,17 +1,22 @@
 #pragma once
 
+#include <string>
+
 #include "scenes/LevelScene.h"
 
-// One level of the validation game (US07). The number picks assets/levels/levelN.json.
-// Reaching the goal opens the win screen. Next there loads the following level.
-// On the last enabled level, Next returns to the menu.
+// One campaign level (US07). Id/path come from assets/levels/levels.json.
+// Reaching the goal opens the win screen. Progress uses the number in the id (Level1 → 1).
 class CampaignLevelScene : public LevelScene
 {
 	public:
-		explicit CampaignLevelScene(int number);
+		CampaignLevelScene(std::string levelId, std::string levelPath);
 
 		void OnLoad() override;
 
 	private:
-		int m_number;
+		void BindGoalAndHud();
+
+		std::string m_levelId;
+		std::string m_levelPath;
+		int m_number = 0;
 };

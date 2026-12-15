@@ -49,13 +49,7 @@ namespace
 
 	int ListedLevelCount()
 	{
-		int count = 0;
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
-		{
-			if (CampaignProgress::IsEnabled(number))
-				++count;
-		}
-		return count;
+		return CampaignProgress::Count();
 	}
 
 	void MakeSolid(engine::Scene& scene, const std::string& name, float centerX, float centerY, float width,
@@ -206,7 +200,7 @@ void SaveSlotScene::OnLoad()
 			{
 				if (!CampaignProgress::ContinueSlot(slot))
 					return;
-				GetSceneManager()->LoadLevel("Level" + std::to_string(CampaignProgress::ContinueLevel()));
+				GetSceneManager()->LoadLevel(CampaignProgress::NameFromNumber(CampaignProgress::ContinueLevel()));
 				return;
 			}
 			if (!CampaignProgress::SaveToSlot(slot))

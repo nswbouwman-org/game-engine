@@ -36,6 +36,7 @@ namespace engine
 		// Current key state becomes "previous frame".
 		m_previousKeys = m_keys;
 		m_previousButtons = m_buttons;
+		m_mouseWheelDelta = 0.0f;
 
 		while (const std::optional<sf::Event> event = m_window.pollEvent())
 		{
@@ -70,6 +71,10 @@ namespace engine
 				const std::vector<IMouseListener*> listeners = m_mouseListeners;
 				for (IMouseListener* listener : listeners)
 					listener->OnMouseMoved(logical);
+			}
+			else if (const auto* wheel = event->getIf<sf::Event::MouseWheelScrolled>())
+			{
+				m_mouseWheelDelta += wheel->delta;
 			}
 			else if (event->is<sf::Event::FocusLost>())
 			{
@@ -124,6 +129,11 @@ namespace engine
 	{
 		const sf::Vector2u size = m_window.getSize();
 		return WindowToLogical(m_mousePosition, static_cast<float>(size.x), static_cast<float>(size.y));
+	}
+
+	float InputFacade::GetMouseWheelDelta() const
+	{
+		return m_mouseWheelDelta;
 	}
 
 	void InputFacade::SetKey(KeyCode key, bool isDown)

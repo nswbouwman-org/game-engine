@@ -82,6 +82,7 @@
     <ClInclude Include="include\engine\input\KeyNames.h" />
     <ClInclude Include="include\engine\input\MouseButton.h" />
     <ClInclude Include="include\engine\level\LevelLoader.h" />
+    <ClInclude Include="include\engine\level\LevelRegistry.h" />
     <ClInclude Include="include\engine\level\SpawnPoint.h" />
     <ClInclude Include="include\engine\save\SaveData.h" />
     <ClInclude Include="include\engine\save\SaveSystem.h" />
@@ -96,6 +97,11 @@
     <ClInclude Include="include\engine\world\SceneManager.h" />
     <ClInclude Include="include\engine\world\Transform.h" />
     <ClInclude Include="src\debug\FpsCounter.h" />
+    <ClInclude Include="src\editor\EditorCommand.h" />
+    <ClInclude Include="src\editor\EditorLevelCrud.h" />
+    <ClInclude Include="src\editor\EditorMath.h" />
+    <ClInclude Include="src\editor\EditorPalette.h" />
+    <ClInclude Include="src\editor\EditorUi.h" />
     <ClInclude Include="src\editor\LevelEditor.h" />
     <ClInclude Include="src\facades\AudioFacade.h" />
     <ClInclude Include="src\facades\IAudioFacade.h" />
@@ -135,7 +141,12 @@
     <ClCompile Include="src\core\Logger.cpp" />
     <ClCompile Include="src\core\Timer.cpp" />
     <ClCompile Include="src\debug\FpsCounter.cpp" />
+    <ClCompile Include="src\editor\EditorCommand.cpp" />
+    <ClCompile Include="src\editor\EditorLevelCrud.cpp" />
+    <ClCompile Include="src\editor\EditorPalette.cpp" />
+    <ClCompile Include="src\editor\EditorUi.cpp" />
     <ClCompile Include="src\editor\LevelEditor.cpp" />
+    <ClCompile Include="src\editor\LevelRegistry.cpp" />
     <ClCompile Include="src\Engine.cpp" />
     <ClCompile Include="src\facades\AudioFacade.cpp" />
     <ClCompile Include="src\facades\InputFacade.cpp" />

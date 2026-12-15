@@ -58,16 +58,20 @@ namespace
 
 } // namespace
 
-CampaignLevelScene::CampaignLevelScene(int number)
-	: m_number(number)
+CampaignLevelScene::CampaignLevelScene(std::string levelId, std::string levelPath)
+	: m_levelId(std::move(levelId)), m_levelPath(std::move(levelPath)),
+	  m_number(CampaignProgress::NumberFromName(m_levelId))
 {
 }
 
 void CampaignLevelScene::OnLoad()
 {
-	CampaignProgress::Visit(m_number);
+	if (m_number > 0)
+		CampaignProgress::Visit(m_number);
+
 	engine::GameObject* player = SpawnPlayer();
-	LoadLevelFile("assets/levels/level" + std::to_string(m_number) + ".json");
+	LoadLevelFile(m_levelPath);
+	SetLevelPath(m_levelPath);
 	OrderSprites();
 
 	// The level file has just moved the player to its spawn point.
@@ -78,17 +82,23 @@ void CampaignLevelScene::OnLoad()
 			AddStartRain(*this, GetMainCamera());
 	}
 
-	// Reaching the goal opens the win screen, which returns to the main menu.
+	BindGoalAndHud();
+}
+
+void CampaignLevelScene::BindGoalAndHud()
+{
 	if (engine::LevelTrigger* goal = MakeGoal())
 	{
 		goal->onReached = [this]()
 		{
-			CampaignProgress::Complete(m_number);
+			if (m_number > 0)
+				CampaignProgress::Complete(m_number);
 			GetSceneManager()->PushScene("Win");
 		};
 	}
 
-	CreateTitle("LEVEL " + std::to_string(m_number));
+	const std::string title = m_number > 0 ? ("LEVEL " + std::to_string(m_number)) : m_levelId;
+	CreateTitle(title);
 	CreateVitals();
 	CreateControls();
 }

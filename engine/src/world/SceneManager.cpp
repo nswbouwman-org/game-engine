@@ -326,6 +326,18 @@ namespace engine
 		return index < m_levelOrder.size() && index + 1 < m_levelOrder.size();
 	}
 
+	const std::vector<std::string>& SceneManager::GetLevelOrder() const
+	{
+		return m_levelOrder;
+	}
+
+	void SceneManager::ClearLevelRegistrations()
+	{
+		for (const std::string& levelName : m_levelOrder)
+			m_factories.erase(levelName);
+		m_levelOrder.clear();
+	}
+
 	void SceneManager::SetLoadingScreenDuration(float seconds)
 	{
 		m_loadingScreenSeconds = std::max(0.0f, seconds);

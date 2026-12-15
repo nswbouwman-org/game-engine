@@ -130,6 +130,16 @@ namespace engine
 		return m_levelName;
 	}
 
+	void Scene::SetLevelPath(const std::string& levelPath)
+	{
+		m_levelPath = levelPath;
+	}
+
+	const std::string& Scene::GetLevelPath() const
+	{
+		return m_levelPath;
+	}
+
 	void Scene::SetLevelVersion(int version)
 	{
 		m_levelVersion = version;

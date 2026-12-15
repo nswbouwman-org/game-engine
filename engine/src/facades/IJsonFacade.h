@@ -24,8 +24,13 @@ namespace engine
 			// False when the file is missing or not valid JSON. GetLastError() says which.
 			virtual bool ReadFile(const std::string& path) = 0;
 
+			// False when the text is not valid JSON.
+			virtual bool ParseString(const std::string& text) = 0;
+
 			// False when the file cannot be written.
 			virtual bool WriteFile(const std::string& path) const = 0;
+
+			virtual std::string DumpString(int indent = 2) const = 0;
 
 			virtual const std::string& GetLastError() const = 0;
 

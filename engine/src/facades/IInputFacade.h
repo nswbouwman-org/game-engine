@@ -28,6 +28,9 @@ namespace engine
 			virtual bool IsMouseButtonReleased(MouseButton button) const = 0;
 			virtual Point GetMousePosition() const = 0;
 
+			// Sum of mouse-wheel notches this frame (positive = away from user / "up").
+			virtual float GetMouseWheelDelta() const = 0;
+
 			// Input events (US03 Medium). Poll() sends every change to the registered listeners.
 			virtual void AddKeyListener(IKeyListener* listener) = 0;
 			virtual void RemoveKeyListener(IKeyListener* listener) = 0;

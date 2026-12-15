@@ -93,6 +93,9 @@
     <ClInclude Include="src\scripts\LevelController.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\levels\CampaignLevels.h">
+      <Filter>src\levels</Filter>
+    </ClInclude>
     <ClInclude Include="src\levels\CampaignProgress.h">
       <Filter>src\levels</Filter>
     </ClInclude>
@@ -175,6 +178,9 @@
     </ClCompile>
     <ClCompile Include="src\scripts\LevelController.cpp">
       <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\levels\CampaignLevels.cpp">
+      <Filter>src\levels</Filter>
     </ClCompile>
     <ClCompile Include="src\levels\CampaignProgress.cpp">
       <Filter>src\levels</Filter>

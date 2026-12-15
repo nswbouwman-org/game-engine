@@ -125,6 +125,12 @@ namespace engine
 		return input != nullptr ? input->GetMousePosition() : Point{};
 	}
 
+	float Input::GetMouseWheelDelta()
+	{
+		const IInputFacade* input = ServiceLocator::Get<IInputFacade>();
+		return input != nullptr ? input->GetMouseWheelDelta() : 0.0f;
+	}
+
 	void Input::RequestQuit()
 	{
 		if (IInputFacade* input = ServiceLocator::Get<IInputFacade>())
