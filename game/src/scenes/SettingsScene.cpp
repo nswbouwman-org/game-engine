@@ -15,9 +15,9 @@
 namespace
 {
 
-	constexpr float VolumeStep = 0.1f;
-	constexpr float MusicRowY = 60.0f;
-	constexpr float EffectsRowY = 96.0f;
+	const float VolumeStep = 0.1f;
+	const float MusicRowY = 60.0f;
+	const float EffectsRowY = 96.0f;
 
 	std::string Percent(float volume)
 	{
