@@ -1,5 +1,6 @@
 #include "scenes/PauseScene.h"
 
+#include <engine/audio/Audio.h>
 #include <engine/input/Input.h>
 #include <engine/input/KeyCode.h>
 #include <engine/world/SceneManager.h>
@@ -10,6 +11,9 @@
 
 void PauseScene::OnLoad()
 {
+	// The music of the level waits while the game is paused (US12).
+	engine::Audio::PauseMusic();
+
 	MakePanel(*this, "assets/sprites/ui/panel_empty.png", 98, 101, 0.0f, 0.0f, 4.0f);
 	DrawPixelText(*this, "PauseLabel", "PAUSED", 0.0f, -174.0f, 4.0f, { 1.0f, 1.0f, 1.0f, 1.0f }, engine::UIAnchor::Center,
 		nullptr, PixelFont::Heading);
@@ -59,4 +63,9 @@ void PauseScene::OnUpdate(float /*deltaTime*/)
 
 	if (engine::Input::GetKeyDown(engine::KeyCode::Escape))
 		GetSceneManager()->PopScene();
+}
+
+void PauseScene::OnUnload()
+{
+	engine::Audio::ResumeMusic();
 }

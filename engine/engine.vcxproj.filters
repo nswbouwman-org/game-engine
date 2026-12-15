@@ -7,6 +7,9 @@
     <Filter Include="include\engine">
       <UniqueIdentifier>{A4C9CEA4-65EF-54D4-9269-373B91171F01}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\engine\audio">
+      <UniqueIdentifier>{3F6A2C1E-8B47-4D59-A0E3-5C7B9D1F2A64}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\engine\ai">
       <UniqueIdentifier>{08BDE0F8-7E2B-5B1F-BFBB-29A2CC87A36A}</UniqueIdentifier>
     </Filter>
@@ -36,6 +39,9 @@
     </Filter>
     <Filter Include="src">
       <UniqueIdentifier>{4B46C849-C3F6-5562-ADAA-F26C685C9E2B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\audio">
+      <UniqueIdentifier>{7C2E4A9B-1D35-4F86-B2C0-8E4A6D3F1B57}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\ai">
       <UniqueIdentifier>{870F058C-8AEC-5380-BDD8-309A48365972}</UniqueIdentifier>
@@ -86,6 +92,9 @@
     </ClInclude>
     <ClInclude Include="include\engine\components\Animator.h">
       <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\audio\Audio.h">
+      <Filter>include\engine\audio</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\components\AudioSource.h">
       <Filter>include\engine\components</Filter>
@@ -277,6 +286,9 @@
     </ClCompile>
     <ClCompile Include="src\components\Animator.cpp">
       <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\audio\Audio.cpp">
+      <Filter>src\audio</Filter>
     </ClCompile>
     <ClCompile Include="src\components\AudioSource.cpp">
       <Filter>src\components</Filter>
