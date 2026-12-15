@@ -136,8 +136,8 @@ namespace engine
 			std::string m_pendingScene;
 			std::string m_pendingPush;
 			bool m_pendingPop = false;
-			// True while the scene that just arrived is given its first update. A key that caused the
-			// switch is still "pressed this frame", so a new switch from that update is ignored.
+			// True while the scene that just arrived is given its first update. A press that caused the
+			// switch is still "this frame", so that update cannot switch again and does not see the click.
 			bool m_catchingUp = false;
 
 			std::vector<std::string> m_levelOrder; // the order of RegisterLevel

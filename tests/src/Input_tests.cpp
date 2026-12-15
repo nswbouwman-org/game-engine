@@ -12,6 +12,7 @@
 #include <engine/input/KeyNames.h>
 
 #include "facades/IInputFacade.h"
+#include "input/ClickClaim.h"
 #include "input/InputActions.h"
 #include "mocks/MockInputFacade.h"
 #include "mocks/ServiceLocatorGuard.h"
@@ -196,4 +197,27 @@ TEST_CASE("a script receives key events and unregisters itself when it is destro
 
 	fixture.input.Press(KeyCode::Q); // no call to a destroyed script
 	REQUIRE(pressed == 1);
+}
+
+TEST_CASE("a claimed click is no longer a new press", "[US03]")
+{
+	InputFixture fixture;
+	REQUIRE(Input::LoadActions(WriteConfig("us03_claim.json", ValidConfig)));
+
+	fixture.input.Press(MouseButton::Left);
+	fixture.input.Press(KeyCode::Space);
+	REQUIRE(Input::GetMouseButtonDown(MouseButton::Left));
+	REQUIRE(Input::GetActionDown("Fire"));
+
+	{
+		engine::ClickClaim claim;
+		REQUIRE_FALSE(Input::GetMouseButtonDown(MouseButton::Left));
+		REQUIRE(Input::GetMouseButton(MouseButton::Left));
+		REQUIRE_FALSE(Input::GetActionDown("Fire"));
+		REQUIRE(Input::GetAction("Fire"));
+		REQUIRE(Input::GetKeyDown(KeyCode::Space));
+	}
+
+	REQUIRE(Input::GetMouseButtonDown(MouseButton::Left));
+	REQUIRE(Input::GetActionDown("Fire"));
 }
