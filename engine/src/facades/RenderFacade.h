@@ -40,6 +40,7 @@ namespace engine
 			float MeasureTextWidth(const std::string& text, const std::string& fontPath, unsigned size) override;
 
 			void DrawRect(Point position, Point size, Color color) override;
+			void DrawLine(Point from, Point to, Color color) override;
 
 			// For InputFacade only: it reads events from this window.
 			sf::RenderWindow& GetWindow();

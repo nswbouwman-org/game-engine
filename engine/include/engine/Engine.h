@@ -17,6 +17,7 @@ namespace engine
 	class AudioFacade;
 	class PhysicsFacade;
 	class JsonFacade;
+	class NavigationFacade;
 	class EventQueue;
 	class InputActions;
 	class FpsCounter;
@@ -32,6 +33,9 @@ namespace engine
 			// Optional image used as the window icon. On Windows the embedded exe icon wins when present;
 			// this path is the fallback (and the main source on other platforms). Empty skips the file.
 			std::string iconPath;
+
+			// Seconds that one music track takes to fade into the next (US12). 0 switches at once.
+			float musicCrossfadeSeconds = 1.0f;
 
 			// Limits for gameplay speed (US06).
 			float minTimeScale = 0.25f;
@@ -69,6 +73,7 @@ namespace engine
 			void HandleEngineHotkeys();
 			void StepPhysics();
 			void RenderTimeScale();
+			void RenderDebugDraw();
 			Color GetClearColor() const;
 
 			std::unique_ptr<RenderFacade> m_renderer;
@@ -76,6 +81,7 @@ namespace engine
 			std::unique_ptr<AudioFacade> m_audio;
 			std::unique_ptr<PhysicsFacade> m_physics;
 			std::unique_ptr<JsonFacade> m_json;
+			std::unique_ptr<NavigationFacade> m_navigation; // US13
 			std::unique_ptr<EventQueue> m_eventQueue;
 			std::unique_ptr<InputActions> m_inputActions; // US03
 			std::unique_ptr<FpsCounter> m_fpsCounter;   // US04

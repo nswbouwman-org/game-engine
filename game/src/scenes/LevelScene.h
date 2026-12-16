@@ -35,4 +35,12 @@ class LevelScene : public engine::Scene
 
 		// R restarts the level, N opens the win screen, Escape opens the pause menu.
 		void CreateControls();
+
+		// The pathfinding grid for the guards (US13), over the field inside the border.
+		// Call this in OnStart: then every object of the level exists, and it runs on the main thread.
+		void BuildNavigationGrid();
+
+		// A guard (US13) that wanders near position, chases the player when it sees them and walks back.
+		// Its states are in assets/ai/guard.json. Call BuildNavigationGrid first.
+		engine::GameObject* SpawnGuard(engine::Point position);
 };

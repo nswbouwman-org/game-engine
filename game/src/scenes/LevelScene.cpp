@@ -1,5 +1,8 @@
 #include "scenes/LevelScene.h"
 
+#include <engine/ai/AIStateMachine.h>
+#include <engine/ai/Navigation.h>
+#include <engine/ai/NavigationAgent.h>
 #include <engine/components/Animator.h>
 #include <engine/components/BoxCollider.h>
 #include <engine/components/Sprite.h>
@@ -9,8 +12,10 @@
 #include <engine/ui/Image.h>
 #include <engine/world/Camera.h>
 
+#include "levels/LevelBounds.h"
 #include "ui/PixelText.h"
 
+#include "scripts/GuardController.h"
 #include "scripts/LevelController.h"
 #include "scripts/PlayerController.h"
 #include "scripts/VitalHud.h"
@@ -130,4 +135,27 @@ void LevelScene::CreateControls()
 {
 	auto* controls = CreateGameObject("LevelControls");
 	controls->AddComponent<LevelController>();
+}
+
+void LevelScene::BuildNavigationGrid()
+{
+	engine::Navigation::BuildGrid(
+		*this, { LevelBounds::MinX, LevelBounds::MinY }, { LevelBounds::MaxX, LevelBounds::MaxY }, 32.0f);
+}
+
+engine::GameObject* LevelScene::SpawnGuard(engine::Point position)
+{
+	auto* guard = CreateGameObject("Guard");
+	guard->GetTransform().position = position;
+	guard->GetTransform().scale = { 2.5f, 2.5f };
+
+	// The player sheet in red. Animator first, then GuardController, the same order as the player.
+	auto* sprite = guard->AddComponent<engine::Sprite>();
+	sprite->texturePath = "assets/sprites/player/idle.png";
+	sprite->tint = { 1.0f, 0.45f, 0.45f, 1.0f };
+	guard->AddComponent<engine::Animator>()->Load("assets/animations/player.json");
+	guard->AddComponent<engine::NavigationAgent>();
+	guard->AddComponent<engine::AIStateMachine>()->Load("assets/ai/guard.json");
+	guard->AddComponent<GuardController>();
+	return guard;
 }

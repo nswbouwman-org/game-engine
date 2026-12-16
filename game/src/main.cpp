@@ -12,6 +12,7 @@
 #include <engine/level/LevelRegistry.h>
 
 #include "levels/CampaignLevels.h"
+#include "scenes/AiTestScene.h"
 #include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
 #include "scenes/PauseScene.h"
@@ -29,6 +30,7 @@ int main()
 	engine::EngineSettings settings;
 	settings.windowTitle = "Dungeon Fawler";
 	settings.iconPath = "assets/icon.png";
+	settings.musicCrossfadeSeconds = 1.5f; // US12: one track fades into the next over 1.5 seconds
 	if (!engine.Init(settings))
 		return 1;
 
@@ -42,6 +44,7 @@ int main()
 	scenes.RegisterScene<WinScene>("Win");
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
+	scenes.RegisterScene<AiTestScene>("AiTest");
 	scenes.RegisterScene<SaveSlotScene>("Saves");
 
 	engine::LevelRegistry levelRegistry;

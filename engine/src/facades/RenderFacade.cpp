@@ -143,6 +143,12 @@ namespace engine
 		m_window.draw(rect);
 	}
 
+	void RenderFacade::DrawLine(Point from, Point to, Color color)
+	{
+		const sf::Vertex line[] = { { { from.x, from.y }, ToSfml(color) }, { { to.x, to.y }, ToSfml(color) } };
+		m_window.draw(line, 2, sf::PrimitiveType::Lines);
+	}
+
 	sf::RenderWindow& RenderFacade::GetWindow()
 	{
 		return m_window;

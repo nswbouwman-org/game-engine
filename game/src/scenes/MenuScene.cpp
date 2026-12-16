@@ -2,9 +2,11 @@
 
 #include <engine/core/Color.h>
 #include <engine/input/Input.h>
+#include <engine/input/KeyCode.h>
 #include <engine/ui/Image.h>
 #include <engine/world/SceneManager.h>
 
+#include "scripts/SceneSwitcher.h"
 #include "scenes/SaveSlotScene.h"
 #include "ui/PixelText.h"
 #include "ui/Widgets.h"
@@ -65,4 +67,7 @@ void MenuScene::OnLoad()
 	{
 		engine::Input::RequestQuit();
 	};
+
+	// T opens the AI test field (US13): 20 guards between 80 rocks.
+	CreateGameObject("AiTestKey")->AddComponent<SceneSwitcher>(engine::KeyCode::T, "AiTest");
 }

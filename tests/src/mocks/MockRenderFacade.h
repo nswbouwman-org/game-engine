@@ -26,6 +26,7 @@ namespace test
 			std::vector<DrawnRect> rects;
 			std::vector<std::string> texts;
 			std::vector<std::string> sprites;
+			int lineCount = 0;
 
 			void BeginFrame(engine::Color /*clearColor*/) override {}
 			void EndFrame() override {}
@@ -55,6 +56,11 @@ namespace test
 			void DrawRect(engine::Point position, engine::Point size, engine::Color color) override
 			{
 				rects.push_back({ position, size, color });
+			}
+
+			void DrawLine(engine::Point /*from*/, engine::Point /*to*/, engine::Color /*color*/) override
+			{
+				++lineCount;
 			}
 	};
 
