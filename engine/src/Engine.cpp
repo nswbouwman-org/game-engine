@@ -196,7 +196,7 @@ namespace engine
 			m_clock.SetTimeScale(1.0f);
 		if (m_input->IsKeyPressed(KeyCode::P) && (m_levelEditor == nullptr || !m_levelEditor->IsOpen()))
 			m_clock.SetPaused(!m_clock.IsPaused());
-		if (m_input->IsKeyPressed(KeyCode::F2) && m_levelEditor != nullptr)
+		if (m_input->IsKeyPressed(KeyCode::F3) && m_levelEditor != nullptr)
 		{
 			const bool wasOpen = m_levelEditor->IsOpen();
 			m_levelEditor->Toggle(m_sceneManager.GetActiveScene());

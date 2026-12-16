@@ -454,7 +454,7 @@ namespace engine
 		renderer->DrawRect({ windowSize.x - 230.0f, 0.0f }, { 230.0f, windowSize.y }, PanelBg);
 
 		renderer->DrawText("DESIGN MODE", FontPath, 22, { 16.0f, 12.0f }, Accent);
-		renderer->DrawText("F2 exit", FontPath, 14, { 16.0f, 40.0f }, PanelFg);
+		renderer->DrawText("F3 exit", FontPath, 14, { 16.0f, 40.0f }, PanelFg);
 		renderer->DrawText("WASD pan camera", FontPath, 14, { 16.0f, 58.0f }, PanelFg);
 		renderer->DrawText("palette: place / set sprite", FontPath, 14, { 16.0f, 76.0f }, PanelFg);
 		renderer->DrawText("Ctrl+S save  Z/Y undo", FontPath, 14, { 16.0f, 94.0f }, PanelFg);
