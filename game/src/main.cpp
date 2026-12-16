@@ -31,6 +31,7 @@ int main()
 	engine::EngineSettings settings;
 	settings.windowTitle = "Dungeon Fawler";
 	settings.iconPath = "assets/icon.png";
+	settings.musicCrossfadeSeconds = 1.5f; // US12: one track fades into the next over 1.5 seconds
 	if (!engine.Init(settings))
 		return 1;
 
