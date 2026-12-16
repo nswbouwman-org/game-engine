@@ -22,7 +22,7 @@ scenes.UnloadLevel();
 
 ## Level editor (US105)
 
-The editor is **in-game only** (no separate tool). Code lives under `engine/src/editor/` and is not part of the public API. Press **F2** in a loaded level for design mode: the clock pauses, gameplay and physics stop, and the editor overlays run on top of the frozen scene.
+The editor is **in-game only** (no separate tool). Code lives under `engine/src/editor/` and is not part of the public API. Press **F3** in a loaded level for design mode: the clock pauses, gameplay and physics stop, and the editor overlays run on top of the frozen scene.
 
 ### Wiring (`BindLevelEditor`)
 
@@ -64,7 +64,7 @@ The left palette scans `assets/sprites` for `.png`/`.bmp` when design mode opens
 | Ctrl+N | Create a new empty level in `levels.json` (+ minimal JSON: spawn, empty `objects`, no asset paths) |
 | Ctrl+Delete | Remove current level from the manifest (refuses if it is the only entry) |
 | Ctrl+Up/Down | Reorder current level in the manifest |
-| F2 | Exit design mode (unpause; camera follows the player again) |
+| F3 | Exit design mode (unpause; camera follows the player again) |
 
 Ctrl+Delete removes the entry from the manifest only; the level JSON file stays on disk.
 
@@ -83,7 +83,7 @@ To drop a level from the campaign without deleting the file, remove its entry fr
 
 ### Limits
 
-- No standalone editor executable; F2 only works while a level scene is active.
+- No standalone editor executable; F3 only works while a level scene is active.
 - Background colour, music and spawn points are not edited in the UI; change them in the JSON (or rely on the Ctrl+N template: empty music, plain background, player spawn, no Goal until you place one).
 - Palette does not configure custom tags/colliders per sprite beyond the Obstacle default.
 - Manifest delete does not delete the JSON file on disk.
@@ -118,6 +118,6 @@ To drop a level from the campaign without deleting the file, remove its entry fr
 ## Validation app
 
 **Start** on the menu opens three save slots and begins Level 1 in the slot you pick. **Load** continues a filled slot at the next open level. **Settings** lists the controls; pause has the same screen, plus **Save** for the three slots. Order for play and the editor comes from `game/assets/levels/levels.json`. The door list size follows that manifest (`CampaignProgress::SetLevelCount`); unlock still uses visit/complete.
-In a level: `Shift` sprints, `R` restarts, `N` opens a win screen over the level, `Esc` opens a pause menu (the level stays loaded) and `Esc` again closes it. `F2` opens the level editor (shortcuts in the design-mode panel and in the table above). Health and sprint share the two slots of one frame in the corner. The ground is the scene background color.
+In a level: `Shift` sprints, `R` restarts, `N` opens a win screen over the level, `Esc` opens a pause menu (the level stays loaded) and `Esc` again closes it. `F3` opens the level editor (shortcuts in the design-mode panel and in the table above). Health and sprint share the two slots of one frame in the corner. The ground is the scene background color.
 Pause has Resume, Restart, Save, Levels, Settings and Menu. The level list is pages of doors. A finished level has stars, an open level has an arrow, a locked level has a lock, and a circle with no level is dark. Level 1 is always open. Finishing a level opens the next one.
 The win screen has Again (restart this level) and Next (load the next level, or the main menu if there is none). Reaching the goal opens that same screen. Close and `Esc` on the win screen return to the main menu. Pause **Menu** returns to the main menu and leaves the three save files on disk. Share a level by copying its US01 JSON and listing it in `levels.json`. A larger window scales the 1280×720 picture. The program is `Dungeon Fawler.exe`.

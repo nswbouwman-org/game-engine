@@ -17,7 +17,7 @@ namespace engine
 	class Scene;
 	class SceneManager;
 
-	// In-game level editor (US105). Internal: Engine opens design mode via F2.
+	// In-game level editor (US105). Internal: Engine opens design mode via F3.
 	class LevelEditor
 	{
 		public:
