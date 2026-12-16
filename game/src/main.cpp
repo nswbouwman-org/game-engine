@@ -6,15 +6,13 @@
 #include <stdlib.h>
 #endif
 
-#include <memory>
-#include <string>
-
 #include <engine/Engine.h>
 #include <engine/core/Logger.h>
 #include <engine/input/Input.h>
+#include <engine/level/LevelRegistry.h>
 
+#include "levels/CampaignLevels.h"
 #include "scenes/AiTestScene.h"
-#include "scenes/CampaignLevelScene.h"
 #include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
 #include "scenes/PauseScene.h"
@@ -49,13 +47,17 @@ int main()
 	scenes.RegisterScene<AiTestScene>("AiTest");
 	scenes.RegisterScene<SaveSlotScene>("Saves");
 
-	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.
-	constexpr int levelCount = 10;
-	for (int number = 1; number <= levelCount; ++number)
+	engine::LevelRegistry levelRegistry;
+	if (!levelRegistry.Load(CampaignLevelsManifest))
 	{
-		scenes.RegisterLevel(
-			"Level" + std::to_string(number), [number] { return std::make_unique<CampaignLevelScene>(number); });
+		engine::Logger::LogError("Could not load level manifest");
+		return 1;
 	}
+
+	// US07 + US105: play order and editor CRUD share assets/levels/levels.json.
+	RegisterCampaignLevels(scenes, levelRegistry);
+	engine.BindLevelEditor(&levelRegistry, CampaignLevelsManifest,
+		[&scenes, &levelRegistry]() { RegisterCampaignLevels(scenes, levelRegistry); });
 
 	// Long enough to see the loading screen move while the next level is built.
 	scenes.SetLoadingScreenDuration(0.4f);

@@ -39,7 +39,7 @@ Select **Debug** and **x64** at the top and press **F5**.
 > The first build takes 15 to 20 minutes: vcpkg then compiles SFML, Box2D and libtcod.
 > After that they are cached and it is fast.
 
-The window title is **Dungeon Fawler**. The menu has **Start**, **Settings** and **Quit**. **Load** is still in the menu but hidden (`ShowSaveLoadButtons` in `game/src/ui/Widgets.h`). **Settings** lists the controls, and the same screen opens from the pause menu. **Start** opens level 1. Level 1 has rain fixed to the top of the screen. Every level has a campfire (fire and smoke) just to the right of the spawn, drawn behind the player. The win screen plays an explosion above the panel. Levels 6 through 10 are off in `CampaignProgress::Enabled`, so the level list does not show them. While a level loads, a loading screen keeps moving and the next level is built in the background. The arrow keys or **WASD** move the player. **Shift** sprints until stamina runs out; a diagonal covers the same distance per second as a straight line. Health and sprint share one frame in the corner, and the level name is at the top. The ground is a flat color, and a few levels are a desert or a stone valley. **Escape** opens a pause menu over the level (Resume, Restart, Levels, Settings and Menu), and **Escape** again closes it. **Menu** returns to the main menu and locks every level except level 1. **Levels** shows doors: stars for a finished level, an arrow for one you can play, a lock for the rest, and a dark circle where a page has no level. **Back** returns to pause and the arrow opens the next page. **N** or the goal opens a win screen. **Next** starts the following level. On the last level, **Next** returns to the main menu, and close and **Escape** always do. **Again** restarts the level. Two red guards walk near the goal. A guard that sees the player (close enough, nothing in between) chases them, and walks back home when the player is far away. **F2** shows the route and the state of every guard. **T** in the main menu opens an AI test field with 20 guards between 80 rocks; **F1** shows the FPS there. Trees, rocks, bushes and the border of the field block the player. A larger window scales the picture instead of showing more of the field.
+The window title is **Dungeon Fawler**. The menu has **Start**, **Load**, **Settings** and **Quit**. **Settings** lists the controls, and the same screen opens from the pause menu. **Start** and **Load** open three save slots. **Start** begins level 1 in the slot you pick. **Load** continues a filled slot. Play order and the door list come from `game/assets/levels/levels.json` (count follows the manifest); unlock still uses visit/complete. Level 1 has rain fixed to the top of the screen. Every level has a campfire (fire and smoke) just to the right of the spawn, drawn behind the player. The win screen plays an explosion above the panel. While a level loads, a loading screen keeps moving and the next level is built in the background. The arrow keys or **WASD** move the player. **Shift** sprints until stamina runs out; a diagonal covers the same distance per second as a straight line. Health and sprint share one frame in the corner, and the level name is at the top. The ground is a flat color, and a few levels are a desert or a stone valley. **Escape** opens a pause menu over the level (Resume, Restart, Save, Levels, Settings and Menu), and **Escape** again closes it. **Save** writes the current progress into one of the three slots (`saves/slot1.json`, `slot2.json`, `slot3.json`). **Menu** returns to the main menu and leaves those slots on disk. **Levels** shows doors: stars for a finished level, an arrow for one you can play, a lock for the rest, and a dark circle where a page has no level. **Back** returns to pause and the arrow opens the next page. **N** or the goal opens a win screen. **Next** starts the following level. On the last level, **Next** returns to the main menu, and close and **Escape** always do. **Again** restarts the level. Two red guards walk near the goal. A guard that sees the player (close enough, nothing in between) chases them, and walks back home when the player is far away. **F2** opens the in-game level editor (US105): place and edit objects, save the US01 JSON with **Ctrl+S**, and manage entries in `levels.json`. Share a level by sending that JSON file (and adding it to `levels.json`). The same key also toggles the AI debug view of routes and guard state (US13). **T** in the main menu opens an AI test field with 20 guards between 80 rocks; **F1** shows the FPS there. Trees, rocks, bushes and the border of the field block the player. A larger window scales the picture instead of showing more of the field.
 
 The level sprites and the menu buttons are PNGs with a real alpha channel. The player, trees, bushes, flowers, stumps and rocks come from the new sprite pack and replace the old BMP set.
 
@@ -137,11 +137,12 @@ engine/
     facades/                interfaces and implementations (SFML, Box2D, libtcod, nlohmann-json)
     services/               ServiceLocator, EventQueue
     debug/                  FpsCounter
-    editor/                 LevelEditor
+    editor/                 LevelEditor, EditorPalette, EditorLevelCrud, EditorUi,
+                            EditorCommand, LevelRegistry (US105; internals, not public API)
     ...                     .cpp files, in the same folders as the headers
 game/
   src/                      main.cpp, scenes/ and scripts/ of the validation app
-  assets/                   sprites/, animations/, audio/, levels/, fonts/
+  assets/                   sprites/, animations/, audio/, levels/ (levels.json + levelN.json), fonts/
 tests/
   src/                      tests, e.g. Clock_tests.cpp, LevelLoader_tests.cpp and ParticleEmitter_tests.cpp. Build then run out/x64/Debug/tests.exe.
 tools/
@@ -158,13 +159,13 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 
 | US | Topic | Files | Already in the setup |
 | --- | --- | --- | --- |
-| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Load and save a region as JSON (version 0 and 1). The menu starts `level1.json`; there are ten levels. |
+| US01 | Level / region | `level/LevelLoader`, `game/assets/levels/` | Load and save a region as JSON (version 0 and 1). Campaign paths come from `levels.json`. |
 | US02 | Scenes | `world/SceneManager`, `world/Scene`, `game/src/scenes/` | Register, switch at end of frame, error on unknown scene, lifecycle `OnLoad`/`OnStart`/`OnUpdate`/`OnUnload`, scene stack (pause), background load behind a moving loading screen |
 | US03 | Input | `input/`, `facades/InputFacade` | Pressed/Held/Released, mouse position. Not yet: listeners, actions, rebinding |
 | US04 | FPS | `debug/FpsCounter`, `Engine::HandleEngineHotkeys` | FPS calculation. Not yet: hotkey, drawing |
 | US05 | GameObject | `world/GameObject`, `components/Component`, `world/Transform` | Add/Get/RemoveComponent, lifecycle, cleanup at end of frame, parent-child (position only) |
 | US06 | Speed | `core/Clock`, `Engine::HandleEngineHotkeys` | Time scale in Clock, scaled and unscaled deltaTime |
-| US07 | Navigate levels | `world/SceneManager` | - |
+| US07 | Navigate levels | `world/SceneManager`, `level/LevelRegistry`, `game/src/scenes/CampaignLevelScene` | Ordered levels from `levels.json`; `LoadLevel` / `LoadNextLevel` / `ReloadLevel` / `UnloadLevel`; goal → win screen |
 | US08 | HUD | `ui/`, `Scene::Render`, `facades/RenderFacade` | Screen-space UI above the world, anchors, Text/Button/HealthBar, DrawText/DrawRect |
 | US09 | Spritesheet | `components/Animator`, `components/Sprite`, `events/AnimationEvent`, `game/assets/animations/` | Spritesheet clips + state machine from JSON, `sourceRect`, frame events. Not yet: game listeners for Footstep/Hit |
 | US10 | Tweened animation | `components/Tween` | Empty stub |
@@ -173,7 +174,7 @@ Every user story already has a place. In Visual Studio use **View > Task List** 
 | US13 | AI | `ai/Navigation`, `ai/NavigationAgent`, `ai/AIStateMachine`, `facades/NavigationFacade`, `core/DebugDraw`, `game/assets/ai/guard.json` | Grid from the BoxColliders, A* route with libtcod (new route when the goal changes cell), state machine from JSON (wander, chase, return), detection range and line of sight, debug view of route and state (F2). Not yet: learning and heatmap (Maximum) |
 | US14 | Physics | `components/Rigidbody`, `Collider`, `BoxCollider`, `CircleCollider`, `facades/PhysicsFacade`, `events/CollisionEvent` | Box2D world with fixed timestep. Not yet: bodies, events |
 | US101 | Particles | `components/ParticleEmitter`, `tests/src/ParticleEmitter_tests.cpp` | Smoke, fire, explosion and rain presets. `Play`, `Stop`, `Emit`; lifetime, speed, color, gravity and shape. See [docs/PARTICLES.md](docs/PARTICLES.md). |
-| US105 | Level editor | `src/editor/LevelEditor` | `SaveScene` writes the US01 level format. Placing and moving objects is still a stub |
+| US105 | Level editor | `src/editor/` (`LevelEditor`, `EditorPalette`, `EditorLevelCrud`, `EditorUi`, `EditorCommand`), `level/LevelRegistry` | F2 design mode: palette place/set sprite, drag/delete, property panel (pos/rot/scale/sprite), undo, create/delete/reorder via `levels.json`. See [docs/LEVELS.md](docs/LEVELS.md). |
 
 ---
 

@@ -17,7 +17,9 @@ namespace engine
 			JsonFacade();
 
 			bool ReadFile(const std::string& path) override;
+			bool ParseString(const std::string& text) override;
 			bool WriteFile(const std::string& path) const override;
+			std::string DumpString(int indent = 2) const override;
 			const std::string& GetLastError() const override;
 
 			JsonNode GetRoot() const override;

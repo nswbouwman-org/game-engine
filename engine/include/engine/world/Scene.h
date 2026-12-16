@@ -66,6 +66,8 @@ namespace engine
 			// Level file data (US01). LevelLoader fills this when a region is loaded or saved.
 			void SetLevelName(const std::string& levelName);
 			const std::string& GetLevelName() const;
+			void SetLevelPath(const std::string& levelPath);
+			const std::string& GetLevelPath() const;
 			void SetLevelVersion(int version);
 			int GetLevelVersion() const;
 			void SetBackground(const Color& color);
@@ -117,6 +119,7 @@ namespace engine
 			int m_levelVersion = 0;
 			Color m_background{ 0.20f, 0.36f, 0.22f, 1.0f };
 			std::string m_levelName;
+			std::string m_levelPath;
 			std::string m_music;
 			float m_musicVolume = 1.0f;
 			std::vector<SpawnPoint> m_spawnPoints;

@@ -93,6 +93,11 @@ namespace engine
 			const std::string& GetCurrentLevelName() const; // empty when no level is loaded
 			std::size_t GetLevelCount() const;
 			bool HasNextLevel() const;
+			const std::vector<std::string>& GetLevelOrder() const;
+
+			// US105: drop level factories and order so a LevelRegistry can rebind them.
+			// Does not unload the active scene.
+			void ClearLevelRegistrations();
 
 			// The loading screen stays at least this long, so it can be seen even if a level loads fast.
 			void SetLoadingScreenDuration(float seconds);

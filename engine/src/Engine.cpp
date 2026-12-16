@@ -103,18 +103,32 @@ namespace engine
 		// The game loop. The order is deliberate; see docs/ARCHITECTURE.md.
 		while (m_renderer->IsOpen() && !m_input->IsCloseRequested())
 		{
-			m_clock.Tick();                                // 1. measure time
-			m_input->Poll();                               // 2. read input
-			HandleEngineHotkeys();                         //    engine hotkeys
-			m_sceneManager.Update(m_clock.GetDeltaTime()); // 3. game code (OnStart/OnUpdate)
-			StepPhysics();                                 // 4. fixed-step physics
-			m_eventQueue->Dispatch();                      // 5. dispatch events
+			m_clock.Tick(); // 1. measure time
+			m_input->Poll(); // 2. read input
+			HandleEngineHotkeys(); //    engine hotkeys
+
+			Scene* activeScene = m_sceneManager.GetActiveScene();
+			const bool editing = m_levelEditor != nullptr && m_levelEditor->IsOpen();
+			if (editing)
+				m_clock.SetPaused(true);
+
+			if (activeScene != nullptr && m_levelEditor != nullptr)
+				m_levelEditor->Update(*activeScene, m_clock.GetUnscaledDeltaTime());
+
+			// Design mode freezes gameplay.
+			if (!editing)
+				m_sceneManager.Update(m_clock.GetDeltaTime()); // 3. game code (OnStart/OnUpdate)
+
+			if (!editing)
+				StepPhysics(); // 4. fixed-step physics
+			m_eventQueue->Dispatch(); // 5. dispatch events
 
 			m_renderer->BeginFrame(GetClearColor()); // 6. draw
 			m_sceneManager.Render();
 			RenderDebugDraw(); // NPC routes and states (US13), on top of the world
+			if (activeScene != nullptr && m_levelEditor != nullptr)
+				m_levelEditor->Render(*activeScene);
 			RenderTimeScale();
-			const Scene* activeScene = m_sceneManager.GetActiveScene();
 			m_fpsCounter->Update(
 				m_clock.GetUnscaledDeltaTime(), activeScene != nullptr ? activeScene->GetActiveObjectCount() : 0);
 			m_fpsCounter->Render();
@@ -159,6 +173,14 @@ namespace engine
 		return m_sceneManager;
 	}
 
+	void Engine::BindLevelEditor(LevelRegistry* registry, const std::string& manifestPath,
+		std::function<void()> rebindLevels)
+	{
+		if (m_levelEditor == nullptr)
+			return;
+		m_levelEditor->Bind(&m_sceneManager, registry, manifestPath, std::move(rebindLevels));
+	}
+
 	void Engine::HandleEngineHotkeys()
 	{
 		// Engine hotkeys, handled before game code sees input.
@@ -172,9 +194,17 @@ namespace engine
 			m_clock.SetTimeScale(m_clock.GetTimeScale() / 2.0f);
 		if (m_input->IsKeyPressed(KeyCode::Home))
 			m_clock.SetTimeScale(1.0f);
-		if (m_input->IsKeyPressed(KeyCode::P))
+		if (m_input->IsKeyPressed(KeyCode::P) && (m_levelEditor == nullptr || !m_levelEditor->IsOpen()))
 			m_clock.SetPaused(!m_clock.IsPaused());
-		// TODO(US105): a key opens the LevelEditor design mode.
+		if (m_input->IsKeyPressed(KeyCode::F2) && m_levelEditor != nullptr)
+		{
+			const bool wasOpen = m_levelEditor->IsOpen();
+			m_levelEditor->Toggle(m_sceneManager.GetActiveScene());
+			if (m_levelEditor->IsOpen() && !wasOpen)
+				m_clock.SetPaused(true);
+			else if (!m_levelEditor->IsOpen())
+				m_clock.SetPaused(false);
+		}
 	}
 
 	Color Engine::GetClearColor() const

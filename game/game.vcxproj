@@ -56,6 +56,7 @@
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\levels\CampaignLevels.h" />
     <ClInclude Include="src\levels\CampaignProgress.h" />
     <ClInclude Include="src\levels\LevelBounds.h" />
     <ClInclude Include="src\scenes\AiTestScene.h" />
@@ -86,6 +87,7 @@
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\levels\CampaignLevels.cpp" />
     <ClCompile Include="src\levels\CampaignProgress.cpp" />
     <ClCompile Include="src\scenes\AiTestScene.cpp" />
     <ClCompile Include="src\scenes\CampaignLevelScene.cpp" />
@@ -118,6 +120,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\ai\guard.json" />
+    <None Include="assets\levels\levels.json" />
     <None Include="assets\animations\player.json" />
     <None Include="assets\audio\.gitkeep" />
     <None Include="assets\audio\adventure.mp3" />

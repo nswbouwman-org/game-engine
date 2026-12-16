@@ -79,6 +79,13 @@ namespace engine
 			return false;
 		}
 
+		return ParseString(text);
+	}
+
+	bool JsonFacade::ParseString(const std::string& text)
+	{
+		Reset();
+
 		const nlohmann::json parsed = nlohmann::json::parse(text, nullptr, false);
 		if (parsed.is_discarded())
 		{
@@ -101,13 +108,18 @@ namespace engine
 			return false;
 		}
 
-		stream << m_document.dump(2) << '\n';
+		stream << DumpString(2) << '\n';
 		if (!stream)
 		{
 			m_lastError = "the file could not be written";
 			return false;
 		}
 		return true;
+	}
+
+	std::string JsonFacade::DumpString(int indent) const
+	{
+		return m_document.dump(indent);
 	}
 
 	const std::string& JsonFacade::GetLastError() const

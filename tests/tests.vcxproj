@@ -76,6 +76,8 @@
     <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
     <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
+    <ClCompile Include="..\engine\src\editor\LevelRegistry.cpp" />
+    <ClCompile Include="..\engine\src\editor\EditorCommand.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
     <ClCompile Include="..\engine\src\save\SaveData.cpp" />
     <ClCompile Include="..\engine\src\save\SaveDocument.cpp" />
@@ -83,6 +85,9 @@
     <ClCompile Include="src\SaveSystem_tests.cpp" />
     <ClCompile Include="..\engine\src\components\Sprite.cpp" />
     <ClCompile Include="src\LevelLoader_tests.cpp" />
+    <ClCompile Include="src\LevelRegistry_tests.cpp" />
+    <ClCompile Include="src\EditorCommand_tests.cpp" />
+    <ClCompile Include="src\EditorMath_tests.cpp" />
     <ClCompile Include="src\GameObject_tests.cpp" />
     <ClCompile Include="src\Clock_tests.cpp" />
     <ClCompile Include="src\HUD_tests.cpp" />

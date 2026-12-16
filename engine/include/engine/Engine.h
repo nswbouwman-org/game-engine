@@ -1,5 +1,6 @@
 #pragma once
 
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -21,6 +22,7 @@ namespace engine
 	class InputActions;
 	class FpsCounter;
 	class LevelEditor;
+	class LevelRegistry;
 
 	struct EngineSettings
 	{
@@ -62,6 +64,10 @@ namespace engine
 			void Shutdown();
 
 			SceneManager& GetSceneManager();
+
+			// US105: wire the level editor to the game's level manifest and rebind callback.
+			void BindLevelEditor(LevelRegistry* registry, const std::string& manifestPath,
+				std::function<void()> rebindLevels);
 
 		private:
 			void HandleEngineHotkeys();

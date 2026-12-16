@@ -1,0 +1,24 @@
+{
+  "levels": [
+    {
+      "id": "Level1",
+      "path": "assets/levels/level1.json"
+    },
+    {
+      "id": "Level2",
+      "path": "assets/levels/level2.json"
+    },
+    {
+      "id": "Level3",
+      "path": "assets/levels/level3.json"
+    },
+    {
+      "id": "Level4",
+      "path": "assets/levels/level4.json"
+    },
+    {
+      "id": "Level5",
+      "path": "assets/levels/level5.json"
+    }
+  ]
+}

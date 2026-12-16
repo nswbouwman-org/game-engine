@@ -67,6 +67,7 @@ namespace test
 				return !m_buttons.contains(button) && m_previousButtons.contains(button);
 			}
 			engine::Point GetMousePosition() const override { return mousePosition; }
+			float GetMouseWheelDelta() const override { return mouseWheelDelta; }
 
 			void AddKeyListener(engine::IKeyListener* listener) override { keyListeners.push_back(listener); }
 			void RemoveKeyListener(engine::IKeyListener* listener) override { std::erase(keyListeners, listener); }
@@ -78,6 +79,7 @@ namespace test
 
 			bool closeRequested = false;
 			engine::Point mousePosition;
+			float mouseWheelDelta = 0.0f;
 			std::vector<engine::IKeyListener*> keyListeners;
 			std::vector<engine::IMouseListener*> mouseListeners;
 

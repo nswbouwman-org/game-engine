@@ -1,5 +1,8 @@
 #include "levels/CampaignProgress.h"
 
+#include <algorithm>
+#include <cstdlib>
+#include <string>
 #include <vector>
 
 #include <engine/save/SaveData.h>
@@ -8,60 +11,60 @@
 namespace
 {
 
-	bool g_visited[CampaignProgress::Count + 1] = {};
-	bool g_completed[CampaignProgress::Count + 1] = {};
+	int g_count = 0;
+	std::vector<char> g_visited;
+	std::vector<char> g_completed;
 	std::string g_slot;
 	engine::SaveData g_data;
 
+	constexpr std::size_t IdPrefixLen = sizeof(CampaignProgress::IdPrefix) - 1;
+
 	bool InRange(int number)
 	{
-		return number >= 1 && number <= CampaignProgress::Count;
+		return number >= 1 && number <= g_count;
 	}
 
 	void ClearFlags()
 	{
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
-		{
-			g_visited[number] = false;
-			g_completed[number] = false;
-		}
+		std::fill(g_visited.begin(), g_visited.end(), 0);
+		std::fill(g_completed.begin(), g_completed.end(), 0);
 	}
 
-	std::vector<int> Collect(const bool* flags)
+	std::vector<int> Collect(const std::vector<char>& flags)
 	{
 		std::vector<int> numbers;
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
+		for (int number = 1; number <= g_count; ++number)
 		{
-			if (flags[number])
+			if (flags[static_cast<std::size_t>(number)] != 0)
 				numbers.push_back(number);
 		}
 		return numbers;
 	}
 
-	void Apply(const std::vector<int>& numbers, bool* flags)
+	void Apply(const std::vector<int>& numbers, std::vector<char>& flags)
 	{
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
-			flags[number] = false;
+		std::fill(flags.begin(), flags.end(), 0);
 		for (const int number : numbers)
 		{
 			if (InRange(number))
-				flags[number] = true;
+				flags[static_cast<std::size_t>(number)] = 1;
 		}
 	}
 
-	bool Unlocked(int number, const bool* visited, const bool* completed)
+	bool Unlocked(int number, const std::vector<char>& visited, const std::vector<char>& completed)
 	{
-		if (!CampaignProgress::IsEnabled(number))
+		if (!InRange(number))
 			return false;
 		if (number == 1)
 			return true;
-		return visited[number] || completed[number - 1];
+		return visited[static_cast<std::size_t>(number)] != 0 ||
+			   completed[static_cast<std::size_t>(number - 1)] != 0;
 	}
 
-	int HighestUnlocked(const bool* visited, const bool* completed)
+	int HighestUnlocked(const std::vector<char>& visited, const std::vector<char>& completed)
 	{
 		int best = 1;
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
+		for (int number = 1; number <= g_count; ++number)
 		{
 			if (Unlocked(number, visited, completed))
 				best = number;
@@ -69,22 +72,22 @@ namespace
 		return best;
 	}
 
-	int ClearedCount(const bool* completed)
+	int ClearedCount(const std::vector<char>& completed)
 	{
 		int count = 0;
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
+		for (int number = 1; number <= g_count; ++number)
 		{
-			if (CampaignProgress::IsEnabled(number) && completed[number])
+			if (completed[static_cast<std::size_t>(number)] != 0)
 				++count;
 		}
 		return count;
 	}
 
-	bool Occupied(const bool* visited, const bool* completed)
+	bool Occupied(const std::vector<char>& visited, const std::vector<char>& completed)
 	{
-		for (int number = 1; number <= CampaignProgress::Count; ++number)
+		for (int number = 1; number <= g_count; ++number)
 		{
-			if (visited[number] || completed[number])
+			if (visited[static_cast<std::size_t>(number)] != 0 || completed[static_cast<std::size_t>(number)] != 0)
 				return true;
 		}
 		return false;
@@ -112,6 +115,20 @@ namespace
 
 } // namespace
 
+void CampaignProgress::SetLevelCount(int count)
+{
+	if (count < 0)
+		count = 0;
+	g_count = count;
+	g_visited.resize(static_cast<std::size_t>(count) + 1, 0);
+	g_completed.resize(static_cast<std::size_t>(count) + 1, 0);
+}
+
+int CampaignProgress::Count()
+{
+	return g_count;
+}
+
 std::string CampaignProgress::SlotName(int index)
 {
 	return "slot" + std::to_string(index);
@@ -127,8 +144,8 @@ CampaignProgress::SlotPreview CampaignProgress::Preview(const std::string& slot)
 		return preview;
 	}
 
-	bool visited[Count + 1] = {};
-	bool completed[Count + 1] = {};
+	std::vector<char> visited(static_cast<std::size_t>(g_count) + 1, 0);
+	std::vector<char> completed(static_cast<std::size_t>(g_count) + 1, 0);
 	Apply(data.GetIntList("visitedLevels"), visited);
 	Apply(data.GetIntList("completedLevels"), completed);
 	preview.occupied = Occupied(visited, completed);
@@ -151,8 +168,8 @@ bool CampaignProgress::ContinueSlot(const std::string& slot)
 	if (!engine::SaveSystem::Load(slot, loaded))
 		return false;
 
-	bool visited[Count + 1] = {};
-	bool completed[Count + 1] = {};
+	std::vector<char> visited(static_cast<std::size_t>(g_count) + 1, 0);
+	std::vector<char> completed(static_cast<std::size_t>(g_count) + 1, 0);
 	Apply(loaded.GetIntList("visitedLevels"), visited);
 	Apply(loaded.GetIntList("completedLevels"), completed);
 	if (!Occupied(visited, completed))
@@ -175,43 +192,28 @@ int CampaignProgress::ContinueLevel()
 	return HighestUnlocked(g_visited, g_completed);
 }
 
+std::string CampaignProgress::NameFromNumber(int number)
+{
+	return std::string(IdPrefix) + std::to_string(number);
+}
+
 int CampaignProgress::NumberFromName(const std::string& levelName)
 {
-	if (levelName.rfind("Level", 0) != 0)
+	if (levelName.size() <= IdPrefixLen || levelName.compare(0, IdPrefixLen, IdPrefix) != 0)
 		return 0;
 
-	int number = 0;
-	for (std::size_t index = 5; index < levelName.size(); ++index)
-	{
-		const char digit = levelName[index];
-		if (digit < '0' || digit > '9')
-			return 0;
-		number = number * 10 + (digit - '0');
-	}
-	return number;
-}
-
-bool CampaignProgress::IsEnabled(int number)
-{
-	return InRange(number) && Enabled[number];
-}
-
-int CampaignProgress::LastListed()
-{
-	int last = 0;
-	for (int number = 1; number <= Count; ++number)
-	{
-		if (Enabled[number])
-			last = number;
-	}
-	return last;
+	char* end = nullptr;
+	const long number = std::strtol(levelName.c_str() + IdPrefixLen, &end, 10);
+	if (end == levelName.c_str() + IdPrefixLen || *end != '\0' || number < 1)
+		return 0;
+	return static_cast<int>(number);
 }
 
 void CampaignProgress::Visit(int number)
 {
 	if (!InRange(number))
 		return;
-	g_visited[number] = true;
+	g_visited[static_cast<std::size_t>(number)] = 1;
 	Store();
 }
 
@@ -219,7 +221,7 @@ void CampaignProgress::Complete(int number)
 {
 	if (!InRange(number))
 		return;
-	g_completed[number] = true;
+	g_completed[static_cast<std::size_t>(number)] = 1;
 	Store();
 }
 
@@ -232,12 +234,12 @@ void CampaignProgress::Reset()
 
 bool CampaignProgress::IsVisited(int number)
 {
-	return InRange(number) && g_visited[number];
+	return InRange(number) && g_visited[static_cast<std::size_t>(number)] != 0;
 }
 
 bool CampaignProgress::IsCompleted(int number)
 {
-	return InRange(number) && g_completed[number];
+	return InRange(number) && g_completed[static_cast<std::size_t>(number)] != 0;
 }
 
 bool CampaignProgress::IsUnlocked(int number)
