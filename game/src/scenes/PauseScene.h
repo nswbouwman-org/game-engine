@@ -8,6 +8,7 @@ class PauseScene : public engine::Scene
 	public:
 		void OnLoad() override;
 		void OnUpdate(float deltaTime) override;
+		void OnUnload() override;
 
 	private:
 		// The opening Escape is still down when this scene starts. The first update ignores it.

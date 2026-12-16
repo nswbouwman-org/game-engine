@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\mocks\MockNavigationFacade.h">
+    <ClInclude Include="src\mocks\MockAudioFacade.h">
       <Filter>src\mocks</Filter>
     </ClInclude>
     <ClInclude Include="src\mocks\MockRenderFacade.h">
@@ -28,6 +29,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\AI_tests.cpp">
+    <ClCompile Include="src\Audio_tests.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\Clock_tests.cpp">
@@ -65,6 +67,12 @@
     </ClCompile>
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveData.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveDocument.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveSystem.cpp" />
+    <ClCompile Include="src\SaveSystem_tests.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="..\engine\src\world\Scene.cpp" />
     <ClCompile Include="src\Level_tests.cpp">
       <Filter>src</Filter>

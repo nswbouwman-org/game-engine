@@ -57,6 +57,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\mocks\MockAudioFacade.h" />
     <ClInclude Include="src\mocks\MockInputFacade.h" />
     <ClInclude Include="src\mocks\MockNavigationFacade.h" />
     <ClInclude Include="src\mocks\SceneManagerTestAccess.h" />
@@ -76,6 +77,10 @@
     <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveData.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveDocument.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveSystem.cpp" />
+    <ClCompile Include="src\SaveSystem_tests.cpp" />
     <ClCompile Include="..\engine\src\components\Sprite.cpp" />
     <ClCompile Include="src\LevelLoader_tests.cpp" />
     <ClCompile Include="src\GameObject_tests.cpp" />
@@ -101,6 +106,9 @@
     <ClCompile Include="..\engine\src\ai\NavigationAgent.cpp" />
     <ClCompile Include="..\engine\src\core\DebugDraw.cpp" />
     <ClCompile Include="src\AI_tests.cpp" />
+    <ClCompile Include="..\engine\src\audio\Audio.cpp" />
+    <ClCompile Include="..\engine\src\components\AudioSource.cpp" />
+    <ClCompile Include="src\Audio_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

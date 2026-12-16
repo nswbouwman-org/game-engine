@@ -32,6 +32,9 @@ namespace engine
 			// this path is the fallback (and the main source on other platforms). Empty skips the file.
 			std::string iconPath;
 
+			// Seconds that one music track takes to fade into the next (US12). 0 switches at once.
+			float musicCrossfadeSeconds = 1.0f;
+
 			// Limits for gameplay speed (US06).
 			float minTimeScale = 0.25f;
 			float maxTimeScale = 4.0f;

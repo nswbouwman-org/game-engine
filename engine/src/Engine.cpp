@@ -60,6 +60,7 @@ namespace engine
 			m_input = std::make_unique<InputFacade>(m_renderer->GetWindow());
 			m_inputActions = std::make_unique<InputActions>();
 			m_audio = std::make_unique<AudioFacade>();
+			m_audio->SetCrossfadeDuration(settings.musicCrossfadeSeconds);
 			m_physics = std::make_unique<PhysicsFacade>(*m_eventQueue);
 			m_json = std::make_unique<JsonFacade>();
 			m_navigation = std::make_unique<NavigationFacade>();
@@ -120,6 +121,7 @@ namespace engine
 			m_renderer->EndFrame();
 
 			m_sceneManager.EndFrame(m_clock.GetUnscaledDeltaTime()); // 7. cleanup and switch scenes
+			m_audio->Update(m_clock.GetUnscaledDeltaTime());         //    music fades (US12), also while paused
 		}
 	}
 

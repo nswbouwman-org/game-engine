@@ -1,6 +1,7 @@
 #include "engine/input/Input.h"
 
 #include "facades/IInputFacade.h"
+#include "input/ClickClaim.h"
 #include "input/InputActions.h"
 #include "services/ServiceLocator.h"
 
@@ -12,6 +13,13 @@ namespace engine
 	namespace
 	{
 
+		int g_clickClaims = 0;
+
+		bool IsClickClaimed()
+		{
+			return g_clickClaims > 0;
+		}
+
 		// Was this key or button down last frame? Derived from Held/Pressed/Released of this frame.
 		bool WasKeyHeld(const IInputFacade& input, KeyCode key)
 		{
@@ -20,6 +28,10 @@ namespace engine
 
 		bool WasButtonHeld(const IInputFacade& input, MouseButton button)
 		{
+			// A claimed press already belongs to another scene, so it is not a new edge.
+			if (IsClickClaimed() && input.IsMouseButtonHeld(button))
+				return true;
+
 			return (input.IsMouseButtonHeld(button) && !input.IsMouseButtonPressed(button)) ||
 				   input.IsMouseButtonReleased(button);
 		}
@@ -58,6 +70,16 @@ namespace engine
 
 	} // namespace
 
+	ClickClaim::ClickClaim()
+	{
+		++g_clickClaims;
+	}
+
+	ClickClaim::~ClickClaim()
+	{
+		--g_clickClaims;
+	}
+
 	bool Input::GetKey(KeyCode key)
 	{
 		const IInputFacade* input = ServiceLocator::Get<IInputFacade>();
@@ -84,6 +106,9 @@ namespace engine
 
 	bool Input::GetMouseButtonDown(MouseButton button)
 	{
+		if (IsClickClaimed())
+			return false;
+
 		const IInputFacade* input = ServiceLocator::Get<IInputFacade>();
 		return input != nullptr && input->IsMouseButtonPressed(button);
 	}

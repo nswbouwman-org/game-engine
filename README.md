@@ -5,7 +5,7 @@ The repository contains three projects in one Visual Studio solution:
 
 - **engine**: the engine itself, as a static library (`engine.lib`).
 - **game**: the validation app. Uses the engine exactly as a game developer would.
-- **tests**: console program with tests (`tests/src/Clock_tests.cpp`, `tests/src/HUD_tests.cpp`, `tests/src/LevelLoader_tests.cpp`).
+- **tests**: console program with tests (`tests/src/Clock_tests.cpp`, `tests/src/HUD_tests.cpp`, `tests/src/LevelLoader_tests.cpp`, `tests/src/SaveSystem_tests.cpp`).
 
 Libraries: SFML 3 (graphics, input, audio), Box2D 3 (physics), libtcod (AI), nlohmann-json (levels and saves) and Catch2 (tests).
 They are fetched automatically by **vcpkg**. CMake is not needed.

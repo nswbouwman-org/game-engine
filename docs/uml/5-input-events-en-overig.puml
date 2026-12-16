@@ -121,9 +121,28 @@ package "Level, save en AI" <<api>> {
     +name : string
     +position : Point
   }
-  class "SaveSystem  (US11)" as SaveSystem {
-    +{static} Save(slot : string) : bool
-    +{static} Load(slot : string) : bool
+  class SaveData {
+    +Clear()
+    +Has(key : string) : bool
+    +Remove(key : string)
+    +SetInt(key : string, value : int)
+    +SetNumber(key : string, value : number)
+    +SetString(key : string, value : string)
+    +SetBool(key : string, value : bool)
+    +SetIntList(key : string, values : int[])
+    +SetNumberList(key : string, values : number[])
+    +SetStringList(key : string, values : string[])
+    +GetInt(key : string) : int
+    +GetString(key : string) : string
+    +GetBool(key : string) : bool
+    +GetIntList(key : string) : int[]
+    +GetStringList(key : string) : string[]
+  }
+  class SaveSystem {
+    +{static} SupportedVersion : int
+    +{static} SetDirectory(directory : string)
+    +{static} Load(slot : string, data : SaveData) : bool
+    +{static} Save(slot : string, data : SaveData) : bool
   }
 }
 
@@ -137,6 +156,10 @@ package "Interne systemen" <<intern>> {
     +Toggle()
     +CreateObject(scene) : GameObject*
     +SaveScene(scene, path) : bool
+  }
+  class SaveDocument <<intern>> {
+    +Read(json, records) : bool
+    +Write(json, records)
   }
 }
 
@@ -154,6 +177,8 @@ IEventListener ..> Event
 
 LevelLoader ..> SpawnPoint
 LevelEditor ..> LevelLoader : zelfde levelformaat
+SaveSystem ..> SaveData
+SaveSystem ..> SaveDocument : JSON via IJsonFacade
 
 ' plaatsing
 Input -[hidden]down- IKeyListener

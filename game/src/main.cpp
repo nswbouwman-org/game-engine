@@ -18,6 +18,7 @@
 #include "scenes/LevelSelectScene.h"
 #include "scenes/MenuScene.h"
 #include "scenes/PauseScene.h"
+#include "scenes/SaveSlotScene.h"
 #include "scenes/SettingsScene.h"
 #include "scenes/WinScene.h"
 
@@ -31,6 +32,7 @@ int main()
 	engine::EngineSettings settings;
 	settings.windowTitle = "Dungeon Fawler";
 	settings.iconPath = "assets/icon.png";
+	settings.musicCrossfadeSeconds = 1.5f; // US12: one track fades into the next over 1.5 seconds
 	if (!engine.Init(settings))
 		return 1;
 
@@ -45,6 +47,7 @@ int main()
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
 	scenes.RegisterScene<AiTestScene>("AiTest");
+	scenes.RegisterScene<SaveSlotScene>("Saves");
 
 	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.
 	constexpr int levelCount = 10;

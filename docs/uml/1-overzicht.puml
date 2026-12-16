@@ -26,7 +26,7 @@ rectangle API #F1F8F2;line:2E7D32 [
 
 <#FFFFFF,#A5D6A7>|= Startup |= World |= Components |= UI |= Input & events |= Level, save & AI |= Tijd & types |
 | Engine | SceneManager | Component | UIObject | Input | LevelLoader, SpawnPoint | Clock |
-| EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveSystem | Timer |
+| EngineSettings | Scene | BehaviourScript | Text | KeyCode, MouseButton | SaveData, SaveSystem | Timer |
 | | GameObject | Sprite | Button | IKeyListener | NavigationAgent | Logger |
 | | Transform | Animator, Tween | HealthBar | IMouseListener | AIStateMachine | DebugDraw |
 | | Camera | AudioSource | Image | Event, CollisionEvent, AnimationEvent | | Point, Color, IntRect |
@@ -43,7 +43,7 @@ rectangle INT #FAFAFA;line:757575 [
 | IAudioFacade | AudioFacade | | WindowIcon |
 | IPhysicsFacade | PhysicsFacade | | |
 | INavigationFacade | NavigationFacade | | |
-| IJsonFacade | JsonFacade | | |
+| IJsonFacade | JsonFacade | | SaveDocument |
 ]
 
 rectangle LIB #FFF8F0;line:E65100 [
