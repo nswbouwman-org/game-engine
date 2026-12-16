@@ -189,7 +189,7 @@ namespace engine
 		if (m_input->IsKeyPressed(KeyCode::F2) && m_levelEditor != nullptr)
 		{
 			const bool wasOpen = m_levelEditor->IsOpen();
-			m_levelEditor->Toggle();
+			m_levelEditor->Toggle(m_sceneManager.GetActiveScene());
 			if (m_levelEditor->IsOpen() && !wasOpen)
 				m_clock.SetPaused(true);
 			else if (!m_levelEditor->IsOpen())

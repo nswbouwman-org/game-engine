@@ -25,7 +25,7 @@ namespace engine
 
 			LevelEditor();
 
-			void Toggle();
+			void Toggle(Scene* scene);
 			bool IsOpen() const;
 
 			void Bind(SceneManager* scenes, LevelRegistry* registry, const std::string& manifestPath,
@@ -42,6 +42,9 @@ namespace engine
 			GameObject* PickObject(Scene& scene, Point world) const;
 			void ClearSelection();
 			void SetSelection(GameObject* object);
+			void DetachCamera(Scene& scene);
+			void ReattachCamera(Scene& scene);
+			void PanCamera(Scene& scene, float deltaTime);
 			void HandleHotkeys(Scene& scene);
 			void HandleMouse(Scene& scene);
 			void PlacePaletteItem(Scene& scene, Point world);
@@ -54,6 +57,7 @@ namespace engine
 
 			bool m_isOpen = false;
 			GameObject* m_selection = nullptr;
+			GameObject* m_cameraFollowParent = nullptr;
 			bool m_dragging = false;
 			Point m_dragStartWorld{};
 			Point m_dragOriginPos{};

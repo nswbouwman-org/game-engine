@@ -57,13 +57,14 @@ The left palette scans `assets/sprites` for `.png`/`.bmp` when design mode opens
 | --- | --- |
 | Click palette / mouse wheel | Browse sprites; with no selection, click world to place; with a selection, palette sets that object's sprite |
 | LMB | Select / drag world objects (middle of the screen; side panels ignore world clicks) |
+| WASD | Pan the camera (detached from the player while editing) |
 | Delete / Backspace | Remove selection |
 | Ctrl+S | Save US01 JSON (`scene.GetLevelPath()`, or `assets/levels/<scene>.json`) |
 | Ctrl+Z / Y | Undo / redo |
 | Ctrl+N | Create a new empty level in `levels.json` (+ minimal JSON: spawn, empty `objects`, no asset paths) |
 | Ctrl+Delete | Remove current level from the manifest (refuses if it is the only entry) |
 | Ctrl+Up/Down | Reorder current level in the manifest |
-| F2 | Exit design mode (unpause) |
+| F2 | Exit design mode (unpause; camera follows the player again) |
 
 Ctrl+Delete removes the entry from the manifest only; the level JSON file stays on disk.
 

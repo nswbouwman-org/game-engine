@@ -23,16 +23,93 @@ namespace engine
 
 	LevelEditor::LevelEditor() = default;
 
-	void LevelEditor::Toggle()
+	void LevelEditor::Toggle(Scene* scene)
 	{
 		m_isOpen = !m_isOpen;
 		ClearSelection();
 		m_dragging = false;
 		m_placeMode = false;
 		if (m_isOpen)
+		{
 			m_palette.Refresh();
+			if (scene != nullptr)
+				DetachCamera(*scene);
+		}
 		else
+		{
+			if (scene != nullptr)
+				ReattachCamera(*scene);
 			m_history.Clear();
+		}
+	}
+
+	void LevelEditor::DetachCamera(Scene& scene)
+	{
+		Camera* camera = scene.GetMainCamera();
+		if (camera == nullptr)
+		{
+			m_cameraFollowParent = nullptr;
+			return;
+		}
+
+		m_cameraFollowParent = camera->GetParent();
+		const Point world = camera->GetWorldPosition();
+		camera->SetParent(nullptr);
+		camera->GetTransform().position = world;
+	}
+
+	void LevelEditor::ReattachCamera(Scene& scene)
+	{
+		Camera* camera = scene.GetMainCamera();
+		if (camera == nullptr)
+		{
+			m_cameraFollowParent = nullptr;
+			return;
+		}
+
+		GameObject* parent = m_cameraFollowParent;
+		m_cameraFollowParent = nullptr;
+		if (parent == nullptr)
+			return;
+		if (scene.FindByName(parent->name) != parent)
+			return;
+
+		const Point world = camera->GetWorldPosition();
+		const Point parentWorld = parent->GetWorldPosition();
+		camera->SetParent(parent);
+		camera->GetTransform().position = { world.x - parentWorld.x, world.y - parentWorld.y };
+	}
+
+	void LevelEditor::PanCamera(Scene& scene, float deltaTime)
+	{
+		if (Input::GetKey(KeyCode::LControl))
+			return;
+
+		Camera* camera = scene.GetMainCamera();
+		if (camera == nullptr)
+			return;
+
+		Point direction{};
+		if (Input::GetKey(KeyCode::A))
+			direction.x -= 1.0f;
+		if (Input::GetKey(KeyCode::D))
+			direction.x += 1.0f;
+		if (Input::GetKey(KeyCode::W))
+			direction.y -= 1.0f;
+		if (Input::GetKey(KeyCode::S))
+			direction.y += 1.0f;
+
+		const float length = std::sqrt(direction.x * direction.x + direction.y * direction.y);
+		if (length <= 0.0f)
+			return;
+
+		direction.x /= length;
+		direction.y /= length;
+
+		constexpr float PanSpeed = 500.0f;
+		Point& position = camera->GetTransform().position;
+		position.x += direction.x * PanSpeed * deltaTime;
+		position.y += direction.y * PanSpeed * deltaTime;
 	}
 
 	bool LevelEditor::IsOpen() const
@@ -346,7 +423,7 @@ namespace engine
 		}
 	}
 
-	void LevelEditor::Update(Scene& scene, float /*deltaTime*/)
+	void LevelEditor::Update(Scene& scene, float deltaTime)
 	{
 		if (!m_isOpen)
 			return;
@@ -357,6 +434,7 @@ namespace engine
 		if (m_selection != nullptr && scene.FindByName(m_selection->name) != m_selection)
 			m_selection = nullptr;
 
+		PanCamera(scene, deltaTime);
 		HandleHotkeys(scene);
 		HandleMouse(scene);
 	}
@@ -377,12 +455,13 @@ namespace engine
 
 		renderer->DrawText("DESIGN MODE", FontPath, 22, { 16.0f, 12.0f }, Accent);
 		renderer->DrawText("F2 exit", FontPath, 14, { 16.0f, 40.0f }, PanelFg);
-		renderer->DrawText("palette: place / set sprite", FontPath, 14, { 16.0f, 58.0f }, PanelFg);
-		renderer->DrawText("Ctrl+S save  Z/Y undo", FontPath, 14, { 16.0f, 76.0f }, PanelFg);
-		renderer->DrawText("Del/Backspace object", FontPath, 14, { 16.0f, 94.0f }, PanelFg);
-		renderer->DrawText("Ctrl+N new level", FontPath, 14, { 16.0f, 112.0f }, PanelFg);
-		renderer->DrawText("Ctrl+Del remove level", FontPath, 14, { 16.0f, 130.0f }, PanelFg);
-		renderer->DrawText("Ctrl+Up/Down reorder", FontPath, 14, { 16.0f, 148.0f }, PanelFg);
+		renderer->DrawText("WASD pan camera", FontPath, 14, { 16.0f, 58.0f }, PanelFg);
+		renderer->DrawText("palette: place / set sprite", FontPath, 14, { 16.0f, 76.0f }, PanelFg);
+		renderer->DrawText("Ctrl+S save  Z/Y undo", FontPath, 14, { 16.0f, 94.0f }, PanelFg);
+		renderer->DrawText("Del/Backspace object", FontPath, 14, { 16.0f, 112.0f }, PanelFg);
+		renderer->DrawText("Ctrl+N new level", FontPath, 14, { 16.0f, 130.0f }, PanelFg);
+		renderer->DrawText("Ctrl+Del remove level", FontPath, 14, { 16.0f, 148.0f }, PanelFg);
+		renderer->DrawText("Ctrl+Up/Down reorder", FontPath, 14, { 16.0f, 166.0f }, PanelFg);
 
 		m_palette.Draw(*renderer, m_uiHits, windowSize.y);
 

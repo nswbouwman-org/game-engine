@@ -27,7 +27,7 @@ namespace engine
 		inline constexpr Color PanelFg{ 0.95f, 0.96f, 1.0f, 1.0f };
 		inline constexpr Color Accent{ 0.35f, 0.75f, 1.0f, 1.0f };
 		inline constexpr float LeftPanelWidth = 210.0f;
-		inline constexpr float PaletteListTop = 230.0f;
+		inline constexpr float PaletteListTop = 248.0f;
 		inline constexpr float PaletteRowHeight = 28.0f;
 		inline constexpr float PaletteThumbSize = 22.0f;
 		inline constexpr int PaletteHitBase = 100;
