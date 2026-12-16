@@ -21,6 +21,7 @@
 #include "scenes/SaveSlotScene.h"
 #include "scenes/SettingsScene.h"
 #include "scenes/WinScene.h"
+#include "scenes/PhysicsDemoScene.h"
 
 int main()
 {
@@ -47,6 +48,7 @@ int main()
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
 	scenes.RegisterScene<AiTestScene>("AiTest");
+	scenes.RegisterScene<PhysicsDemoScene>("PhysicsDemo");
 	scenes.RegisterScene<SaveSlotScene>("Saves");
 
 	// US07: the order of registration is the order of the levels. US02 loads each one behind the loading screen.

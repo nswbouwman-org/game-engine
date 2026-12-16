@@ -70,4 +70,7 @@ void MenuScene::OnLoad()
 
 	// T opens the AI test field (US13): 20 guards between 80 rocks.
 	CreateGameObject("AiTestKey")->AddComponent<SceneSwitcher>(engine::KeyCode::T, "AiTest");
+
+	// Z opens the physics test field (US14).
+	CreateGameObject("PhysicsTestKey")->AddComponent<SceneSwitcher>(engine::KeyCode::Z, "PhysicsDemo");
 }

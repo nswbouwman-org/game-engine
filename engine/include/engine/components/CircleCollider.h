@@ -9,6 +9,8 @@ namespace engine
 	{
 		public:
 			float radius = 16.0f; // pixels
+
+			ColliderShape GetShape() const override { return ColliderShape::Circle; }
 	};
 
 } // namespace engine

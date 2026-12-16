@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <string>
 
 #include "engine/core/Color.h"
@@ -21,6 +22,9 @@ namespace engine
 
 			static void SetEnabled(bool isEnabled);
 			static bool IsEnabled();
+
+			// How many lines are waiting to be drawn this frame. For unit tests of the debug view.
+			static std::size_t GetLineCount();
 
 		private:
 			friend class Engine; // only Engine draws the collected shapes, at the end of the frame

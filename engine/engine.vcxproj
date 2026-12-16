@@ -119,6 +119,9 @@
     <ClInclude Include="src\platform\WindowIcon.h" />
     <ClInclude Include="src\services\EventQueue.h" />
     <ClInclude Include="src\services\ServiceLocator.h" />
+    <ClInclude Include="include\engine\physics\Physics.h" />
+    <ClInclude Include="src\physics\FixedTimestep.h" />
+    <ClInclude Include="src\physics\BodyBuilder.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp" />
@@ -164,6 +167,8 @@
     <ClCompile Include="src\world\GameObject.cpp" />
     <ClCompile Include="src\world\Scene.cpp" />
     <ClCompile Include="src\world\SceneManager.cpp" />
+    <ClCompile Include="src\components\Collider.cpp" />
+    <ClCompile Include="src\physics\Physics.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
