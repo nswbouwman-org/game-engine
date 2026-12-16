@@ -92,3 +92,17 @@ void CampaignLevelScene::OnLoad()
 	CreateVitals();
 	CreateControls();
 }
+
+void CampaignLevelScene::OnStart()
+{
+	// OnLoad runs on a background thread while the loading screen shows. The grid and the guards are made
+	// here, on the main thread, once every object of the level exists (US13).
+	BuildNavigationGrid();
+
+	if (const engine::GameObject* goal = FindByName("Goal"))
+	{
+		const engine::Point position = goal->GetWorldPosition();
+		SpawnGuard({ position.x - 160.0f, position.y + 96.0f });
+		SpawnGuard({ position.x + 160.0f, position.y - 96.0f });
+	}
+}

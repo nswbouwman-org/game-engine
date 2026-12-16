@@ -7,11 +7,13 @@
 
 #include "debug/FpsCounter.h"
 #include "editor/LevelEditor.h"
+#include "engine/core/DebugDraw.h"
 #include "engine/core/Logger.h"
 #include "engine/world/Camera.h"
 #include "facades/AudioFacade.h"
 #include "facades/InputFacade.h"
 #include "facades/JsonFacade.h"
+#include "facades/NavigationFacade.h"
 #include "facades/PhysicsFacade.h"
 #include "facades/RenderFacade.h"
 #include "input/InputActions.h"
@@ -61,6 +63,7 @@ namespace engine
 			m_audio->SetCrossfadeDuration(settings.musicCrossfadeSeconds);
 			m_physics = std::make_unique<PhysicsFacade>(*m_eventQueue);
 			m_json = std::make_unique<JsonFacade>();
+			m_navigation = std::make_unique<NavigationFacade>();
 			m_fpsCounter = std::make_unique<FpsCounter>();
 			m_levelEditor = std::make_unique<LevelEditor>();
 		}
@@ -78,6 +81,7 @@ namespace engine
 		ServiceLocator::Provide<IAudioFacade>(m_audio.get());
 		ServiceLocator::Provide<IPhysicsFacade>(m_physics.get());
 		ServiceLocator::Provide<IJsonFacade>(m_json.get());
+		ServiceLocator::Provide<INavigationFacade>(m_navigation.get());
 		ServiceLocator::Provide<EventQueue>(m_eventQueue.get());
 		ServiceLocator::Provide<Clock>(&m_clock);
 
@@ -108,12 +112,12 @@ namespace engine
 
 			m_renderer->BeginFrame(GetClearColor()); // 6. draw
 			m_sceneManager.Render();
+			RenderDebugDraw(); // NPC routes and states (US13), on top of the world
 			RenderTimeScale();
 			const Scene* activeScene = m_sceneManager.GetActiveScene();
 			m_fpsCounter->Update(
 				m_clock.GetUnscaledDeltaTime(), activeScene != nullptr ? activeScene->GetActiveObjectCount() : 0);
 			m_fpsCounter->Render();
-			// TODO(US13/US14): draw DebugDraw last.
 			m_renderer->EndFrame();
 
 			m_sceneManager.EndFrame(m_clock.GetUnscaledDeltaTime()); // 7. cleanup and switch scenes
@@ -129,6 +133,7 @@ namespace engine
 		// Then unregister services, in reverse order.
 		ServiceLocator::Provide<Clock>(nullptr);
 		ServiceLocator::Provide<EventQueue>(nullptr);
+		ServiceLocator::Provide<INavigationFacade>(nullptr);
 		ServiceLocator::Provide<IJsonFacade>(nullptr);
 		ServiceLocator::Provide<IPhysicsFacade>(nullptr);
 		ServiceLocator::Provide<IAudioFacade>(nullptr);
@@ -138,6 +143,7 @@ namespace engine
 
 		m_levelEditor.reset();
 		m_fpsCounter.reset();
+		m_navigation.reset();
 		m_json.reset();
 		m_physics.reset();
 		m_audio.reset();
@@ -158,6 +164,8 @@ namespace engine
 		// Engine hotkeys, handled before game code sees input.
 		if (m_input->IsKeyPressed(KeyCode::F1))
 			m_fpsCounter->Toggle();
+		if (m_input->IsKeyPressed(KeyCode::F2))
+			DebugDraw::SetEnabled(!DebugDraw::IsEnabled());
 		if (m_input->IsKeyPressed(KeyCode::PageUp))
 			m_clock.SetTimeScale(m_clock.GetTimeScale() * 2.0f);
 		if (m_input->IsKeyPressed(KeyCode::PageDown))
@@ -193,6 +201,19 @@ namespace engine
 			m_physics->Step(fixedDeltaTime);
 			m_physicsAccumulator -= fixedDeltaTime;
 		}
+	}
+
+	void Engine::RenderDebugDraw()
+	{
+		// DebugDraw uses world pixels, so draw it from the camera of the world (also under a pause menu).
+		const Scene* scene = m_sceneManager.GetBaseScene();
+		const Camera* camera = scene != nullptr ? scene->GetMainCamera() : nullptr;
+		if (DebugDraw::IsEnabled() && camera != nullptr)
+		{
+			m_renderer->SetWorldView(camera->GetWorldPosition(), camera->zoom);
+			DebugDraw::Render();
+		}
+		DebugDraw::Clear();
 	}
 
 	void Engine::RenderTimeScale()

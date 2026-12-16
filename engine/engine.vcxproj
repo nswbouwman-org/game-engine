@@ -50,6 +50,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="include\engine\ai\AIStateMachine.h" />
+    <ClInclude Include="include\engine\ai\Navigation.h" />
     <ClInclude Include="include\engine\ai\NavigationAgent.h" />
     <ClInclude Include="include\engine\components\Animator.h" />
     <ClInclude Include="include\engine\audio\Audio.h" />
@@ -121,6 +122,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp" />
+    <ClCompile Include="src\ai\Navigation.cpp" />
     <ClCompile Include="src\ai\NavigationAgent.cpp" />
     <ClCompile Include="src\components\Animator.cpp" />
     <ClCompile Include="src\audio\Audio.cpp" />

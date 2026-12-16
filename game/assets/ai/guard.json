@@ -1,0 +1,18 @@
+{
+  "target": "Player",
+  "detectionRange": 260,
+  "loseRange": 420,
+  "wanderRadius": 160,
+  "start": "Wander",
+  "states": {
+    "Wander": { "behaviour": "wander", "speed": 60 },
+    "Chase": { "behaviour": "chase", "speed": 140 },
+    "Return": { "behaviour": "return", "speed": 90 }
+  },
+  "transitions": [
+    { "from": "Wander", "to": "Chase", "if": "seesPlayer" },
+    { "from": "Chase", "to": "Return", "if": "playerFar" },
+    { "from": "Return", "to": "Chase", "if": "seesPlayer" },
+    { "from": "Return", "to": "Wander", "if": "atHome" }
+  ]
+}
