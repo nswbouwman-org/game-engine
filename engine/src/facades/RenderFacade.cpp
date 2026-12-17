@@ -1,7 +1,10 @@
 #include "facades/RenderFacade.h"
 
+#include "facades/LogicalScreen.h"
+
 #include <algorithm>
 #include <cstdint>
+#include <string>
 
 #include "engine/core/Logger.h"
 
@@ -9,14 +12,37 @@ namespace engine
 {
 
 	RenderFacade::RenderFacade(unsigned width, unsigned height, const std::string& title)
-		: m_window(sf::VideoMode({ width, height }), title)
+		: m_window((WindowIcon::PrepareProcess(), sf::VideoMode({ width, height })), title)
 	{
 		m_window.setVerticalSyncEnabled(true);
+		WindowIcon::PublishTaskbar(m_window.getNativeHandle());
+	}
+
+	void RenderFacade::SetIcon(const std::string& path)
+	{
+#ifdef _WIN32
+		m_windowIcon.Apply(m_window.getNativeHandle(), path);
+#else
+		if (path.empty())
+			return;
+
+		sf::Image icon;
+		if (!icon.loadFromFile(path))
+		{
+			Logger::LogWarning("Window icon not found: " + path);
+			return;
+		}
+
+		m_window.setIcon(icon);
+#endif
 	}
 
 	void RenderFacade::BeginFrame(Color clearColor)
 	{
-		m_window.clear(ToSfml(clearColor));
+		// Black outside the 16:9 picture. The logical screen is then filled with the scene color.
+		m_window.clear(sf::Color::Black);
+		SetScreenView();
+		DrawRect({ 0.0f, 0.0f }, { LogicalWidth, LogicalHeight }, clearColor);
 	}
 
 	void RenderFacade::EndFrame()
@@ -29,23 +55,36 @@ namespace engine
 		return m_window.isOpen();
 	}
 
+	sf::FloatRect RenderFacade::LogicalViewportRect() const
+	{
+		const sf::Vector2u window = m_window.getSize();
+		float x = 0.0f;
+		float y = 0.0f;
+		float width = 1.0f;
+		float height = 1.0f;
+		LogicalViewport(static_cast<float>(window.x), static_cast<float>(window.y), x, y, width, height);
+		return sf::FloatRect({ x, y }, { width, height });
+	}
+
 	void RenderFacade::SetWorldView(Point center, float zoom)
 	{
 		const float safeZoom = zoom > 0.0f ? zoom : 1.0f;
-		const sf::Vector2f size = sf::Vector2f(m_window.getSize()) / safeZoom;
-		m_window.setView(sf::View({ center.x, center.y }, size));
+		const sf::Vector2f size{ LogicalWidth / safeZoom, LogicalHeight / safeZoom };
+		sf::View view({ center.x, center.y }, size);
+		view.setViewport(LogicalViewportRect());
+		m_window.setView(view);
 	}
 
 	void RenderFacade::SetScreenView()
 	{
-		const sf::Vector2u size = m_window.getSize();
-		m_window.setView(sf::View(sf::FloatRect({ 0.0f, 0.0f }, { static_cast<float>(size.x), static_cast<float>(size.y) })));
+		sf::View view(sf::FloatRect({ 0.0f, 0.0f }, { LogicalWidth, LogicalHeight }));
+		view.setViewport(LogicalViewportRect());
+		m_window.setView(view);
 	}
 
 	Point RenderFacade::GetWindowSize() const
 	{
-		const sf::Vector2u size = m_window.getSize();
-		return { static_cast<float>(size.x), static_cast<float>(size.y) };
+		return { LogicalWidth, LogicalHeight };
 	}
 
 	void RenderFacade::DrawSprite(const std::string& texturePath, Point position, float rotation, Point scale,
@@ -102,6 +141,12 @@ namespace engine
 		rect.setPosition({ position.x, position.y });
 		rect.setFillColor(ToSfml(color));
 		m_window.draw(rect);
+	}
+
+	void RenderFacade::DrawLine(Point from, Point to, Color color)
+	{
+		const sf::Vertex line[] = { { { from.x, from.y }, ToSfml(color) }, { { to.x, to.y }, ToSfml(color) } };
+		m_window.draw(line, 2, sf::PrimitiveType::Lines);
 	}
 
 	sf::RenderWindow& RenderFacade::GetWindow()

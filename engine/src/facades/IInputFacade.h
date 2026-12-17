@@ -17,6 +17,7 @@ namespace engine
 			// Reads all window events. Engine calls this once per frame.
 			virtual void Poll() = 0;
 			virtual bool IsCloseRequested() const = 0;
+			virtual void RequestClose() = 0;
 
 			virtual bool IsKeyHeld(KeyCode key) const = 0;
 			virtual bool IsKeyPressed(KeyCode key) const = 0;  // pressed this frame
@@ -26,6 +27,9 @@ namespace engine
 			virtual bool IsMouseButtonPressed(MouseButton button) const = 0;
 			virtual bool IsMouseButtonReleased(MouseButton button) const = 0;
 			virtual Point GetMousePosition() const = 0;
+
+			// Sum of mouse-wheel notches this frame (positive = away from user / "up").
+			virtual float GetMouseWheelDelta() const = 0;
 
 			// Input events (US03 Medium). Poll() sends every change to the registered listeners.
 			virtual void AddKeyListener(IKeyListener* listener) = 0;

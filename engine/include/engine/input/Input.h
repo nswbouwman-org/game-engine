@@ -39,6 +39,12 @@ namespace engine
 			// Position in screen pixels (not in the world).
 			static Point GetMousePosition();
 
+			// Mouse-wheel notches this frame (positive = scroll up / away from user).
+			static float GetMouseWheelDelta();
+
+			// Closes the window at the end of the frame, the same as the window's close button.
+			static void RequestQuit();
+
 			// ----- Actions (US03 Medium) -----
 
 			// Reads the action -> keys mapping from a JSON file. On error: log message, no crash.

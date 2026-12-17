@@ -16,10 +16,9 @@ namespace engine
 	{
 		public:
 			std::string clip;
+			float volume = 1.0f; // 0..1, multiplied by the effects volume (US12 Medium)
 
 			void Play();
-
-			// TODO(US12 Medium): volume. TODO(US12 Maximum): left/right pan and distance to the player.
 	};
 
 } // namespace engine

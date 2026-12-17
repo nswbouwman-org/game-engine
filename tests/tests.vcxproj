@@ -57,7 +57,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\mocks\MockAudioFacade.h" />
     <ClInclude Include="src\mocks\MockInputFacade.h" />
+    <ClInclude Include="src\mocks\MockNavigationFacade.h" />
     <ClInclude Include="src\mocks\SceneManagerTestAccess.h" />
     <ClInclude Include="src\mocks\SceneTestAccess.h" />
     <ClInclude Include="src\mocks\MockRenderFacade.h" />
@@ -74,13 +76,24 @@
     <ClCompile Include="..\engine\src\input\KeyNames.cpp" />
     <ClCompile Include="..\engine\src\services\EventQueue.cpp" />
     <ClCompile Include="..\engine\src\level\LevelLoader.cpp" />
+    <ClCompile Include="..\engine\src\editor\LevelRegistry.cpp" />
+    <ClCompile Include="..\engine\src\editor\EditorCommand.cpp" />
     <ClCompile Include="..\engine\src\facades\JsonFacade.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveData.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveDocument.cpp" />
+    <ClCompile Include="..\engine\src\save\SaveSystem.cpp" />
+    <ClCompile Include="src\SaveSystem_tests.cpp" />
     <ClCompile Include="..\engine\src\components\Sprite.cpp" />
     <ClCompile Include="src\LevelLoader_tests.cpp" />
+    <ClCompile Include="src\LevelRegistry_tests.cpp" />
+    <ClCompile Include="src\EditorCommand_tests.cpp" />
+    <ClCompile Include="src\EditorMath_tests.cpp" />
     <ClCompile Include="src\GameObject_tests.cpp" />
     <ClCompile Include="src\Clock_tests.cpp" />
     <ClCompile Include="src\HUD_tests.cpp" />
     <ClCompile Include="src\Animator_tests.cpp" />
+    <ClCompile Include="src\ParticleEmitter_tests.cpp" />
+    <ClCompile Include="..\engine\src\components\ParticleEmitter.cpp" />
     <!-- Alleen losse engine-bronnen: engine.lib trekt SFML en Box2D mee, en die zijn hier niet nodig. -->
     <ClCompile Include="..\engine\src\core\Clock.cpp" />
     <ClCompile Include="..\engine\src\components\Component.cpp" />
@@ -92,6 +105,15 @@
     <ClCompile Include="..\engine\src\components\LevelTrigger.cpp" />
     <ClCompile Include="src\Input_tests.cpp" />
     <ClCompile Include="src\Level_tests.cpp" />
+    <ClCompile Include="src\Scene_tests.cpp" />
+    <ClCompile Include="..\engine\src\ai\AIStateMachine.cpp" />
+    <ClCompile Include="..\engine\src\ai\Navigation.cpp" />
+    <ClCompile Include="..\engine\src\ai\NavigationAgent.cpp" />
+    <ClCompile Include="..\engine\src\core\DebugDraw.cpp" />
+    <ClCompile Include="src\AI_tests.cpp" />
+    <ClCompile Include="..\engine\src\audio\Audio.cpp" />
+    <ClCompile Include="..\engine\src\components\AudioSource.cpp" />
+    <ClCompile Include="src\Audio_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

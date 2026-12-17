@@ -1,0 +1,7 @@
+{
+  "plantuml.diagramsRoot": "docs/uml",
+  "plantuml.exportFormat": "png",
+  "plantuml.exportOutDir": "docs/uml",
+  "plantuml.exportSubFolder": false,
+  "plantuml.exportIncludeFolderHeirarchy": false
+}

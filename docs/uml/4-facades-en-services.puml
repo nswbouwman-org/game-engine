@@ -1,6 +1,6 @@
 ' Diagram 4: hoe de engine bij de libraries komt.
 ' Elke library zit achter een facade-interface, zodat de implementatie vervangen kan worden.
-' Sprite, AudioSource, Rigidbody, NavigationAgent en LevelLoader gebruiken die interface. Ze roepen de library niet zelf aan.
+' Sprite, ParticleEmitter, AudioSource, Rigidbody, NavigationAgent, LevelLoader en SaveSystem gebruiken die interface. Ze roepen de library niet zelf aan.
 @startuml 4-facades-en-services
 !include stijl.iuml
 skinparam linetype polyline
@@ -9,6 +9,7 @@ title Facades, ServiceLocator en EventQueue
 
 package "Publieke API (engine/include/engine)" <<api>> {
   class Sprite
+  class ParticleEmitter
   class Animator
   class Input {
     +{static} GetKey(key) : bool
@@ -27,6 +28,16 @@ package "Publieke API (engine/include/engine)" <<api>> {
   class LevelLoader {
     +{static} Load(scene, path) : bool
     +{static} Save(scene, path) : bool
+  }
+  class SaveData {
+    +SetInt(key : string, value : int)
+    +SetString(key : string, value : string)
+    +GetInt(key : string) : int
+    +GetString(key : string) : string
+  }
+  class SaveSystem {
+    +{static} Load(slot : string, data : SaveData) : bool
+    +{static} Save(slot : string, data : SaveData) : bool
   }
 }
 
@@ -47,7 +58,7 @@ package "Intern (engine/src)" <<intern>> {
   }
   interface IAudioFacade <<intern>> {
     +PlayEffect(path : string)
-    +PlayMusic(path : string)
+    +PlayMusic(path : string, volume : float)
     +PauseMusic()
     +ResumeMusic()
     +StopMusic()
@@ -68,12 +79,23 @@ package "Intern (engine/src)" <<intern>> {
     +CreateObject() : JsonNode
   }
 
-  class RenderFacade <<intern>>
+  class RenderFacade <<intern>> {
+    +SetIcon(path : string)
+  }
+  class WindowIcon <<intern>> {
+    +{static} PrepareProcess()
+    +{static} PublishTaskbar(handle)
+    +Apply(handle, path)
+  }
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
   class NavigationFacade <<intern>>
   class JsonFacade <<intern>>
+  class SaveDocument <<intern>> {
+    +Read(json, records) : bool
+    +Write(json, records)
+  }
 
   class ServiceLocator <<intern>> {
     +{static} Provide<T>(service : T*)
@@ -96,6 +118,7 @@ package "Libraries" <<library>> {
 
 ' componenten gebruiken alleen interfaces
 Sprite ..> IRenderFacade
+ParticleEmitter ..> IRenderFacade : DrawRect
 Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
@@ -103,6 +126,9 @@ Rigidbody ..> IPhysicsFacade
 NavigationAgent ..> INavigationFacade
 BehaviourScript ..> EventQueue : SubscribeTo
 LevelLoader ..> IJsonFacade
+SaveSystem ..> SaveData
+SaveSystem ..> SaveDocument
+SaveDocument ..> IJsonFacade
 
 ' implementaties
 IRenderFacade <|.. RenderFacade
@@ -111,11 +137,13 @@ IAudioFacade <|.. AudioFacade
 IPhysicsFacade <|.. PhysicsFacade
 INavigationFacade <|.. NavigationFacade
 IJsonFacade <|.. JsonFacade
+RenderFacade *-- WindowIcon : venstericoon
 InputFacade -left-> RenderFacade : venster
 PhysicsFacade .right.> EventQueue : CollisionEvent
 ServiceLocator -[hidden]down- EventQueue
 
 RenderFacade .down.> SFML
+WindowIcon .down.> SFML : Image (fallback)
 InputFacade .down.> SFML
 AudioFacade .down.> SFML
 PhysicsFacade .down.> Box2D

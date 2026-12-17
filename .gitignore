@@ -2,6 +2,9 @@
 out/
 x64/
 
+# Spelsaves (US11). Standaardmap is saves/, ook onder game/.
+saves/
+
 # vcpkg installeert libraries per project hier
 vcpkg_installed/
 
@@ -12,3 +15,6 @@ vcpkg_installed/
 *.VC.db
 *.VC.opendb
 *.aps
+
+# Cursor-regels (lokaal)
+.cursor/rules/

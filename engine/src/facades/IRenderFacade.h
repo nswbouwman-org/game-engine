@@ -39,7 +39,8 @@ namespace engine
 			// Position is the top-left corner of the rectangle.
 			virtual void DrawRect(Point position, Point size, Color color) = 0;
 
-			// TODO(US13/US14): DrawLine for DebugDraw.
+			// A thin line, for DebugDraw (US13).
+			virtual void DrawLine(Point from, Point to, Color color) = 0;
 	};
 
 } // namespace engine

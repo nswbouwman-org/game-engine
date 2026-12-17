@@ -4,6 +4,12 @@
     <Filter Include="src">
       <UniqueIdentifier>{640D9E94-D57E-5BA5-BBC7-F85CB7146BEE}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\levels">
+      <UniqueIdentifier>{D1E2F3A4-B5C6-4789-A012-3456789ABCDE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ui">
+      <UniqueIdentifier>{E2F3A4B5-C6D7-4890-B123-456789ABCDEF}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\scenes">
       <UniqueIdentifier>{30C26936-A962-5E82-9DAF-CCEDC78036C9}</UniqueIdentifier>
     </Filter>
@@ -12,6 +18,9 @@
     </Filter>
     <Filter Include="assets">
       <UniqueIdentifier>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\ai">
+      <UniqueIdentifier>{5D8E2B4F-9A61-4C37-8F2E-1B6D3A9C7E50}</UniqueIdentifier>
     </Filter>
     <Filter Include="assets\animations">
       <UniqueIdentifier>{B2C3D4E5-F6A7-8901-BCDE-F12345678901}</UniqueIdentifier>
@@ -28,6 +37,21 @@
     <Filter Include="assets\sprites">
       <UniqueIdentifier>{F6A7B8C9-D0E1-2345-F012-456789012345}</UniqueIdentifier>
     </Filter>
+    <Filter Include="assets\sprites\player">
+      <UniqueIdentifier>{A8B9C0D1-E2F3-4567-8901-678901234567}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\sprites\tiles">
+      <UniqueIdentifier>{B9C0D1E2-F3A4-5678-9012-789012345678}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\sprites\details">
+      <UniqueIdentifier>{D1E2F3A4-1111-4A21-9C01-0000000000D1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets\sprites\ui">
+      <UniqueIdentifier>{C0D1E2F3-A4B5-6789-0123-890123456789}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="resources">
+      <UniqueIdentifier>{A7B8C9D0-E1F2-3456-0123-567890123456}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\scenes\GameplayScene.h">
@@ -42,10 +66,19 @@
     <ClInclude Include="src\scripts\PlayerController.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
+    <ClInclude Include="src\scripts\VitalHud.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
     <ClInclude Include="src\scripts\SceneSwitcher.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
     <ClInclude Include="src\scripts\Rotator.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scripts\GuardController.h">
+      <Filter>src\scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scripts\ScreenTopFollow.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
     <ClInclude Include="src\scripts\ComponentDemoController.h">
@@ -66,10 +99,43 @@
     <ClInclude Include="src\scripts\LevelController.h">
       <Filter>src\scripts</Filter>
     </ClInclude>
-    <ClInclude Include="src\scenes\Level1Scene.h">
+    <ClInclude Include="src\levels\CampaignLevels.h">
+      <Filter>src\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\levels\CampaignProgress.h">
+      <Filter>src\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\levels\LevelBounds.h">
+      <Filter>src\levels</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\Widgets.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui\PixelText.h">
+      <Filter>src\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\LevelSelectScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
-    <ClInclude Include="src\scenes\Level2Scene.h">
+    <ClInclude Include="src\scenes\WinScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\JumpscareScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\AiTestScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\CampaignLevelScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\PauseScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\SaveSlotScene.h">
+      <Filter>src\scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="src\scenes\SettingsScene.h">
       <Filter>src\scenes</Filter>
     </ClInclude>
     <ClInclude Include="src\scenes\LevelScene.h">
@@ -92,10 +158,19 @@
     <ClCompile Include="src\scripts\PlayerController.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
+    <ClCompile Include="src\scripts\VitalHud.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
     <ClCompile Include="src\scripts\SceneSwitcher.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
     <ClCompile Include="src\scripts\Rotator.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\GuardController.cpp">
+      <Filter>src\scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scripts\ScreenTopFollow.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
     <ClCompile Include="src\scenes\ComponentDemoScene.cpp">
@@ -116,10 +191,34 @@
     <ClCompile Include="src\scripts\LevelController.cpp">
       <Filter>src\scripts</Filter>
     </ClCompile>
-    <ClCompile Include="src\scenes\Level1Scene.cpp">
+    <ClCompile Include="src\levels\CampaignLevels.cpp">
+      <Filter>src\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\levels\CampaignProgress.cpp">
+      <Filter>src\levels</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\LevelSelectScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
-    <ClCompile Include="src\scenes\Level2Scene.cpp">
+    <ClCompile Include="src\scenes\WinScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\JumpscareScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\AiTestScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\CampaignLevelScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\SaveSlotScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\SettingsScene.cpp">
+      <Filter>src\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\scenes\PauseScene.cpp">
       <Filter>src\scenes</Filter>
     </ClCompile>
     <ClCompile Include="src\scenes\LevelScene.cpp">
@@ -127,8 +226,13 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="assets\input.json">
-      <Filter>assets</Filter>
+    <ResourceCompile Include="icon.rc">
+      <Filter>resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\ai\guard.json">
+      <Filter>assets\ai</Filter>
     </None>
     <None Include="assets\animations\player.json">
       <Filter>assets\animations</Filter>
@@ -136,10 +240,52 @@
     <None Include="assets\audio\.gitkeep">
       <Filter>assets\audio</Filter>
     </None>
+    <None Include="assets\audio\adventure.mp3">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\bright.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\calm.mp3">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\cave.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\cave-theme.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
     <None Include="assets\audio\forest.mp3">
       <Filter>assets\audio</Filter>
     </None>
+    <None Include="assets\audio\menu.wav">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\menu-theme.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\footstep.wav">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\slash.wav">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\victory.wav">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\jumpscare.wav">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\grove.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
     <None Include="assets\audio\rocks.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\snow.ogg">
+      <Filter>assets\audio</Filter>
+    </None>
+    <None Include="assets\audio\upbeat.ogg">
       <Filter>assets\audio</Filter>
     </None>
     <None Include="assets\fonts\.gitkeep">
@@ -148,50 +294,308 @@
     <None Include="assets\fonts\arial.ttf">
       <Filter>assets\fonts</Filter>
     </None>
+    <None Include="assets\icon.png">
+      <Filter>assets</Filter>
+    </None>
+    <None Include="assets\input.json">
+      <Filter>assets</Filter>
+    </None>
     <None Include="assets\levels\.gitkeep">
       <Filter>assets\levels</Filter>
     </None>
-    <None Include="assets\levels\forest.json">
+    <None Include="assets\levels\level1.json">
       <Filter>assets\levels</Filter>
     </None>
-    <None Include="assets\levels\rocks.json">
+    <None Include="assets\levels\level10.json">
       <Filter>assets\levels</Filter>
     </None>
-    <None Include="assets\sprites\bush.bmp">
+    <None Include="assets\levels\level2.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level3.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level4.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level5.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level6.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level7.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level8.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\levels\level9.json">
+      <Filter>assets\levels</Filter>
+    </None>
+    <None Include="assets\sprites\bush.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\sprites\flower.bmp">
+    <None Include="assets\sprites\bush_blue.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_1.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_2.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_3.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_4.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_5.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_6.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_7.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\details\detail_8.png">
+      <Filter>assets\sprites\details</Filter>
+    </None>
+    <None Include="assets\sprites\flower.png">
       <Filter>assets\sprites</Filter>
     </None>
     <None Include="assets\sprites\logo.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\sprites\player.bmp">
-      <Filter>assets\sprites</Filter>
+    <None Include="assets\sprites\player\attack.png">
+      <Filter>assets\sprites\player</Filter>
     </None>
-    <None Include="assets\sprites\player.png">
-      <Filter>assets\sprites</Filter>
+    <None Include="assets\sprites\player\idle.png">
+      <Filter>assets\sprites\player</Filter>
     </None>
-    <None Include="assets\sprites\rock.bmp">
-      <Filter>assets\sprites</Filter>
+    <None Include="assets\sprites\player\walk.png">
+      <Filter>assets\sprites\player</Filter>
     </None>
     <None Include="assets\sprites\rock.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\sprites\soldier_red.png">
+    <None Include="assets\sprites\rock_dark.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\sprites\stump.bmp">
+    <None Include="assets\sprites\rock_flat.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\sprites\tree.bmp">
+    <None Include="assets\sprites\cactus_1.png">
       <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\levels\level1.json">
-      <Filter>assets\levels</Filter>
+    <None Include="assets\sprites\cactus_2.png">
+      <Filter>assets\sprites</Filter>
     </None>
-    <None Include="assets\levels\level2.json">
-      <Filter>assets\levels</Filter>
+    <None Include="assets\sprites\cactus_3.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\sand_ruin.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\stump.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tiles\dirt.png">
+      <Filter>assets\sprites\tiles</Filter>
+    </None>
+    <None Include="assets\sprites\tiles\grass.png">
+      <Filter>assets\sprites\tiles</Filter>
+    </None>
+    <None Include="assets\sprites\tiles\grass_dark.png">
+      <Filter>assets\sprites\tiles</Filter>
+    </None>
+    <None Include="assets\sprites\tiles\grass_field.png">
+      <Filter>assets\sprites\tiles</Filter>
+    </None>
+    <None Include="assets\sprites\tree.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_autumn.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_burned.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_flower.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_fruit.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_moss.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_palm.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\tree_snow.png">
+      <Filter>assets\sprites</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_wide.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_blank.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_levels.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_quit.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_menu.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_back.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_save.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_replace.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\percent.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\pixel.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\level_panel.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\stats.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_plain.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_heading.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_title.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_soft.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_white.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\font_body.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\arrow_prev.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\arrow_prev_disabled.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\arrow_next_disabled.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_settings.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\door.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\door_locked.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\door_stars.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\door_arrow.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\door_lock.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\circle_dark.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\arrow_next.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\level_menu.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\jumpscare_1.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\jumpscare_2.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\jumpscare_3.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_start.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_load.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\character_panel.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\menu_background.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_restart.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\button_resume.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_1.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_10.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_2.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_3.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_4.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_5.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_6.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_7.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_8.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\number_9.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\panel.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\panel_empty.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="assets\sprites\ui\win.png">
+      <Filter>assets\sprites\ui</Filter>
+    </None>
+    <None Include="icon.ico">
+      <Filter>resources</Filter>
     </None>
   </ItemGroup>
 </Project>

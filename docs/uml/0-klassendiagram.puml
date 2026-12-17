@@ -20,10 +20,15 @@ package "World" <<api>> {
   class SceneManager {
     +RegisterScene<T>(name : string)
     +LoadScene(name : string) : bool
+    +PushScene(name : string) : bool
+    +PopScene() : bool
     +GetActiveScene() : Scene*
+    +GetBaseScene() : Scene*
   }
   class Scene {
     +OnLoad()
+    +OnStart()
+    +OnUpdate(deltaTime : float)
     +OnUnload()
     +CreateGameObject<T>(name : string) : T*
     +Destroy(object : GameObject*)
@@ -67,6 +72,13 @@ package "UI (US08)" <<api>> {
   }
   class Button {
     +onClick : function
+    +texturePath : string
+    +hoverTexture : string
+    +textColor : Color
+  }
+  class Image {
+    +texturePath : string
+    +coverWindow : bool
   }
   class HealthBar {
     +health : float
@@ -91,6 +103,7 @@ package "Components" <<api>> {
     +texturePath : string
     +tint : Color
     +sourceRect : IntRect
+    +sortingOrder : int
   }
   class AudioSource {
     +clip : string
@@ -118,7 +131,13 @@ package "Components" <<api>> {
     +SetBool(name : string, value : bool)
   }
   class "Tween (US10)" as Tween
-  class "ParticleEmitter (US101)" as ParticleEmitter
+  class ParticleEmitter {
+    +SetPreset(preset : ParticlePreset)
+    +Play()
+    +Stop()
+    +Emit(count : int)
+    +GetParticleCount() : int
+  }
   class "NavigationAgent (US13)" as NavigationAgent
   class "AIStateMachine (US13)" as AIStateMachine
 }
@@ -147,7 +166,7 @@ package "Input en events" <<api>> {
   }
 }
 
-package "Level (US01)" <<api>> {
+package "Level en save" <<api>> {
   class LevelLoader {
     +{static} Load(scene : Scene&, path : string) : bool
     +{static} Save(scene : Scene, path : string) : bool
@@ -155,6 +174,20 @@ package "Level (US01)" <<api>> {
   class SpawnPoint {
     +name : string
     +position : Point
+  }
+  class SaveData {
+    +SetInt(key : string, value : int)
+    +SetNumber(key : string, value : number)
+    +SetString(key : string, value : string)
+    +SetBool(key : string, value : bool)
+    +GetInt(key : string) : int
+    +GetString(key : string) : string
+    +GetIntList(key : string) : int[]
+    +GetStringList(key : string) : string[]
+  }
+  class SaveSystem {
+    +{static} Load(slot : string, data : SaveData) : bool
+    +{static} Save(slot : string, data : SaveData) : bool
   }
 }
 
@@ -180,13 +213,20 @@ package "Intern (engine/src)" <<intern>> {
   }
   interface IAudioFacade <<intern>> {
     +PlayEffect(path)
-    +PlayMusic(path)
+    +PlayMusic(path, volume)
     +StopMusic()
   }
   interface IPhysicsFacade <<intern>> {
     +Step(fixedDeltaTime : float)
   }
-  class RenderFacade <<intern>>
+  class RenderFacade <<intern>> {
+    +SetIcon(path : string)
+  }
+  class WindowIcon <<intern>> {
+    +{static} PrepareProcess()
+    +{static} PublishTaskbar(handle)
+    +Apply(handle, path)
+  }
   class InputFacade <<intern>>
   class AudioFacade <<intern>>
   class PhysicsFacade <<intern>>
@@ -195,6 +235,10 @@ package "Intern (engine/src)" <<intern>> {
     +WriteFile(path) : bool
   }
   class JsonFacade <<intern>>
+  class SaveDocument <<intern>> {
+    +Read(json, records) : bool
+    +Write(json, records)
+  }
 }
 
 package "Libraries" <<library>> {
@@ -205,18 +249,22 @@ package "Libraries" <<library>> {
 
 ' --- wereld: ruit = eigenaar ---
 Engine *-- "1" SceneManager
-SceneManager *-- "0..1" Scene : actief
+SceneManager *-- "0..*" Scene : stack
 Scene *-- "0..*" GameObject : eigenaar
 Scene --> "0..1" Camera : mainCamera
 Scene o-- "0..*" SpawnPoint
 LevelLoader ..> Scene : leest en schrijft
 LevelLoader ..> IJsonFacade
+SaveSystem ..> SaveData
+SaveSystem ..> SaveDocument
+SaveDocument ..> IJsonFacade
 GameObject *-- "1" Transform
 GameObject *-- "0..*" Component
 GameObject --> "0..1" GameObject : parent
 GameObject <|-- Camera
 GameObject <|-- UIObject
 UIObject <|-- Text
+UIObject <|-- Image
 UIObject <|-- HealthBar
 Text <|-- Button
 
@@ -240,6 +288,7 @@ Animator .[norank].> Sprite : wisselt frame
 
 ' --- naar de interne laag: alleen via interfaces ---
 Sprite ..> IRenderFacade
+ParticleEmitter ..> IRenderFacade
 Animator ..> EventQueue : AnimationEvent
 Input ..> IInputFacade
 AudioSource ..> IAudioFacade
@@ -251,10 +300,12 @@ IRenderFacade <|.. RenderFacade
 IInputFacade <|.. InputFacade
 IAudioFacade <|.. AudioFacade
 IPhysicsFacade <|.. PhysicsFacade
+RenderFacade *-- WindowIcon : venstericoon
 PhysicsFacade ..> EventQueue : CollisionEvent
 EventQueue --> "0..*" IEventListener
 
 RenderFacade ..> SFML
+WindowIcon ..> SFML : Image (fallback)
 InputFacade ..> SFML
 AudioFacade ..> SFML
 PhysicsFacade ..> Box2D

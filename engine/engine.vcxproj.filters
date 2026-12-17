@@ -7,6 +7,9 @@
     <Filter Include="include\engine">
       <UniqueIdentifier>{A4C9CEA4-65EF-54D4-9269-373B91171F01}</UniqueIdentifier>
     </Filter>
+    <Filter Include="include\engine\audio">
+      <UniqueIdentifier>{3F6A2C1E-8B47-4D59-A0E3-5C7B9D1F2A64}</UniqueIdentifier>
+    </Filter>
     <Filter Include="include\engine\ai">
       <UniqueIdentifier>{08BDE0F8-7E2B-5B1F-BFBB-29A2CC87A36A}</UniqueIdentifier>
     </Filter>
@@ -37,6 +40,9 @@
     <Filter Include="src">
       <UniqueIdentifier>{4B46C849-C3F6-5562-ADAA-F26C685C9E2B}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\audio">
+      <UniqueIdentifier>{7C2E4A9B-1D35-4F86-B2C0-8E4A6D3F1B57}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\ai">
       <UniqueIdentifier>{870F058C-8AEC-5380-BDD8-309A48365972}</UniqueIdentifier>
     </Filter>
@@ -61,6 +67,9 @@
     <Filter Include="src\level">
       <UniqueIdentifier>{D55BD4A4-D6B3-5BEB-9B65-B108F842CDAD}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\platform">
+      <UniqueIdentifier>{B1C2D3E4-F5A6-7890-B123-4567890ABCDE}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\save">
       <UniqueIdentifier>{FC039D7F-C176-56F7-9D67-9FEFD042DD2D}</UniqueIdentifier>
     </Filter>
@@ -78,11 +87,17 @@
     <ClInclude Include="include\engine\ai\AIStateMachine.h">
       <Filter>include\engine\ai</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\ai\Navigation.h">
+      <Filter>include\engine\ai</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\ai\NavigationAgent.h">
       <Filter>include\engine\ai</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\components\Animator.h">
       <Filter>include\engine\components</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\audio\Audio.h">
+      <Filter>include\engine\audio</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\components\AudioSource.h">
       <Filter>include\engine\components</Filter>
@@ -168,13 +183,22 @@
     <ClInclude Include="include\engine\level\LevelLoader.h">
       <Filter>include\engine\level</Filter>
     </ClInclude>
+    <ClInclude Include="include\engine\level\LevelRegistry.h">
+      <Filter>include\engine\level</Filter>
+    </ClInclude>
     <ClInclude Include="include\engine\level\SpawnPoint.h">
       <Filter>include\engine\level</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\save\SaveData.h">
+      <Filter>include\engine\save</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\save\SaveSystem.h">
       <Filter>include\engine\save</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\ui\Button.h">
+      <Filter>include\engine\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\ui\Image.h">
       <Filter>include\engine\ui</Filter>
     </ClInclude>
     <ClInclude Include="include\engine\ui\HealthBar.h">
@@ -204,6 +228,21 @@
     <ClInclude Include="src\debug\FpsCounter.h">
       <Filter>src\debug</Filter>
     </ClInclude>
+    <ClInclude Include="src\editor\EditorCommand.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorLevelCrud.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorMath.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorPalette.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
+    <ClInclude Include="src\editor\EditorUi.h">
+      <Filter>src\editor</Filter>
+    </ClInclude>
     <ClInclude Include="src\editor\LevelEditor.h">
       <Filter>src\editor</Filter>
     </ClInclude>
@@ -218,6 +257,12 @@
     </ClInclude>
     <ClInclude Include="src\facades\IJsonFacade.h">
       <Filter>src\facades</Filter>
+    </ClInclude>
+    <ClInclude Include="src\save\SaveDocument.h">
+      <Filter>src\save</Filter>
+    </ClInclude>
+    <ClInclude Include="src\save\SaveRecords.h">
+      <Filter>src\save</Filter>
     </ClInclude>
     <ClInclude Include="src\facades\INavigationFacade.h">
       <Filter>src\facades</Filter>
@@ -243,18 +288,33 @@
     <ClInclude Include="src\facades\RenderFacade.h">
       <Filter>src\facades</Filter>
     </ClInclude>
+    <ClInclude Include="src\platform\WindowIcon.h">
+      <Filter>src\platform</Filter>
+    </ClInclude>
     <ClInclude Include="src\services\EventQueue.h">
       <Filter>src\services</Filter>
     </ClInclude>
     <ClInclude Include="src\services\ServiceLocator.h">
       <Filter>src\services</Filter>
     </ClInclude>
-    <ClInclude Include="include\engine\input\KeyNames.h" />
-    <ClInclude Include="src\input\InputActions.h" />
-    <ClInclude Include="include\engine\components\LevelTrigger.h" />
+    <ClInclude Include="include\engine\input\KeyNames.h">
+      <Filter>include\engine\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input\ClickClaim.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="src\input\InputActions.h">
+      <Filter>src\input</Filter>
+    </ClInclude>
+    <ClInclude Include="include\engine\components\LevelTrigger.h">
+      <Filter>include\engine\components</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp">
+      <Filter>src\ai</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ai\Navigation.cpp">
       <Filter>src\ai</Filter>
     </ClCompile>
     <ClCompile Include="src\ai\NavigationAgent.cpp">
@@ -262,6 +322,9 @@
     </ClCompile>
     <ClCompile Include="src\components\Animator.cpp">
       <Filter>src\components</Filter>
+    </ClCompile>
+    <ClCompile Include="src\audio\Audio.cpp">
+      <Filter>src\audio</Filter>
     </ClCompile>
     <ClCompile Include="src\components\AudioSource.cpp">
       <Filter>src\components</Filter>
@@ -299,7 +362,22 @@
     <ClCompile Include="src\debug\FpsCounter.cpp">
       <Filter>src\debug</Filter>
     </ClCompile>
+    <ClCompile Include="src\editor\EditorCommand.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorLevelCrud.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorPalette.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\EditorUi.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
     <ClCompile Include="src\editor\LevelEditor.cpp">
+      <Filter>src\editor</Filter>
+    </ClCompile>
+    <ClCompile Include="src\editor\LevelRegistry.cpp">
       <Filter>src\editor</Filter>
     </ClCompile>
     <ClCompile Include="src\Engine.cpp">
@@ -329,6 +407,15 @@
     <ClCompile Include="src\level\LevelLoader.cpp">
       <Filter>src\level</Filter>
     </ClCompile>
+    <ClCompile Include="src\platform\WindowIcon.cpp">
+      <Filter>src\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="src\save\SaveData.cpp">
+      <Filter>src\save</Filter>
+    </ClCompile>
+    <ClCompile Include="src\save\SaveDocument.cpp">
+      <Filter>src\save</Filter>
+    </ClCompile>
     <ClCompile Include="src\save\SaveSystem.cpp">
       <Filter>src\save</Filter>
     </ClCompile>
@@ -336,6 +423,9 @@
       <Filter>src\services</Filter>
     </ClCompile>
     <ClCompile Include="src\ui\Button.cpp">
+      <Filter>src\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\Image.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
     <ClCompile Include="src\ui\HealthBar.cpp">
@@ -356,8 +446,14 @@
     <ClCompile Include="src\world\SceneManager.cpp">
       <Filter>src\world</Filter>
     </ClCompile>
-    <ClCompile Include="src\input\KeyNames.cpp" />
-    <ClCompile Include="src\input\InputActions.cpp" />
-    <ClCompile Include="src\components\LevelTrigger.cpp" />
+    <ClCompile Include="src\input\KeyNames.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input\InputActions.cpp">
+      <Filter>src\input</Filter>
+    </ClCompile>
+    <ClCompile Include="src\components\LevelTrigger.cpp">
+      <Filter>src\components</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
