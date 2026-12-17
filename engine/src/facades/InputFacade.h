@@ -22,6 +22,7 @@ namespace engine
 
 			void Poll() override;
 			bool IsCloseRequested() const override;
+			void RequestClose() override;
 
 			bool IsKeyHeld(KeyCode key) const override;
 			bool IsKeyPressed(KeyCode key) const override;
@@ -31,6 +32,7 @@ namespace engine
 			bool IsMouseButtonPressed(MouseButton button) const override;
 			bool IsMouseButtonReleased(MouseButton button) const override;
 			Point GetMousePosition() const override;
+			float GetMouseWheelDelta() const override;
 
 			void AddKeyListener(IKeyListener* listener) override;
 			void RemoveKeyListener(IKeyListener* listener) override;
@@ -56,6 +58,7 @@ namespace engine
 			std::array<bool, ButtonCount> m_buttons{};
 			std::array<bool, ButtonCount> m_previousButtons{};
 			Point m_mousePosition;
+			float m_mouseWheelDelta = 0.0f;
 
 			// Not the owner: listeners register and unregister themselves.
 			std::vector<IKeyListener*> m_keyListeners;

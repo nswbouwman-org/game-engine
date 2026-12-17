@@ -47,6 +47,7 @@ and one class that calls the library:
 Components know only the interface (Dependency Inversion). For example `Sprite::OnRender` calls
 `IRenderFacade::DrawSprite` with a path and the Transform, and does not know that an `sf::Sprite` exists.
 Spritesheet animation (`Animator`, JSON clips, frame events) is documented in [ANIMATION.md](ANIMATION.md).
+Particle effects (`ParticleEmitter`: smoke, fire, explosion, rain, or your own settings) are documented in [PARTICLES.md](PARTICLES.md).
 Using a different library means writing a new implementation of the same interface.
 
 The library include belongs in that implementation, in `engine/src/facades`. `LevelLoader` and `SaveSystem` call `IJsonFacade`; only `JsonFacade` includes nlohmann-json. `KeyCode` is public, so it stays a plain enum and `InputFacade` maps the input library onto it.
@@ -99,7 +100,7 @@ not in subclasses of GameObject. Custom behavior is written by the game develope
 | Owner | Of | How |
 | --- | --- | --- |
 | `Engine` | facades, EventQueue, SceneManager, Clock | `std::unique_ptr` / member |
-| `SceneManager` | the active `Scene` | `std::unique_ptr` |
+| `SceneManager` | the scene stack, top scene is active | `std::vector<std::unique_ptr<Scene>>` |
 | `Scene` | **all** GameObjects, including children | `std::vector<std::unique_ptr<GameObject>>` |
 | `GameObject` | its components | `std::vector<std::unique_ptr<Component>>` |
 
@@ -138,9 +139,30 @@ otherwise an object could disappear while another script or event still points t
 
 A region is one JSON file. `LevelLoader::Load` adds its objects to a scene: name, tag, transform, parent and child, `Sprite`, `BoxCollider` and `Camera`, plus the level name, version, music, background and spawn points. `LevelLoader::Save` writes that scene back in the same format and skips UI objects. Versions 0 and 1 are accepted. A missing or broken file is logged with the path and the reason, and the scene stays as it was.
 
-`LevelLoader` talks to `IJsonFacade`. Only `JsonFacade` includes nlohmann-json. The validation game loads `game/assets/levels/forest.json` from the menu, and `rocks.json` is a second region with no extra C++.
+`LevelLoader` talks to `IJsonFacade`. Only `JsonFacade` includes nlohmann-json. The validation game registers playable levels from `game/assets/levels/levels.json` (each entry points at a US01 JSON file such as `level1.json`). Each file is a region: objects, background, music and a spawn point. The in-game level editor (US105) lives under `engine/src/editor/` and is not part of the public API.
 
 The placeholder character and prop sprites are BMP files, which have no alpha channel. Their empty pixels are pure magenta, `(255, 0, 255)`. `RenderFacade` turns that color transparent while loading the texture. PNG sprites, such as the menu logo, already carry a real alpha channel and are left alone.
+
+## Saves (US11)
+
+A save is a named slot for progress, statistics, unlocks and achievements. `SaveData` holds the values. `SaveSystem` only reads and writes a slot file into a `SaveData` you pass in, so two slots can be open at the same time. A getter returns its fallback when the key is missing or holds another type, so an integer and a fractional number stay distinct.
+
+A missing file is a new empty `SaveData` and `Load` returns true. It does not create the file. A broken file, an unknown version or a value that does not match its type is logged with the path and the reason, and that `SaveData` stays as it was.
+
+The directory defaults to `saves`. `SetDirectory` points tests and tools somewhere else. A slot name is 1 to 64 letters, digits, `_` or `-`, so a slot cannot leave that directory. The file is `<directory>/<slot>.json`.
+
+Version 1 stores an `entries` list. Each entry has a `key`, a `type` (`int`, `number`, `string`, `bool`, `intList`, `numberList` or `stringList`) and a `value`. An empty list keeps its type. The internal `SaveDocument` helper reads and writes that schema through `IJsonFacade`. Only `JsonFacade` includes nlohmann-json.
+
+The validation game has three slots, `saves/slot1.json` through `slot3.json`. **Start** picks a slot and begins level 1. **Load** continues a filled slot. **Save** on the pause screen writes the current progress into one of the three. **Menu** leaves those files on disk.
+
+```cpp
+SaveData progress;
+SaveSystem::Load("slot1", progress);
+progress.SetInt("level", 3);
+progress.SetStringList("achievements", { "firstSteps" });
+if (!SaveSystem::Save("slot1", progress))
+    Logger::LogError("the save failed");
+```
 
 ## Extending the engine
 

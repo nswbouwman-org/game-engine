@@ -22,6 +22,10 @@ namespace engine
 
 			[[nodiscard]] static bool Load(Scene& scene, const std::string& path);
 			[[nodiscard]] static bool Save(const Scene& scene, const std::string& path);
+
+			// In-memory round-trip (tests / tooling).
+			[[nodiscard]] static bool LoadFromString(Scene& scene, const std::string& jsonText);
+			[[nodiscard]] static std::string SaveToString(const Scene& scene);
 	};
 
 } // namespace engine

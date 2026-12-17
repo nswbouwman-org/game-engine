@@ -20,14 +20,27 @@ class LevelScene : public engine::Scene
 		// at its spawn point "player".
 		engine::GameObject* SpawnPlayer();
 
-		// Gives the object called "Goal" from the level file the behaviour of a goal:
-		// when the player reaches it, the next level starts.
-		// Set nextLevel or onReached on the returned trigger to do something else.
+		// Gives the object called "Goal" from the level file the behaviour of a goal.
+		// By default that starts the next level. Set onReached to do something else.
 		engine::LevelTrigger* MakeGoal();
 
-		// A title and the controls in the top-left corner of the screen.
+		// Floor tiles draw under the player. Small plants draw above the floor and under the player.
+		void OrderSprites();
+
+		// The level name, drawn in the pixel font at the top of the screen.
 		void CreateTitle(const std::string& title);
 
-		// R restarts the level, N skips to the next level (to show the client quickly), Escape goes to the menu.
+		// One stats frame: health in the upper slot, sprint in the slot below it.
+		void CreateVitals();
+
+		// R restarts the level, N opens the win screen, Escape opens the pause menu.
 		void CreateControls();
+
+		// The pathfinding grid for the guards (US13), over the field inside the border.
+		// Call this in OnStart: then every object of the level exists, and it runs on the main thread.
+		void BuildNavigationGrid();
+
+		// A guard (US13) that wanders near position, chases the player when it sees them and walks back.
+		// Its states are in assets/ai/guard.json. Call BuildNavigationGrid first.
+		engine::GameObject* SpawnGuard(engine::Point position);
 };

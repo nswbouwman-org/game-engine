@@ -52,11 +52,29 @@ namespace engine
 			return;
 
 		const Point pos = GetScreenPosition();
-		const float textWidth = renderer->MeasureTextWidth(text, fontPath, size);
 		const Point box = ButtonBoxSize(*this, renderer);
-		const Point textPos{ pos.x + (box.x - textWidth) * 0.5f, pos.y + (box.y - static_cast<float>(size)) * 0.5f };
 
-		renderer->DrawText(text, fontPath, size, textPos, color);
+		if (!texturePath.empty() && box.x > 0.0f && box.y > 0.0f)
+		{
+			const float sourceWidth = sourceRect.IsEmpty() ? box.x : static_cast<float>(sourceRect.width);
+			const float sourceHeight = sourceRect.IsEmpty() ? box.y : static_cast<float>(sourceRect.height);
+			const Point scale{ sourceWidth > 0.0f ? box.x / sourceWidth : 1.0f,
+				sourceHeight > 0.0f ? box.y / sourceHeight : 1.0f };
+			const Point center{ pos.x + box.x * 0.5f, pos.y + box.y * 0.5f };
+			const bool hovered = interactable && IsPointerOver();
+			const bool useHoverImage = hovered && !hoverTexture.empty();
+			const std::string& image = useHoverImage ? hoverTexture : texturePath;
+			const Color imageTint = useHoverImage ? normalColor : (hovered ? hoverColor : normalColor);
+			renderer->DrawSprite(image, center, 0.0f, scale, imageTint, sourceRect);
+		}
+
+		if (text.empty())
+			return;
+
+		const float textWidth = renderer->MeasureTextWidth(text, fontPath, size);
+		const Point textPos{ pos.x + (box.x - textWidth) * 0.5f, pos.y + (box.y - static_cast<float>(size)) * 0.5f };
+		const Color textTint = texturePath.empty() ? color : textColor;
+		renderer->DrawText(text, fontPath, size, textPos, textTint);
 	}
 
 } // namespace engine

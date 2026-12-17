@@ -280,3 +280,18 @@ TEST_CASE("saving onto a directory fails", "[US01]")
 	REQUIRE(errors.find(path.string()) != std::string::npos);
 	REQUIRE(errors.find("directory") != std::string::npos);
 }
+
+TEST_CASE("save to string and load from string round-trip", "[US01]")
+{
+	const std::filesystem::path path = TestDirectory() / "clearing-memory.json";
+	WriteFile(path, ClearingJson());
+
+	TestScene scene;
+	REQUIRE(engine::LevelLoader::Load(scene, path.string()));
+	const std::string json = engine::LevelLoader::SaveToString(scene);
+	REQUIRE_FALSE(json.empty());
+
+	TestScene restored;
+	REQUIRE(engine::LevelLoader::LoadFromString(restored, json));
+	ExpectClearing(restored);
+}

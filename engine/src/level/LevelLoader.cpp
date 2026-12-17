@@ -1,5 +1,7 @@
 #include "engine/level/LevelLoader.h"
 
+#include "level/LevelLoadScope.h"
+
 #include <cmath>
 #include <exception>
 #include <filesystem>
@@ -398,6 +400,10 @@ namespace engine
 
 		void PlayLevelMusic(const Scene& scene)
 		{
+			// A background load (US02) must not touch SFML audio. SceneManager plays the track afterwards.
+			if (g_deferLevelMusic)
+				return;
+
 			IAudioFacade* audio = ServiceLocator::Get<IAudioFacade>();
 			if (audio == nullptr)
 				return;
@@ -405,7 +411,7 @@ namespace engine
 			if (scene.GetMusic().empty())
 				audio->StopMusic();
 			else
-				audio->PlayMusic(scene.GetMusic());
+				audio->PlayMusic(scene.GetMusic(), scene.GetMusicVolume());
 		}
 
 		bool NearlyEqual(float left, float right)
@@ -491,6 +497,10 @@ namespace engine
 			{
 				if (child == nullptr || dynamic_cast<const UIObject*>(child) != nullptr)
 					continue;
+				if (child->persistent)
+					continue;
+				if (child->name.rfind("EditorUI_", 0) == 0)
+					continue;
 				json.Push(children, WriteObject(json, *child));
 				hasChildren = true;
 			}
@@ -498,6 +508,79 @@ namespace engine
 				json.SetKey(node, "children", children);
 
 			return node;
+		}
+
+		bool ShouldSkipSave(const GameObject& object)
+		{
+			if (object.GetParent() != nullptr)
+				return true;
+			if (dynamic_cast<const UIObject*>(&object) != nullptr)
+				return true;
+			if (object.persistent)
+				return true;
+			if (object.name.rfind("EditorUI_", 0) == 0)
+				return true;
+			if (object.name == "LevelControls" || object.name == "LevelTitle" || object.name == "LevelHelp")
+				return true;
+			return false;
+		}
+
+		bool ApplyLoadedDocument(JsonFacade& json, Scene& scene, const std::string& sourceLabel)
+		{
+			std::string reason;
+			if (!ValidateRoot(json, reason))
+				return Report(sourceLabel, reason, false);
+
+			ApplySettings(json, scene, sourceLabel);
+
+			const JsonNode objects = json.GetKey(json.GetRoot(), "objects");
+			const std::size_t count = json.GetSize(objects);
+			for (std::size_t index = 0; index < count; ++index)
+				BuildObject(json, json.GetAt(objects, index), scene, sourceLabel);
+
+			if (Camera* camera = scene.GetMainCamera())
+				camera->backgroundColor = scene.GetBackground();
+
+			ApplyPlayerSpawn(scene);
+			PlayLevelMusic(scene);
+			Logger::Log("Loaded level '" + scene.GetLevelName() + "' from " + sourceLabel);
+			return true;
+		}
+
+		void BuildDocument(JsonFacade& json, const Scene& scene)
+		{
+			const JsonNode root = json.CreateObject();
+			json.SetKey(root, "version", json.CreateInteger(scene.GetLevelVersion() > 0 ? scene.GetLevelVersion() : 1));
+
+			const std::string levelName = scene.GetLevelName().empty() ? scene.GetName() : scene.GetLevelName();
+			json.SetKey(root, "name", json.CreateString(levelName));
+
+			const JsonNode settings = json.CreateObject();
+			json.SetKey(settings, "music", json.CreateString(scene.GetMusic()));
+			json.SetKey(settings, "background", WriteColor(json, scene.GetBackground()));
+
+			const JsonNode spawns = json.CreateArray();
+			for (const SpawnPoint& spawn : scene.GetSpawnPoints())
+			{
+				const JsonNode spawnNode = json.CreateObject();
+				json.SetKey(spawnNode, "name", json.CreateString(spawn.name));
+				json.SetKey(spawnNode, "x", json.CreateNumber(spawn.position.x));
+				json.SetKey(spawnNode, "y", json.CreateNumber(spawn.position.y));
+				json.Push(spawns, spawnNode);
+			}
+			json.SetKey(settings, "spawnPoints", spawns);
+			json.SetKey(root, "settings", settings);
+
+			const JsonNode objects = json.CreateArray();
+			scene.ForEachGameObject(
+				[&json, &objects](const GameObject& object)
+				{
+					if (ShouldSkipSave(object))
+						return;
+					json.Push(objects, WriteObject(json, object));
+				});
+			json.SetKey(root, "objects", objects);
+			json.SetRoot(root);
 		}
 
 	} // namespace
@@ -524,29 +607,35 @@ namespace engine
 				return Report(path, error, false);
 			}
 
-			std::string reason;
-			if (!ValidateRoot(json, reason))
-				return Report(path, reason, false);
-
-			ApplySettings(json, scene, path);
-
-			const JsonNode objects = json.GetKey(json.GetRoot(), "objects");
-			const std::size_t count = json.GetSize(objects);
-			for (std::size_t index = 0; index < count; ++index)
-				BuildObject(json, json.GetAt(objects, index), scene, path);
-
-			if (Camera* camera = scene.GetMainCamera())
-				camera->backgroundColor = scene.GetBackground();
-
-			ApplyPlayerSpawn(scene);
-			PlayLevelMusic(scene);
-			Logger::Log("Loaded level '" + scene.GetLevelName() + "' from " + path);
-			return true;
+			scene.SetLevelPath(path);
+			return ApplyLoadedDocument(json, scene, path);
 		}
 		catch (const std::exception& exception)
 		{
 			return Report(path, exception.what(), false);
 		}
+	}
+
+	bool LevelLoader::LoadFromString(Scene& scene, const std::string& jsonText)
+	{
+		try
+		{
+			JsonFacade json;
+			if (!json.ParseString(jsonText))
+				return Report("<memory>", json.GetLastError().empty() ? "invalid JSON" : json.GetLastError(), false);
+			return ApplyLoadedDocument(json, scene, "<memory>");
+		}
+		catch (const std::exception& exception)
+		{
+			return Report("<memory>", exception.what(), false);
+		}
+	}
+
+	std::string LevelLoader::SaveToString(const Scene& scene)
+	{
+		JsonFacade json;
+		BuildDocument(json, scene);
+		return json.DumpString(2);
 	}
 
 	bool LevelLoader::Save(const Scene& scene, const std::string& path)
@@ -561,38 +650,7 @@ namespace engine
 				return Report(path, "the path is a directory, not a file", true);
 
 			JsonFacade json;
-			const JsonNode root = json.CreateObject();
-			json.SetKey(root, "version", json.CreateInteger(scene.GetLevelVersion()));
-
-			const std::string levelName = scene.GetLevelName().empty() ? scene.GetName() : scene.GetLevelName();
-			json.SetKey(root, "name", json.CreateString(levelName));
-
-			const JsonNode settings = json.CreateObject();
-			json.SetKey(settings, "music", json.CreateString(scene.GetMusic()));
-			json.SetKey(settings, "background", WriteColor(json, scene.GetBackground()));
-
-			const JsonNode spawns = json.CreateArray();
-			for (const SpawnPoint& spawn : scene.GetSpawnPoints())
-			{
-				const JsonNode spawnNode = json.CreateObject();
-				json.SetKey(spawnNode, "name", json.CreateString(spawn.name));
-				json.SetKey(spawnNode, "x", json.CreateNumber(spawn.position.x));
-				json.SetKey(spawnNode, "y", json.CreateNumber(spawn.position.y));
-				json.Push(spawns, spawnNode);
-			}
-			json.SetKey(settings, "spawnPoints", spawns);
-			json.SetKey(root, "settings", settings);
-
-			const JsonNode objects = json.CreateArray();
-			scene.ForEachGameObject(
-				[&json, &objects](const GameObject& object)
-				{
-					if (object.GetParent() != nullptr || dynamic_cast<const UIObject*>(&object) != nullptr)
-						return;
-					json.Push(objects, WriteObject(json, object));
-				});
-			json.SetKey(root, "objects", objects);
-			json.SetRoot(root);
+			BuildDocument(json, scene);
 
 			if (!json.WriteFile(path))
 			{
@@ -602,6 +660,7 @@ namespace engine
 				return Report(path, error, true);
 			}
 
+			const std::string levelName = scene.GetLevelName().empty() ? scene.GetName() : scene.GetLevelName();
 			Logger::Log("Saved level '" + levelName + "' to " + path);
 			return true;
 		}

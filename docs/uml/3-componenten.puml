@@ -29,6 +29,7 @@ class Sprite {
   +texturePath : string
   +tint : Color
   +sourceRect : IntRect
+  +sortingOrder : int
 }
 class Animator {
   +Load(path : string) : bool
@@ -57,10 +58,35 @@ class BoxCollider {
 class CircleCollider {
   +radius : float
 }
-class "ParticleEmitter  (US101)" as ParticleEmitter {
+enum ParticlePreset {
+  Smoke
+  Fire
+  Explosion
+  Rain
+}
+enum ParticleShape {
+  Point
+  Circle
+  Box
+}
+class ParticleEmitter {
+  +emissionRate : float
+  +lifetime : float
+  +direction : Point
+  +speed : float
+  +startSize : float
+  +endSize : float
+  +startColor : Color
+  +endColor : Color
+  +shape : ParticleShape
+  +worldSpace : bool
+  +SetPreset(preset : ParticlePreset)
   +Play()
   +Stop()
+  +Clear()
   +Emit(count : int)
+  +IsPlaying() : bool
+  +GetParticleCount() : int
 }
 class "NavigationAgent  (US13)" as NavigationAgent {
   +speed : float
@@ -82,4 +108,6 @@ Collider <|-- BoxCollider
 Collider <|-- CircleCollider
 IEventListener <|.. BehaviourScript
 Animator .[norank].> Sprite : wisselt frame / sourceRect
+ParticleEmitter --> ParticlePreset
+ParticleEmitter --> ParticleShape
 @enduml

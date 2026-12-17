@@ -1,0 +1,2070 @@
+{
+    "version": 1,
+    "name": "level9",
+    "settings": {
+        "music": "assets/audio/bright.ogg",
+        "background": {
+            "r": 0.79,
+            "g": 0.66,
+            "b": 0.38,
+            "a": 1
+        },
+        "spawnPoints": [
+            {
+                "name": "player",
+                "x": 400,
+                "y": 1500
+            }
+        ]
+    },
+    "objects": [
+        {
+            "name": "Goal",
+            "position": {
+                "x": 2700,
+                "y": 420
+            },
+            "scale": 1.3,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/flower.png"
+                }
+            ]
+        },
+        {
+            "name": "Border1445",
+            "position": {
+                "x": 150,
+                "y": 160
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1446",
+            "position": {
+                "x": 2922,
+                "y": 160
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1447",
+            "position": {
+                "x": 150,
+                "y": 280
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1448",
+            "position": {
+                "x": 2922,
+                "y": 280
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1449",
+            "position": {
+                "x": 150,
+                "y": 400
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1450",
+            "position": {
+                "x": 2922,
+                "y": 400
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1451",
+            "position": {
+                "x": 150,
+                "y": 520
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1452",
+            "position": {
+                "x": 2922,
+                "y": 520
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1453",
+            "position": {
+                "x": 150,
+                "y": 640
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1454",
+            "position": {
+                "x": 2922,
+                "y": 640
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1455",
+            "position": {
+                "x": 150,
+                "y": 760
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1456",
+            "position": {
+                "x": 2922,
+                "y": 760
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1457",
+            "position": {
+                "x": 150,
+                "y": 880
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1458",
+            "position": {
+                "x": 2922,
+                "y": 880
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1459",
+            "position": {
+                "x": 150,
+                "y": 1000
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1460",
+            "position": {
+                "x": 2922,
+                "y": 1000
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1461",
+            "position": {
+                "x": 150,
+                "y": 1120
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1462",
+            "position": {
+                "x": 2922,
+                "y": 1120
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1463",
+            "position": {
+                "x": 150,
+                "y": 1240
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1464",
+            "position": {
+                "x": 2922,
+                "y": 1240
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1465",
+            "position": {
+                "x": 150,
+                "y": 1360
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1466",
+            "position": {
+                "x": 2922,
+                "y": 1360
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1467",
+            "position": {
+                "x": 150,
+                "y": 1480
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1468",
+            "position": {
+                "x": 2922,
+                "y": 1480
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1469",
+            "position": {
+                "x": 150,
+                "y": 1600
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1470",
+            "position": {
+                "x": 2922,
+                "y": 1600
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1471",
+            "position": {
+                "x": 150,
+                "y": 1720
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1472",
+            "position": {
+                "x": 2922,
+                "y": 1720
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1473",
+            "position": {
+                "x": 280,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1474",
+            "position": {
+                "x": 280,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1475",
+            "position": {
+                "x": 420,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1476",
+            "position": {
+                "x": 420,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1477",
+            "position": {
+                "x": 560,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1478",
+            "position": {
+                "x": 560,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1479",
+            "position": {
+                "x": 700,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1480",
+            "position": {
+                "x": 700,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1481",
+            "position": {
+                "x": 840,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1482",
+            "position": {
+                "x": 840,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1483",
+            "position": {
+                "x": 980,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1484",
+            "position": {
+                "x": 980,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1485",
+            "position": {
+                "x": 1120,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1486",
+            "position": {
+                "x": 1120,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1487",
+            "position": {
+                "x": 1260,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1488",
+            "position": {
+                "x": 1260,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1489",
+            "position": {
+                "x": 1400,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1490",
+            "position": {
+                "x": 1400,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1491",
+            "position": {
+                "x": 1540,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1492",
+            "position": {
+                "x": 1540,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1493",
+            "position": {
+                "x": 1680,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1494",
+            "position": {
+                "x": 1680,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1495",
+            "position": {
+                "x": 1820,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1496",
+            "position": {
+                "x": 1820,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1497",
+            "position": {
+                "x": 1960,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1498",
+            "position": {
+                "x": 1960,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1499",
+            "position": {
+                "x": 2100,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1500",
+            "position": {
+                "x": 2100,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1501",
+            "position": {
+                "x": 2240,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1502",
+            "position": {
+                "x": 2240,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1503",
+            "position": {
+                "x": 2380,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1504",
+            "position": {
+                "x": 2380,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1505",
+            "position": {
+                "x": 2520,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1506",
+            "position": {
+                "x": 2520,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1507",
+            "position": {
+                "x": 2660,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1508",
+            "position": {
+                "x": 2660,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1509",
+            "position": {
+                "x": 2800,
+                "y": 130
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Border1510",
+            "position": {
+                "x": 2800,
+                "y": 1790
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "WallL",
+            "position": {
+                "x": 80,
+                "y": 960
+            },
+            "components": [
+                {
+                    "type": "BoxCollider",
+                    "width": 160,
+                    "height": 1920
+                }
+            ]
+        },
+        {
+            "name": "WallR",
+            "position": {
+                "x": 2992,
+                "y": 960
+            },
+            "components": [
+                {
+                    "type": "BoxCollider",
+                    "width": 160,
+                    "height": 1920
+                }
+            ]
+        },
+        {
+            "name": "WallT",
+            "position": {
+                "x": 1536,
+                "y": 70
+            },
+            "components": [
+                {
+                    "type": "BoxCollider",
+                    "width": 3072,
+                    "height": 140
+                }
+            ]
+        },
+        {
+            "name": "WallB",
+            "position": {
+                "x": 1536,
+                "y": 1850
+            },
+            "components": [
+                {
+                    "type": "BoxCollider",
+                    "width": 3072,
+                    "height": 140
+                }
+            ]
+        },
+        {
+            "name": "Prop1511",
+            "position": {
+                "x": 520,
+                "y": 420
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1512",
+            "position": {
+                "x": 520,
+                "y": 680
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1513",
+            "position": {
+                "x": 520,
+                "y": 940
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1514",
+            "position": {
+                "x": 760,
+                "y": 420
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1515",
+            "position": {
+                "x": 760,
+                "y": 680
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1516",
+            "position": {
+                "x": 760,
+                "y": 940
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1517",
+            "position": {
+                "x": 1000,
+                "y": 420
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1518",
+            "position": {
+                "x": 1000,
+                "y": 680
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1519",
+            "position": {
+                "x": 1000,
+                "y": 940
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1520",
+            "position": {
+                "x": 1900,
+                "y": 1000
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1521",
+            "position": {
+                "x": 1900,
+                "y": 1260
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1522",
+            "position": {
+                "x": 1900,
+                "y": 1520
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1523",
+            "position": {
+                "x": 2140,
+                "y": 1000
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1524",
+            "position": {
+                "x": 2140,
+                "y": 1260
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1525",
+            "position": {
+                "x": 2140,
+                "y": 1520
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1526",
+            "position": {
+                "x": 2380,
+                "y": 1000
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1527",
+            "position": {
+                "x": 2380,
+                "y": 1260
+            },
+            "scale": 2.2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_2.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1528",
+            "position": {
+                "x": 2380,
+                "y": 1520
+            },
+            "scale": 1.15,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_3.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 22,
+                    "height": 14,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1529",
+            "position": {
+                "x": 1400,
+                "y": 700
+            },
+            "scale": 2,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/cactus_1.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 36,
+                    "height": 18,
+                    "offset": {
+                        "x": 0,
+                        "y": 6
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Prop1530",
+            "position": {
+                "x": 1600,
+                "y": 1300
+            },
+            "scale": 0.85,
+            "components": [
+                {
+                    "type": "Sprite",
+                    "texture": "assets/sprites/sand_ruin.png"
+                },
+                {
+                    "type": "BoxCollider",
+                    "width": 40,
+                    "height": 26,
+                    "offset": {
+                        "x": 0,
+                        "y": 8
+                    }
+                }
+            ]
+        }
+    ]
+}

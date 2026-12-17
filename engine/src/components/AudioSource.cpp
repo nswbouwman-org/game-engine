@@ -9,7 +9,7 @@ namespace engine
 	void AudioSource::Play()
 	{
 		if (IAudioFacade* audio = ServiceLocator::Get<IAudioFacade>())
-			audio->PlayEffect(clip);
+			audio->PlayEffect(clip, volume);
 	}
 
 } // namespace engine

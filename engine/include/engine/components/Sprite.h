@@ -16,8 +16,7 @@ namespace engine
 			std::string texturePath; // for example "assets/sprites/player.png"
 			Color tint{ 1.0f, 1.0f, 1.0f, 1.0f };
 			IntRect sourceRect{}; // empty = full texture; set by Animator for sheets (US09)
-
-			// TODO: draw order (sortingOrder) when objects overlap.
+			int sortingOrder = 0; // lower is drawn first; the same value is then sorted by y
 
 			void OnRender() override;
 	};

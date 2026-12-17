@@ -35,8 +35,12 @@ namespace engine
 			Scene(const Scene&) = delete;
 			Scene& operator=(const Scene&) = delete;
 
-			// Lifecycle (US02). OnLoad fills the scene, OnUnload cleans up your own resources.
+			// Lifecycle (US02), in this order:
+			// OnLoad fills the scene, OnStart runs once before the first frame,
+			// OnUpdate runs every frame while this scene is on top, OnUnload cleans up your own resources.
 			virtual void OnLoad() {}
+			virtual void OnStart() {}
+			virtual void OnUpdate(float /*deltaTime*/) {}
 			virtual void OnUnload() {}
 
 			// Creates a GameObject (or a subclass such as Camera) in this scene.
@@ -62,12 +66,17 @@ namespace engine
 			// Level file data (US01). LevelLoader fills this when a region is loaded or saved.
 			void SetLevelName(const std::string& levelName);
 			const std::string& GetLevelName() const;
+			void SetLevelPath(const std::string& levelPath);
+			const std::string& GetLevelPath() const;
 			void SetLevelVersion(int version);
 			int GetLevelVersion() const;
 			void SetBackground(const Color& color);
 			const Color& GetBackground() const;
 			void SetMusic(const std::string& musicPath);
 			const std::string& GetMusic() const;
+			// 0 is silent, 1 is full. The menu uses this; levels stay at 1.
+			void SetMusicVolume(float volume);
+			float GetMusicVolume() const;
 			void ClearSpawnPoints();
 			void AddSpawnPoint(SpawnPoint spawn);
 			const SpawnPoint* FindSpawnPoint(const std::string& spawnName) const;
@@ -103,13 +112,16 @@ namespace engine
 
 			std::string m_name;
 			SceneManager* m_sceneManager = nullptr;
+			bool m_hasStarted = false;
 			std::vector<std::unique_ptr<GameObject>> m_objects;
 			Camera* m_mainCamera = nullptr;
 
 			int m_levelVersion = 0;
 			Color m_background{ 0.20f, 0.36f, 0.22f, 1.0f };
 			std::string m_levelName;
+			std::string m_levelPath;
 			std::string m_music;
+			float m_musicVolume = 1.0f;
 			std::vector<SpawnPoint> m_spawnPoints;
 	};
 

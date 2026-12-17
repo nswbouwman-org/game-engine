@@ -44,7 +44,8 @@ namespace test
 			}
 
 			void Poll() override { NextFrame(); }
-			bool IsCloseRequested() const override { return false; }
+			bool IsCloseRequested() const override { return closeRequested; }
+			void RequestClose() override { closeRequested = true; }
 
 			bool IsKeyHeld(engine::KeyCode key) const override { return m_keys.contains(key); }
 			bool IsKeyPressed(engine::KeyCode key) const override
@@ -66,6 +67,7 @@ namespace test
 				return !m_buttons.contains(button) && m_previousButtons.contains(button);
 			}
 			engine::Point GetMousePosition() const override { return mousePosition; }
+			float GetMouseWheelDelta() const override { return mouseWheelDelta; }
 
 			void AddKeyListener(engine::IKeyListener* listener) override { keyListeners.push_back(listener); }
 			void RemoveKeyListener(engine::IKeyListener* listener) override { std::erase(keyListeners, listener); }
@@ -75,7 +77,9 @@ namespace test
 				std::erase(mouseListeners, listener);
 			}
 
+			bool closeRequested = false;
 			engine::Point mousePosition;
+			float mouseWheelDelta = 0.0f;
 			std::vector<engine::IKeyListener*> keyListeners;
 			std::vector<engine::IMouseListener*> mouseListeners;
 

@@ -2,7 +2,6 @@ name: Validate
 
 on:
   pull_request:
-  push:
     branches: [development, test, acceptance, main]
 
 jobs:
@@ -44,6 +43,19 @@ jobs:
 
       - name: Build Release
         run: msbuild GameEngine.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Package game
+        if: github.base_ref == 'test' || github.base_ref == 'acceptance' || github.base_ref == 'main'
+        shell: pwsh
+        run: ./tools/package-release.ps1
+
+      - uses: actions/upload-artifact@v4
+        if: github.base_ref == 'test' || github.base_ref == 'acceptance' || github.base_ref == 'main'
+        with:
+          name: game-release-${{ github.base_ref }}
+          path: game-release.zip
+          if-no-files-found: error
+          overwrite: true
 
       - uses: actions/upload-artifact@v4
         with:

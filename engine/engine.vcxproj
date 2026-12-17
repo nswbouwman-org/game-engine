@@ -50,8 +50,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="include\engine\ai\AIStateMachine.h" />
+    <ClInclude Include="include\engine\ai\Navigation.h" />
     <ClInclude Include="include\engine\ai\NavigationAgent.h" />
     <ClInclude Include="include\engine\components\Animator.h" />
+    <ClInclude Include="include\engine\audio\Audio.h" />
     <ClInclude Include="include\engine\components\AudioSource.h" />
     <ClInclude Include="include\engine\components\BehaviourScript.h" />
     <ClInclude Include="include\engine\components\BoxCollider.h" />
@@ -82,9 +84,12 @@
     <ClInclude Include="include\engine\input\KeyNames.h" />
     <ClInclude Include="include\engine\input\MouseButton.h" />
     <ClInclude Include="include\engine\level\LevelLoader.h" />
+    <ClInclude Include="include\engine\level\LevelRegistry.h" />
     <ClInclude Include="include\engine\level\SpawnPoint.h" />
+    <ClInclude Include="include\engine\save\SaveData.h" />
     <ClInclude Include="include\engine\save\SaveSystem.h" />
     <ClInclude Include="include\engine\ui\Button.h" />
+    <ClInclude Include="include\engine\ui\Image.h" />
     <ClInclude Include="include\engine\ui\HealthBar.h" />
     <ClInclude Include="include\engine\ui\Text.h" />
     <ClInclude Include="include\engine\ui\UIObject.h" />
@@ -94,11 +99,18 @@
     <ClInclude Include="include\engine\world\SceneManager.h" />
     <ClInclude Include="include\engine\world\Transform.h" />
     <ClInclude Include="src\debug\FpsCounter.h" />
+    <ClInclude Include="src\editor\EditorCommand.h" />
+    <ClInclude Include="src\editor\EditorLevelCrud.h" />
+    <ClInclude Include="src\editor\EditorMath.h" />
+    <ClInclude Include="src\editor\EditorPalette.h" />
+    <ClInclude Include="src\editor\EditorUi.h" />
     <ClInclude Include="src\editor\LevelEditor.h" />
     <ClInclude Include="src\facades\AudioFacade.h" />
     <ClInclude Include="src\facades\IAudioFacade.h" />
     <ClInclude Include="src\facades\IInputFacade.h" />
     <ClInclude Include="src\facades\IJsonFacade.h" />
+    <ClInclude Include="src\save\SaveDocument.h" />
+    <ClInclude Include="src\save\SaveRecords.h" />
     <ClInclude Include="src\facades\INavigationFacade.h" />
     <ClInclude Include="src\facades\InputFacade.h" />
     <ClInclude Include="src\facades\JsonFacade.h" />
@@ -107,15 +119,19 @@
     <ClInclude Include="src\facades\NavigationFacade.h" />
     <ClInclude Include="src\facades\PhysicsFacade.h" />
     <ClInclude Include="src\facades\RenderFacade.h" />
+    <ClInclude Include="src\input\ClickClaim.h" />
     <ClInclude Include="src\input\InputActions.h" />
     <ClInclude Include="src\navigation\NavigationSystem.h" />
+    <ClInclude Include="src\platform\WindowIcon.h" />
     <ClInclude Include="src\services\EventQueue.h" />
     <ClInclude Include="src\services\ServiceLocator.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\ai\AIStateMachine.cpp" />
+    <ClCompile Include="src\ai\Navigation.cpp" />
     <ClCompile Include="src\ai\NavigationAgent.cpp" />
     <ClCompile Include="src\components\Animator.cpp" />
+    <ClCompile Include="src\audio\Audio.cpp" />
     <ClCompile Include="src\components\AudioSource.cpp" />
     <ClCompile Include="src\components\BehaviourScript.cpp" />
     <ClCompile Include="src\components\Component.cpp" />
@@ -129,7 +145,12 @@
     <ClCompile Include="src\core\Logger.cpp" />
     <ClCompile Include="src\core\Timer.cpp" />
     <ClCompile Include="src\debug\FpsCounter.cpp" />
+    <ClCompile Include="src\editor\EditorCommand.cpp" />
+    <ClCompile Include="src\editor\EditorLevelCrud.cpp" />
+    <ClCompile Include="src\editor\EditorPalette.cpp" />
+    <ClCompile Include="src\editor\EditorUi.cpp" />
     <ClCompile Include="src\editor\LevelEditor.cpp" />
+    <ClCompile Include="src\editor\LevelRegistry.cpp" />
     <ClCompile Include="src\Engine.cpp" />
     <ClCompile Include="src\facades\AudioFacade.cpp" />
     <ClCompile Include="src\facades\InputFacade.cpp" />
@@ -141,9 +162,13 @@
     <ClCompile Include="src\input\InputActions.cpp" />
     <ClCompile Include="src\input\KeyNames.cpp" />
     <ClCompile Include="src\level\LevelLoader.cpp" />
+    <ClCompile Include="src\platform\WindowIcon.cpp" />
+    <ClCompile Include="src\save\SaveData.cpp" />
+    <ClCompile Include="src\save\SaveDocument.cpp" />
     <ClCompile Include="src\save\SaveSystem.cpp" />
     <ClCompile Include="src\services\EventQueue.cpp" />
     <ClCompile Include="src\ui\Button.cpp" />
+    <ClCompile Include="src\ui\Image.cpp" />
     <ClCompile Include="src\ui\HealthBar.cpp" />
     <ClCompile Include="src\ui\Text.cpp" />
     <ClCompile Include="src\ui\UIObject.cpp" />

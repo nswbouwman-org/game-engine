@@ -2,7 +2,7 @@
 
 #include <engine/world/Scene.h>
 
-// Start screen of the validation app (US02). Enter starts gameplay, 3 opens the input demo.
+// Start screen (US02). Start opens level 1, Settings lists the controls, Quit closes the window.
 class MenuScene : public engine::Scene
 {
 	public:
