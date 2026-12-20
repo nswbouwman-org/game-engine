@@ -64,6 +64,7 @@
     <ClInclude Include="src\mocks\SceneTestAccess.h" />
     <ClInclude Include="src\mocks\MockRenderFacade.h" />
     <ClInclude Include="src\mocks\ServiceLocatorGuard.h" />
+    <ClInclude Include="src\mocks\MockPhysicsFacade.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\engine\src\debug\FpsCounter.cpp" />
@@ -114,6 +115,12 @@
     <ClCompile Include="..\engine\src\audio\Audio.cpp" />
     <ClCompile Include="..\engine\src\components\AudioSource.cpp" />
     <ClCompile Include="src\Audio_tests.cpp" />
+    <ClCompile Include="..\engine\src\components\Collider.cpp" />
+    <ClCompile Include="..\engine\src\components\Rigidbody.cpp" />
+    <ClCompile Include="..\engine\src\physics\Physics.cpp" />
+    <ClCompile Include="..\engine\src\facades\PhysicsFacade.cpp" />
+    <ClCompile Include="src\Physics_tests.cpp" />
+    <ClCompile Include="src\PhysicsFacade_tests.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

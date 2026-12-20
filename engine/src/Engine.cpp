@@ -17,6 +17,7 @@
 #include "facades/PhysicsFacade.h"
 #include "facades/RenderFacade.h"
 #include "input/InputActions.h"
+#include "physics/FixedTimestep.h"
 #include "services/EventQueue.h"
 #include "services/ServiceLocator.h"
 
@@ -220,17 +221,12 @@ namespace engine
 
 	void Engine::StepPhysics()
 	{
-		// Box2D is most stable with a fixed timestep. Accumulate deltaTime and
-		// step physics while a whole fixed step fits in the accumulator.
+		// Box2D is most stable with a fixed timestep (US14 Medium). Clock::GetDeltaTime() is already multiplied
+		// by the time scale (US06), so physics speeds up, slows down and pauses with the game.
 		const float fixedDeltaTime = m_clock.GetFixedDeltaTime();
-		m_physicsAccumulator += m_clock.GetDeltaTime();
-		m_physicsAccumulator = std::min(m_physicsAccumulator, 0.25f); // never catch up more than 0.25 s
-
-		while (m_physicsAccumulator >= fixedDeltaTime)
-		{
+		const int steps = ConsumeFixedSteps(m_physicsAccumulator, m_clock.GetDeltaTime(), fixedDeltaTime);
+		for (int step = 0; step < steps; ++step)
 			m_physics->Step(fixedDeltaTime);
-			m_physicsAccumulator -= fixedDeltaTime;
-		}
 	}
 
 	void Engine::RenderDebugDraw()

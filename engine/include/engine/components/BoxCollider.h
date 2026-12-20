@@ -10,6 +10,8 @@ namespace engine
 		public:
 			float width = 32.0f;  // pixels
 			float height = 32.0f; // pixels
+
+			ColliderShape GetShape() const override { return ColliderShape::Box; }
 	};
 
 } // namespace engine

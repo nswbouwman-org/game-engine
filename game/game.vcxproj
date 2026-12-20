@@ -85,6 +85,8 @@
     <ClInclude Include="src\scripts\ScreenTopFollow.h" />
     <ClInclude Include="src\scripts\SceneSwitcher.h" />
     <ClInclude Include="src\scripts\SpeedTestMover.h" />
+    <ClInclude Include="src\scenes\PhysicsDemoScene.h" />
+    <ClInclude Include="src\scripts\PhysicsDemoController.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\levels\CampaignLevels.cpp" />
@@ -114,6 +116,8 @@
     <ClCompile Include="src\scripts\ScreenTopFollow.cpp" />
     <ClCompile Include="src\scripts\SceneSwitcher.cpp" />
     <ClCompile Include="src\scripts\SpeedTestMover.cpp" />
+    <ClCompile Include="src\scenes\PhysicsDemoScene.cpp" />
+    <ClCompile Include="src\scripts\PhysicsDemoController.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="icon.rc" />

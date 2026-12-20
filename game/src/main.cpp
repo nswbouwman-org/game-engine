@@ -19,6 +19,7 @@
 #include "scenes/SaveSlotScene.h"
 #include "scenes/SettingsScene.h"
 #include "scenes/WinScene.h"
+#include "scenes/PhysicsDemoScene.h"
 
 int main()
 {
@@ -45,6 +46,7 @@ int main()
 	scenes.RegisterScene<LevelSelectScene>("Levels");
 	scenes.RegisterScene<SettingsScene>("Settings");
 	scenes.RegisterScene<AiTestScene>("AiTest");
+	scenes.RegisterScene<PhysicsDemoScene>("PhysicsDemo");
 	scenes.RegisterScene<SaveSlotScene>("Saves");
 
 	engine::LevelRegistry levelRegistry;

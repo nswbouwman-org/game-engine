@@ -34,7 +34,6 @@ namespace engine
 				Color color;
 		};
 
-		// What was drawn this frame. Engine draws it all at the end of the frame and then empties the lists.
 		bool g_isEnabled = false;
 		std::vector<DebugLine> g_lines;
 		std::vector<DebugRect> g_rects;
@@ -69,6 +68,11 @@ namespace engine
 	bool DebugDraw::IsEnabled()
 	{
 		return g_isEnabled;
+	}
+
+	std::size_t DebugDraw::GetLineCount()
+	{
+		return g_lines.size();
 	}
 
 	void DebugDraw::Render()
